@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d35"><meta name="description" content="欧氏几何研究长度、夹角和刚性运动。引入坐标后，距离转化成代数式，几何图形转化为方程，两种描述可以相互验证。">
+<title>欧氏与解析几何 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=2"><script defer src="atlas.js?v=2"></script>
+</head><body><a class="skip" href="#main">跳到正文</a>
+<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
+<details open><summary>空间与形状</summary><a href="geometry.html" aria-current="page">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
+<details><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
+<details><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
+<details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
+<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-space">空间与形状</a></nav>
+<h1>欧氏与解析几何</h1><span class="article-en" lang="en">Euclidean Geometry</span><p class="lead">欧氏几何研究长度、夹角和刚性运动。引入坐标后，距离转化成代数式，几何图形转化为方程，两种描述可以相互验证。</p>
+<nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#distance">距离与勾股定理</a><a href="#circle">单位圆与三角函数</a><a href="#conics">圆锥曲线与轨迹</a><a href="#isometries">等距变换与相似</a></nav>
+<section class="entry" aria-labelledby="distance"><h2 id="distance">距离与勾股定理</h2><p>直角三角形两直角边的平方和等于斜边的平方。建立互相垂直且使用同一长度单位的坐标轴后，点的坐标差就是直角边的有向长度。</p><p>把长度写成距离函数后，三角不等式说明经由第三点的折线路程至少等于直接连接两点的距离。这个性质可以脱离坐标，成为一般<a class="concept-link" href="topology.html#open">度量空间</a>的公理。</p><div class="formula">d(P, Q)² = (x₂ − x₁)² + (y₂ − y₁)²</div></section>
+<section class="entry" aria-labelledby="circle"><h2 id="circle">单位圆与三角函数</h2><p>以原点为圆心、半径为 1 的圆称为单位圆。从正横轴起按逆时针方向转过 θ 角，圆上对应点的横、纵坐标分别定义为 cos θ 和 sin θ。弧度制下，这个角等于所经过的有向弧长。</p><p>同一点转过一整周回到原位，因而坐标函数具有周期 2π。把圆上的位置只保留其纵坐标，就得到随角度起伏的正弦曲线。圆的方程同时给出基本三角恒等式。</p><div class="formula">cos² θ + sin² θ = 1</div></section>
+<section class="entry" aria-labelledby="conics"><h2 id="conics">圆锥曲线与轨迹</h2><p>几何轨迹通过点共同满足的条件确定形状。平面内到两个焦点的距离之和为正常数且大于焦距的点形成椭圆，到一焦点与一条不经过它的准线等距的点形成抛物线。</p><p>选取合适的坐标轴，距离条件可写成二次方程。反过来，通过平移和旋转坐标轴，可把一般二次曲线化为标准形式。二次项中的主方向正是相应实对称矩阵的<a class="concept-link" href="linear.html#spectrum">特征方向</a>。</p></section>
+<section class="entry" aria-labelledby="isometries"><h2 id="isometries">等距变换与相似</h2><p>等距变换保持任意两点的距离，因而保持线段长度、角度和全等关系。平移、旋转和反射是欧氏平面的基本等距变换。</p><p>相似变换使所有距离按同一正比例缩放，所以保留角度与长度比。在平面上，缩放因子为 k 时面积乘以 k²。这种按维数变化的尺度关系也出现在积分换元中。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="complex.html#euler"><small>复分析</small>复指数与旋转</a><a href="linear.html#inner"><small>线性代数</small>内积、正交与投影</a></div></section>
+
+<nav class="paging" aria-label="章节翻页"><a href="structures.html"><small>上一章</small>抽象代数</a><a href="topology.html"><small>下一章</small>拓扑学</a></nav><a class="back-index" href="index.html#vol-space">返回「空间与形状」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

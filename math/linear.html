@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d35"><meta name="description" content="向量可以是箭头、数列、多项式或函数。只要加法和数乘遵循同一套规则，就能用基、维数和线性映射描述它们。">
+<title>线性代数 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=2"><script defer src="atlas.js?v=2"></script>
+</head><body><a class="skip" href="#main">跳到正文</a>
+<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<details open><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html" aria-current="page">线性代数</a><a href="structures.html">抽象代数</a></details>
+<details><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
+<details><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
+<details><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
+<details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
+<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-algebra">数与结构</a></nav>
+<h1>线性代数</h1><span class="article-en" lang="en">Linear Algebra</span><p class="lead">向量可以是箭头、数列、多项式或函数。只要加法和数乘遵循同一套规则，就能用基、维数和线性映射描述它们。</p>
+<nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#basis">向量空间、基与维数</a><a href="#maps">线性映射、核与像</a><a href="#inner">内积、正交与投影</a><a href="#spectrum">特征值与谱分解</a></nav>
+<section class="entry" aria-labelledby="basis"><h2 id="basis">向量空间、基与维数</h2><p>向量空间允许向量相加并乘以标量。由若干向量的全部线性组合得到它们张成的子空间。一组向量线性无关，意味着零向量只有系数全为零这一种组合方式。</p><p>同时满足张成与线性无关的一组向量称为基。选定基后，每个向量都有唯一坐标。有限维空间的所有基含有相同数目的向量，这个数就是维数。</p></section>
+<section class="entry" aria-labelledby="maps"><h2 id="maps">线性映射、核与像</h2><p>保持加法和数乘的映射称为线性映射。它在一组基上的取值决定整个映射。把这些取值的坐标排成列，就得到给定输入基和输出基下的<a class="concept-link" href="graphs.html#matrix">矩阵</a>。</p><p>映到零的向量组成核，所有可能输出组成像。核记录变换丢失的方向，像记录能够到达的方向。对有限维定义域，它们的维数之和等于定义域维数。</p><div class="formula">dim V = dim ker T + dim im T</div></section>
+<section class="entry" aria-labelledby="inner"><h2 id="inner">内积、正交与投影</h2><p>实内积空间用一个对称、双线性、正定的内积同时定义长度和夹角。向量内积为零时称为正交。标准欧氏空间的内积等于对应坐标乘积之和。</p><p>在有限维内积空间中，向量到一个子空间的正交投影，把它分成沿子空间的分量和与子空间正交的余项。这个分解给出距原向量最近的子空间元素，也是<a class="concept-link" href="statistics.html#regression">最小二乘法</a>的几何依据。</p></section>
+<section class="entry" aria-labelledby="spectrum"><h2 id="spectrum">特征值与谱分解</h2><p>方阵作用在某个非零向量上，若结果是原向量的标量倍数，就得到一对特征值与特征向量。它们揭示了变换中保持的一维子空间。</p><p>若能找到一组由特征向量组成的基，矩阵在该基下就是对角矩阵。实对称矩阵的谱定理进一步保证可以选取标准正交的特征向量基，所以二次型能沿互相垂直的主轴分解。</p><div class="formula">Av = λv，v ≠ 0</div></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="geometry.html#conics"><small>欧氏与解析几何</small>圆锥曲线与轨迹</a><a href="statistics.html#regression"><small>数理统计</small>线性回归与残差</a></div></section>
+
+<nav class="paging" aria-label="章节翻页"><a href="integers.html"><small>上一章</small>初等数论</a><a href="structures.html"><small>下一章</small>抽象代数</a></nav><a class="back-index" href="index.html#vol-algebra">返回「数与结构」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d35"><meta name="description" content="实分析追问极限论证依赖的条件：一个逼近过程何时收敛，极限能否与积分交换，哪些集合可以赋予一致的大小。">
+<title>实分析与测度 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=2"><script defer src="atlas.js?v=2"></script>
+</head><body><a class="skip" href="#main">跳到正文</a>
+<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
+<details><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
+<details open><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html" aria-current="page">实分析与测度</a><a href="complex.html">复分析</a></details>
+<details><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
+<details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
+<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-analysis">极限与变化</a></nav>
+<h1>实分析与测度</h1><span class="article-en" lang="en">Real Analysis</span><p class="lead">实分析追问极限论证依赖的条件：一个逼近过程何时收敛，极限能否与积分交换，哪些集合可以赋予一致的大小。</p>
+<nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#sequences">数列、级数与收敛</a><a href="#uniform">逐点收敛与一致收敛</a><a href="#measure">可测集与测度</a><a href="#lebesgue">勒贝格积分与极限交换</a></nav>
+<section class="entry" aria-labelledby="sequences"><h2 id="sequences">数列、级数与收敛</h2><p>数列收敛到 L，指对任一正误差，从某项起后面所有项都落在 L 的<a class="concept-link" href="topology.html#open">误差邻域</a>中。柯西条件只比较足够靠后的项彼此有多接近，在实数中它与收敛等价。</p><p>无穷级数的意义由部分和数列决定。通项趋零是收敛的必要条件，却不足以保证收敛。调和级数的每一项都趋零，尾部按长度加倍分组后，每组仍至少累积一个固定正量。</p></section>
+<section class="entry" aria-labelledby="uniform"><h2 id="uniform">逐点收敛与一致收敛</h2><p>函数列逐点收敛时，在每个固定输入处都能通过增加项数来控制误差。一致收敛要求给定误差后，能选择同一个项数控制定义域内全部输入。</p><p>连续函数列若一致收敛，其极限仍连续。在 [0, 1] 上，xⁿ 在 1 处恒为 1，在每个小于 1 的点趋于 0，极限在 1 处不连续。这也说明该收敛只能是逐点的。</p></section>
+<section class="entry" aria-labelledby="measure"><h2 id="measure">可测集与测度</h2><p>σ 代数是一族包含全集、对补集与可数并封闭的集合。测度在这族集合上赋予非负大小，要求空集大小为零，且可数个两两不交集合的并具有可加的大小。</p><p>长度、面积和概率都能放进这套结构。勒贝格测度把区间长度推广到更广的集合族，<a class="concept-link" href="probability.html#events">概率测度</a>则额外规定全集的测度为 1。测度为零的例外集合引出了「几乎处处」这一表述。</p></section>
+<section class="entry" aria-labelledby="lebesgue"><h2 id="lebesgue">勒贝格积分与极限交换</h2><p>先给只取有限多个非负值的简单函数定义积分：把每个值乘以对应集合的测度再相加。对非负可测函数，取所有不超过它的非负简单函数积分的上确界，便得到勒贝格积分。</p><p>控制收敛定理给出交换极限与积分的一组条件：函数可测、几乎处处收敛，且绝对值都被同一可积函数控制。这个控制排除了积分质量集中到越来越窄的区域而被逐点极限忽略的情形。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="probability.html#events"><small>概率论</small>样本空间、事件与分布</a><a href="numerical.html#error"><small>数值分析</small>误差、条件性与稳定性</a></div></section>
+<p class="reference">延伸阅读　<a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/">MIT · Real Analysis</a></p>
+<nav class="paging" aria-label="章节翻页"><a href="calculus.html"><small>上一章</small>微积分</a><a href="complex.html"><small>下一章</small>复分析</a></nav><a class="back-index" href="index.html#vol-analysis">返回「极限与变化」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

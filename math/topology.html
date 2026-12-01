@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d35"><meta name="description" content="拓扑学把开集作为基本数据，由此表达邻近、连续与整体形状。即使空间上没有选定的长度单位，这些概念仍有意义。">
+<title>拓扑学 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=2"><script defer src="atlas.js?v=2"></script>
+</head><body><a class="skip" href="#main">跳到正文</a>
+<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
+<details open><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html" aria-current="page">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
+<details><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
+<details><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
+<details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
+<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-space">空间与形状</a></nav>
+<h1>拓扑学</h1><span class="article-en" lang="en">Topology</span><p class="lead">拓扑学把开集作为基本数据，由此表达邻近、连续与整体形状。即使空间上没有选定的长度单位，这些概念仍有意义。</p>
+<nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#open">开集、邻域与拓扑</a><a href="#continuous">连续映射与同胚</a><a href="#compact">紧致性与连通性</a><a href="#euler">曲面与欧拉示性数</a></nav>
+<section class="entry" aria-labelledby="open"><h2 id="open">开集、邻域与拓扑</h2><p>在度量空间中，开集中的每个点都能找到完全落在集合内的小开球。拓扑把这一结构抽象出来：空集和全集是开集，开集的任意并和有限交仍是开集。</p><p>点的邻域包含一个含该点的开集。于是「足够靠近」可以用邻域表达，实数上的区间直觉也可以推广到曲面、函数空间等对象。</p></section>
+<section class="entry" aria-labelledby="continuous"><h2 id="continuous">连续映射与同胚</h2><p>拓扑空间之间的映射连续，当且仅当目标空间每个开集的原像在出发空间中都是开集。这个定义把对所有点的局部控制合为一个统一条件。</p><p>若连续双射的逆映射也连续，就称其为同胚。同胚能搬运所有开集信息，因此连通性与紧致性都被保留。把圆拉伸成椭圆就给出一个直观实例。</p></section>
+<section class="entry" aria-labelledby="compact"><h2 id="compact">紧致性与连通性</h2><p>紧致指任意开覆盖都能挑出有限子覆盖。它使局部信息有机会汇合成全局结论，例如非空紧空间上的连续实值函数必取到最大值和最小值。</p><p>连通指空间不能分成两个不相交、非空且都开的部分。连续映射保持连通性。实区间是连通的，它的连续实值像仍是区间，这正是<a class="concept-link" href="calculus.html#limits">介值性质</a>的拓扑来源。</p></section>
+<section class="entry" aria-labelledby="euler"><h2 id="euler">曲面与欧拉示性数</h2><p>把闭曲面分解成有限个顶点、边和圆盘状面，可以由三者的数量得到欧拉示性数。适当细分保持这个交错和，因此它记录曲面的一种整体性质。</p><p>球面与立方体表面同胚，欧拉示性数同为 2。通常的<a class="concept-link" href="manifolds.html#torus">环面</a>为 0。这两个数的差异足以排除球面与环面同胚；仅凭相同的欧拉示性数，一般不能判定任意空间同胚。</p><div class="formula">χ = V − E + F</div></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="calculus.html#limits"><small>微积分</small>极限与连续</a><a href="manifolds.html#torus"><small>曲线与微分几何</small>环面与周期坐标</a></div></section>
+
+<nav class="paging" aria-label="章节翻页"><a href="geometry.html"><small>上一章</small>欧氏与解析几何</a><a href="manifolds.html"><small>下一章</small>曲线与微分几何</a></nav><a class="back-index" href="index.html#vol-space">返回「空间与形状」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

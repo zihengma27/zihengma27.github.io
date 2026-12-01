@@ -1,132 +1,113 @@
-const query = document.querySelector("#query");
-const reader = document.querySelector("#reader");
-const cards = document.querySelector("#cards");
-const choices = document.querySelector("#lesson-choice");
-const radius = document.querySelector("#radius");
-let group = "全部领域";
-let activeField;
-let previousHash = "";
-let openedFromLibrary = false;
+// Keep links shared from the first edition usable.
+const oldSections = {
+  analysis: ["calculus#limits", "calculus#derivative", "calculus#integral"],
+  linear: ["linear#inner", "linear#maps", "linear#spectrum"],
+  geometry: ["geometry#distance", "manifolds#torus", "topology#euler"],
+  chance: ["probability#conditional", "probability#moments", "statistics#sample"],
+  numbers: ["integers#divisibility", "integers#primes", "integers#modular"],
+  discrete: ["counting#binomial", "counting#pigeonhole", "graphs#degree"],
+  optimize: ["optimization#convex", "optimization#gradient", "optimization#constraints"],
+  numerical: ["numerical#roots", "numerical#interpolation", "numerical#error"]
+};
 
-const figureObserver = new ResizeObserver(entries => {
-  for (const { target } of entries) {
-    if (target.id === "torus") drawTorus();
-    else drawCard(target, fields.find(field => field.id === target.dataset.id));
+function restoreOldLink() {
+  const old = /^#read\/([a-z]+)\/([1-3])$/.exec(location.hash);
+  if (old && Object.hasOwn(oldSections, old[1])) {
+    const [page, section] = oldSections[old[1]][Number(old[2]) - 1].split("#");
+    location.replace(page + ".html#" + section);
+  } else if (location.hash === "#library") {
+    location.replace("#index");
   }
-});
-figureObserver.observe(document.querySelector("#torus"));
-radius.addEventListener("input", () => {
-  document.querySelector("#radius-value").value = Number(radius.value).toFixed(2);
-  drawTorus();
-});
+}
 
-function make(tag, className, value) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (value) element.textContent = value;
-  return element;
+function connectFigure() {
+  const angle = document.querySelector("#theta");
+  angle.addEventListener("input", () => {
+    const degrees = Number(angle.value);
+    const radians = degrees * Math.PI / 180;
+    const x = 106 + 66 * Math.cos(radians);
+    const y = 98 - 66 * Math.sin(radians);
+    const graphX = 210 + degrees * 250 / 360;
+    const radius = document.querySelector("#radius-line");
+    radius.setAttribute("x2", x);
+    radius.setAttribute("y2", y);
+    document.querySelector("#projection").setAttribute("d", "M" + x + " 98V" + y + "H" + graphX);
+    for (const [id, cx] of [["point-p", x], ["point-q", graphX]]) {
+      const point = document.getElementById(id);
+      point.setAttribute("cx", cx);
+      point.setAttribute("cy", y);
+    }
+    document.querySelector("#theta-val").value = degrees + "°";
+    angle.setAttribute("aria-valuetext", degrees + " 度，纵坐标 " + Math.sin(radians).toFixed(3));
+  });
 }
 
 function normalize(value) {
-  return value.normalize("NFKC").toLowerCase().replace(/\s+/g,"").replace(/−/g,"-");
+  return value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
 }
 
-function lessonHash(field, index) {
-  return "#read/" + field.id + "/" + (index + 1);
-}
-
-function renderDirectory() {
-  const term = normalize(query.value.trim());
-  let fieldCount = 0, lessonCount = 0;
-  cards.querySelectorAll("canvas").forEach(canvas => figureObserver.unobserve(canvas));
-  cards.replaceChildren();
-  for (const field of fields) {
-    if (group !== "全部领域" && group !== field.group) continue;
-    const fieldMatch = normalize([field.name, field.english, field.description].join(" ")).includes(term);
-    const matches = field.lessons.map((entry, index) => ({ entry, index })).filter(({entry}) =>
-      fieldMatch || normalize(Object.values(entry).join(" ")).includes(term));
-    if (!matches.length) continue;
-    fieldCount++;
-    lessonCount += matches.length;
-    const link = make("a","card");
-    link.href = lessonHash(field, matches[0].index);
-    link.style.setProperty("--accent", field.color);
-    link.style.setProperty("--tint", field.tint);
-    const canvas = make("canvas");
-    canvas.dataset.id = field.id;
-    canvas.setAttribute("aria-hidden","true");
-    const body = make("div","card-body");
-    const foot = make("div","card-foot");
-    foot.append(make("i","",field.english),make("span","", matches.length + " 个知识点"));
-    body.append(make("h3","",field.name), make("p","",term && !fieldMatch ? matches.map(m=>m.entry.title).join(" · ") : field.description), foot);
-    link.append(canvas,body);
-    link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      previousHash = location.hash;
-      openedFromLibrary = true;
-    });
-    cards.append(link);
-    figureObserver.observe(canvas);
+function connectDirectory() {
+  const query = document.querySelector("#query");
+  const form = document.querySelector("#find");
+  const hits = document.querySelector("#hits");
+  const volumes = document.querySelector("#volumes");
+  const results = document.querySelector("#results");
+  const index = [];
+  for (const volume of volumes.children) {
+    const book = volume.querySelector("h3").textContent;
+    for (const branch of volume.querySelectorAll(".branch")) {
+      const name = branch.querySelector("summary").textContent.trim();
+      for (const a of branch.querySelectorAll("a")) {
+        const isChapter = a.classList.contains("branch-read");
+        const title = isChapter ? name : a.textContent;
+        const context = isChapter ? book : book + " / " + name;
+        index.push({ title, context, url: a.href, key: normalize([title, context, a.dataset.keys || ""].join(" ")) });
+      }
+    }
   }
-  document.querySelector("#count").textContent = fieldCount + " 个领域 · " + lessonCount + " 个知识点";
-  document.querySelector("#empty").hidden = fieldCount !== 0;
-}
-
-const filterBar = document.querySelector("#filters");
-function setGroup(value) {
-  group = value;
-  for (const button of filterBar.children) button.setAttribute("aria-pressed",String(button.textContent === group));
-  renderDirectory();
-}
-for (const label of ["全部领域","数与结构","空间与变化","数据与应用"]) {
-  const button = make("button","",label);
-  button.type = "button";
-  button.addEventListener("click",()=>setGroup(label));
-  filterBar.append(button);
-}
-setGroup(group);
-query.addEventListener("input",renderDirectory);
-document.querySelector("#clear").addEventListener("click",()=>{
-  query.value = "";
-  setGroup("全部领域");
-  query.focus();
-});
-
-function showLocation() {
-  const match = /^#read\/([a-z]+)\/(\d+)$/.exec(location.hash);
-  const field = match && fields.find(item => item.id === match[1]);
-  const index = match ? Number(match[2]) - 1 : -1;
-  const entry = field && field.lessons[index];
-  if (!entry) {
-    if (reader.open) reader.close();
-    openedFromLibrary = false;
-    return;
+  function search() {
+    const term = normalize(query.value.trim());
+    results.hidden = !term;
+    volumes.hidden = Boolean(term);
+    hits.replaceChildren();
+    if (!term) return;
+    const found = index.filter(entry => entry.key.includes(term));
+    found.sort((a,b) => Number(normalize(b.title).includes(term)) - Number(normalize(a.title).includes(term)));
+    document.querySelector("#status").textContent = found.length ? "找到 " + found.length + " 条相关内容" : "未找到匹配内容，可换一个概念名称。";
+    for (const entry of found) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const context = document.createElement("small");
+      context.textContent = entry.context;
+      link.href = entry.url;
+      link.append(context, entry.title);
+      item.append(link);
+      hits.append(item);
+    }
   }
-  activeField = field;
-  const values = {
-    "field-name": field.name + " / " + field.english, "lesson-title": entry.title,
-    explain: entry.explanation, formula: entry.formula, problem: entry.problem, solution: entry.solution
-  };
-  for (const [id,value] of Object.entries(values)) document.getElementById(id).textContent = value;
-  choices.replaceChildren(...field.lessons.map((item,i)=>new Option(item.title,String(i))));
-  choices.value = String(index);
-  if (!reader.open) reader.showModal();
-  reader.scrollTop = 0;
+  form.hidden = false;
+  query.addEventListener("input", search);
+  form.addEventListener("submit", event => event.preventDefault());
+  document.querySelector("#reset").addEventListener("click", () => {
+    query.value = "";
+    search();
+    query.focus();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "/" && !event.ctrlKey && !event.altKey && !event.metaKey && document.activeElement !== query) {
+      event.preventDefault();
+      query.focus();
+    } else if (event.key === "Escape" && document.activeElement === query) {
+      query.value = "";
+      search();
+    }
+  });
+  window.addEventListener("pageshow", search);
 }
 
-choices.addEventListener("change",()=>{
-  history.replaceState(null,"",lessonHash(activeField,Number(choices.value)));
-  showLocation();
-});
-function leaveReader() {
-  if (openedFromLibrary) history.back();
-  else {
-    history.replaceState(null,"",previousHash || "#library");
-    showLocation();
-    document.querySelector("#library").scrollIntoView();
-  }
+if (document.querySelector("#volumes")) {
+  restoreOldLink();
+  window.addEventListener("hashchange", restoreOldLink);
+  connectFigure();
+  connectDirectory();
 }
-reader.addEventListener("cancel",event=>{ event.preventDefault(); leaveReader() });
-document.querySelector("#close").addEventListener("click",leaveReader);
-window.addEventListener("hashchange",showLocation);
-showLocation();

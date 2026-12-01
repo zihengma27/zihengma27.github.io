@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d35"><meta name="description" content="整数中的乘法可以从两个方向观察：向下追踪一个数的因子，或把它放进按余数划分的类中。两种视角在模逆元处相遇。">
+<title>初等数论 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=2"><script defer src="atlas.js?v=2"></script>
+</head><body><a class="skip" href="#main">跳到正文</a>
+<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<details open><summary>数与结构</summary><a href="integers.html" aria-current="page">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
+<details><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
+<details><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
+<details><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
+<details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
+<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-algebra">数与结构</a></nav>
+<h1>初等数论</h1><span class="article-en" lang="en">Number Theory</span><p class="lead">整数中的乘法可以从两个方向观察：向下追踪一个数的因子，或把它放进按余数划分的类中。两种视角在模逆元处相遇。</p>
+<nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#divisibility">整除与最大公因数</a><a href="#primes">素数与唯一分解</a><a href="#modular">同余与剩余类</a><a href="#inverse">模逆元与互素性</a></nav>
+<section class="entry" aria-labelledby="divisibility"><h2 id="divisibility">整除与最大公因数</h2><p>若存在整数 k 使 b = ak，就说 a 整除 b。两个不全为零的整数的最大公因数，是其正公因数中最大的一个。把一个数减去另一个数的整数倍，公因数集合不变。</p><p>这给出辗转相除法的依据。每次用余数替代较大的非负整数，非零余数严格下降，过程必定终止。沿除法等式反向代回，还能将最大公因数表示为原来两个整数的线性组合。</p><div class="formula">gcd(a, b) = gcd(b, a mod b)，a ≥ b &gt; 0</div></section>
+<section class="entry" aria-labelledby="primes"><h2 id="primes">素数与唯一分解</h2><p>大于 1 的正整数，若正因数只有 1 与自身，就是素数。算术基本定理断言，每个大于 1 的整数都能分解成素数的乘积，忽略次序后分解唯一。</p><p>存在性可通过<a class="concept-link" href="logic.html#induction">强归纳</a>得到。唯一性依赖欧几里得引理：素数整除两个整数的积时，必整除其中至少一个。把不同整数的分解写在一起，逐个取较小的素数指数就得到最大公因数。</p></section>
+<section class="entry" aria-labelledby="modular"><h2 id="modular">同余与剩余类</h2><p>若 m 整除整数 a 与 b 的差，就称它们模 m 同余。固定正整数 m 后，同余关系把整数分成 m 类。改变某一类的代表元不会改变加法和乘法所得的类。</p><p>这种运算保留了与周期有关的信息。时钟上的时刻可以按周期相加，整数的高次幂也可在每一步乘法后只保留余数。</p><div class="formula">a ≡ b (mod m) ⇔ m ∣ (a − b)</div></section>
+<section class="entry" aria-labelledby="inverse"><h2 id="inverse">模逆元与互素性</h2><p>当 ax 与 1 模 m 同余时，x 的剩余类称为 a 的模逆元，其中 m &gt; 1。逆元存在恰好等价于 a 与 m 互素。</p><p>其原因来自贝祖等式。只要能写成 au + mv = 1，模 m 后便得到 au ≡ 1。反过来，任何 a 与 m 的公因数都必须整除左侧，因此只能取正公因数 1。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="sets.html#relations"><small>集合与映射</small>等价关系与商集</a><a href="structures.html#rings"><small>抽象代数</small>环、域与多项式</a></div></section>
+
+<nav class="paging" aria-label="章节翻页"><a href="systems.html"><small>上一章</small>数系与表示</a><a href="linear.html"><small>下一章</small>线性代数</a></nav><a class="back-index" href="index.html#vol-algebra">返回「数与结构」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

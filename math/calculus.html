@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d35"><meta name="description" content="微积分从两种操作出发：把尺度缩小以观察瞬时变化，把许多微小贡献累加以观察总量。微积分基本定理揭示两种操作之间的联系。">
+<title>微积分 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=2"><script defer src="atlas.js?v=2"></script>
+</head><body><a class="skip" href="#main">跳到正文</a>
+<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
+<details><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
+<details open><summary>极限与变化</summary><a href="calculus.html" aria-current="page">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
+<details><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
+<details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
+<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-analysis">极限与变化</a></nav>
+<h1>微积分</h1><span class="article-en" lang="en">Calculus</span><p class="lead">微积分从两种操作出发：把尺度缩小以观察瞬时变化，把许多微小贡献累加以观察总量。微积分基本定理揭示两种操作之间的联系。</p>
+<nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#limits">极限与连续</a><a href="#derivative">导数与局部线性化</a><a href="#integral">定积分与基本定理</a><a href="#gradient">多元微分、梯度与方向</a></nav>
+<section class="entry" aria-labelledby="limits"><h2 id="limits">极限与连续</h2><p>极限把「越来越近」写成精确的控制关系。若给定任意正误差 ε，总能找到正数 δ，使 0 &lt; |x − a| &lt; δ 时都有 |f(x) − L| &lt; ε，就称 f 在 a 处的极限为 L。这里 a 是定义域的聚点。</p><p>极限观察 a 附近的函数值。如果 f 在 a 有定义，且极限等于 f(a)，便说 f 在 a 连续。连续性允许把输入的微小变化转换成可控的输出变化。</p></section>
+<section class="entry" aria-labelledby="derivative"><h2 id="derivative">导数与局部线性化</h2><p>两点之间的差商衡量平均变化率。第二点趋近第一点时，若差商有有限极限，就得到导数。几何上它是切线斜率，物理上位置对时间的导数是瞬时速度。</p><p>可导意味着函数增量的主导项与输入增量成比例。余项除以增量后趋于零，这比仅仅声称切线贴近曲线更精确。复合函数逐层线性化，便得到链式法则。</p><div class="formula">f(a + h) = f(a) + f′(a)h + o(h)</div></section>
+<section class="entry" aria-labelledby="integral"><h2 id="integral">定积分与基本定理</h2><p>把区间划成小段，在每段中取一个样本值乘以段长。当最大段长趋于零，如果这些和无论如何取样都趋于同一个极限，就得到黎曼积分。被积函数的符号允许积分表达净积累。</p><p>对连续函数 f，变上限积分 A(x) 从 a 累积到 x。增大上限 h 时，新增部分的平均高度趋于 f(x)，于是 A′(x) = f(x)。因此可通过任一原函数的端点差计算定积分。</p><div class="formula">∫ₐᵇ f(x) dx = F(b) − F(a)，F′ = f</div></section>
+<section class="entry" aria-labelledby="gradient"><h2 id="gradient">多元微分、梯度与方向</h2><p>多元函数的全微分用一个线性映射同时近似所有方向的增量。偏导数只沿坐标方向观察；各偏导数在邻域存在并在所考察点连续，是保证全微分存在的一个充分条件。</p><p>对欧氏空间上的可微实值函数，梯度把全微分写成<a class="concept-link" href="linear.html#inner">内积</a>。沿单位方向 u 的变化率为梯度在 u 上的投影。当梯度非零时，它指向瞬时增长最快的方向，并垂直于正则等值面。</p><div class="formula">Dᵤf(x) = ∇f(x) · u</div></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="real.html#uniform"><small>实分析与测度</small>逐点收敛与一致收敛</a><a href="equations.html#initial"><small>微分方程</small>常微分方程与初值</a></div></section>
+
+<nav class="paging" aria-label="章节翻页"><a href="manifolds.html"><small>上一章</small>曲线与微分几何</a><a href="real.html"><small>下一章</small>实分析与测度</a></nav><a class="back-index" href="index.html#vol-analysis">返回「极限与变化」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

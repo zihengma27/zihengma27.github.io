@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d35"><meta name="description" content="每次数系扩充都让一类原本受限的运算获得更广的定义域。运算、顺序与极限在不同数系中扮演不同角色。">
+<title>数系与表示 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=2"><script defer src="atlas.js?v=2"></script>
+</head><body><a class="skip" href="#main">跳到正文</a>
+<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details open><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html" aria-current="page">数系与表示</a></details>
+<details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
+<details><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
+<details><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
+<details><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
+<details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
+<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-foundations">数学的语言</a></nav>
+<h1>数系与表示</h1><span class="article-en" lang="en">Number Systems</span><p class="lead">每次数系扩充都让一类原本受限的运算获得更广的定义域。运算、顺序与极限在不同数系中扮演不同角色。</p>
+<nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#integers">自然数、整数与有理数</a><a href="#real">实数的完备性</a><a href="#complex">复数与复平面</a><a href="#expansions">进位制与表示精度</a></nav>
+<section class="entry" aria-labelledby="integers"><h2 id="integers">自然数、整数与有理数</h2><p>自然数刻画计数与次序。加入加法逆元得到整数，任意两个整数的差都有意义。继续引入非零整数之比，就得到有理数。</p><p>同一个有理数可以有许多分数表示。通过交叉相乘确定等价关系后，分数的加减乘除都能在等价类上良好定义，除法的分母必须非零。</p></section>
+<section class="entry" aria-labelledby="real"><h2 id="real">实数的完备性</h2><p>有理数在数轴上稠密，任意两个不同的有理数之间还有有理数。但有些有理数列可以无限逼近一个量，却在有理数中没有极限，例如逐位逼近 √2 的小数。</p><p>实数填补了这些间隙。它的<a class="concept-link" href="sets.html#orders">上确界性质</a>说明，每个非空、有上界的实数集合都有实数上确界。介值定理和单调有界数列的收敛性都依赖这种完备性。</p></section>
+<section class="entry" aria-labelledby="complex"><h2 id="complex">复数与复平面</h2><p>复数写成 a + bi，其中 a、b 是实数，i² = −1。在复平面上，实部给出横坐标，虚部给出纵坐标，复数的模就是该点到原点的距离。</p><p>非零复数还可由模和<a class="concept-link" href="complex.html#euler">辐角</a>表示。相乘时模相乘、辐角相加，所以乘一个模为 1 的复数等同于绕原点旋转。辐角相差 2π 的整数倍对应同一个方向。</p><div class="formula">z = r(cos θ + i sin θ)，r = |z|</div></section>
+<section class="entry" aria-labelledby="expansions"><h2 id="expansions">进位制与表示精度</h2><p>在 b 进制中，每一位的权是 b 的整数次幂。整数部分使用非负次幂，小数部分使用负次幂。换进制改变的是记号，表示的数值保持一致。</p><p>一个最简分数能否写成有限小数，取决于分母是否整除某个 b 的幂。因此 1/10 可以在十进制中有限表示，却在二进制中无限循环，这也是浮点舍入的来源之一。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="real.html#sequences"><small>实分析与测度</small>数列、级数与收敛</a><a href="complex.html#euler"><small>复分析</small>复指数与旋转</a></div></section>
+
+<nav class="paging" aria-label="章节翻页"><a href="sets.html"><small>上一章</small>集合与映射</a><a href="integers.html"><small>下一章</small>初等数论</a></nav><a class="back-index" href="index.html#vol-foundations">返回「数学的语言」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

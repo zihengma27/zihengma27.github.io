@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d35"><meta name="description" content="概率把事件当作集合，并用一个总量为 1 的测度表示不确定性。随机变量把结果转成可计算的数，极限定理连接单次波动与长期规律。">
+<title>概率论 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=2"><script defer src="atlas.js?v=2"></script>
+</head><body><a class="skip" href="#main">跳到正文</a>
+<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
+<details><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
+<details><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
+<details open><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html" aria-current="page">概率论</a><a href="statistics.html">数理统计</a></details>
+<details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
+<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-random">离散与随机</a></nav>
+<h1>概率论</h1><span class="article-en" lang="en">Probability</span><p class="lead">概率把事件当作集合，并用一个总量为 1 的测度表示不确定性。随机变量把结果转成可计算的数，极限定理连接单次波动与长期规律。</p>
+<nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#events">样本空间、事件与分布</a><a href="#conditional">条件概率、独立与贝叶斯公式</a><a href="#moments">期望、方差与协方差</a><a href="#laws">大数定律与中心极限定理</a></nav>
+<section class="entry" aria-labelledby="events"><h2 id="events">样本空间、事件与分布</h2><p>样本空间列出可能结果，事件是其中的<a class="concept-link" href="real.html#measure">可测子集</a>，概率测度为事件赋值。只有在有限个基本结果等可能时，事件概率才可直接用有利结果数除以总结果数。</p><p>实值随机变量是样本空间到实数的可测映射。它的分布说明数值落入各个区间的概率，因此可以忽略产生该变量的具体机制，直接研究它的数值规律。</p></section>
+<section class="entry" aria-labelledby="conditional"><h2 id="conditional">条件概率、独立与贝叶斯公式</h2><p>已知事件 B 发生后，把观察范围缩小到 B，并按 P(B) 重新归一化，就得到条件概率。若 P(A ∩ B) = P(A)P(B)，则 A 与 B 独立。</p><p>联合概率既能按先 A 后 B 分解，也能按先 B 后 A 分解。令两种分解相等便得到贝叶斯公式，说明观察到 B 后如何用似然 P(B | A) 和先验 P(A) 更新 A 的概率。</p><div class="formula">P(A | B) = P(B | A)P(A)/P(B)，P(A)、P(B) &gt; 0</div></section>
+<section class="entry" aria-labelledby="moments"><h2 id="moments">期望、方差与协方差</h2><p>期望按概率对取值加权。离散分布对各取值求和，具有密度的连续分布则对取值乘密度积分。期望的线性性允许逐项处理有限和，无须假定这些变量独立。</p><p>方差是对均值的平方偏差的期望。两个变量之和的方差还包含协方差项，反映它们是否倾向于共同偏离均值。独立且具有有限二阶矩的变量协方差为零。</p><div class="formula">Var(X + Y) = Var(X) + Var(Y) + 2 Cov(X, Y)</div></section>
+<section class="entry" aria-labelledby="laws"><h2 id="laws">大数定律与中心极限定理</h2><p>对独立同分布且绝对一阶矩有限的样本，<a class="concept-link" href="statistics.html#sample">样本均值</a>依概率收敛到总体均值。它说明均值的随机偏离在固定误差尺度下越来越不常见。</p><p>当总体方差有限且严格为正时，经典中心极限定理还刻画偏离的形状。将样本均值减去总体均值，再除以 σ/√n，所得变量依分布趋近标准正态。这一结论也适用于许多本身并非正态的总体。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="real.html#measure"><small>实分析与测度</small>可测集与测度</a><a href="statistics.html#interval"><small>数理统计</small>标准误与置信区间</a></div></section>
+
+<nav class="paging" aria-label="章节翻页"><a href="graphs.html"><small>上一章</small>图论</a><a href="statistics.html"><small>下一章</small>数理统计</a></nav><a class="back-index" href="index.html#vol-random">返回「离散与随机」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>
