@@ -37,7 +37,7 @@ export function plate(title, caption, parameter, range, draw, spatial = false) {
 }
 
 export class Board {
-  constructor(canvas, spatial = false) {
+  constructor(canvas, spatial = false, { width: sceneWidth = W, height: sceneHeight = H } = {}) {
     const box = canvas.getBoundingClientRect();
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     const width = Math.max(1, Math.round(box.width * ratio));
@@ -48,13 +48,13 @@ export class Board {
     }
     this.ctx = canvas.getContext("2d");
     // Spatial models are centered, so a tall, narrow viewport can use more of its height.
-    const canvasSpan = spatial ? W * 0.76 : W;
-    const zoom = Math.min(width / canvasSpan, height / H);
+    const canvasSpan = spatial ? sceneWidth * 0.76 : sceneWidth;
+    const zoom = Math.min(width / canvasSpan, height / sceneHeight);
     this.minimumText = 12 * ratio / zoom;
     this.ctx.setTransform(1, 0, 0, 1, 0, 0);
     this.ctx.fillStyle = C.ground;
     this.ctx.fillRect(0, 0, width, height);
-    this.ctx.setTransform(zoom, 0, 0, zoom, (width - W * zoom) / 2, (height - H * zoom) / 2);
+    this.ctx.setTransform(zoom, 0, 0, zoom, (width - sceneWidth * zoom) / 2, (height - sceneHeight * zoom) / 2);
     this.ctx.lineCap = "round";
     this.ctx.lineJoin = "round";
   }

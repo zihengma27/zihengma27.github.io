@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffdf00"><meta name="description" content="实分析追问极限论证依赖的条件：一个逼近过程何时收敛，极限能否与积分交换，哪些集合可以赋予一致的大小。">
-<title>实分析与测度 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=3"><script defer src="atlas.js?v=2"></script><link rel="stylesheet" href="illustrations/illustrations.css?v=1"><script type="module" src="illustrations/viewer.js?v=1"></script>
+<title>实分析与测度 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=3"><script defer src="atlas.js?v=2"></script><link rel="stylesheet" href="illustrations/illustrations.css?v=1"><script type="module" src="illustrations/viewer.js?v=1"></script><link rel="stylesheet" href="illustrations/fourier.css?v=1"><script type="module" src="illustrations/fourier.js?v=1"></script>
 </head><body><a class="skip" href="#main">跳到正文</a>
 <header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
 <main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
@@ -13,9 +13,65 @@
 <details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
 <article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-analysis">极限与变化</a></nav>
 <h1>实分析与测度</h1><span class="article-en" lang="en">Real Analysis</span><p class="lead">实分析追问极限论证依赖的条件：一个逼近过程何时收敛，极限能否与积分交换，哪些集合可以赋予一致的大小。</p>
-<nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#sequences">数列、级数与收敛</a><a href="#uniform">逐点收敛与一致收敛</a><a href="#measure">可测集与测度</a><a href="#lebesgue">勒贝格积分与极限交换</a></nav>
+<nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#sequences">数列、级数与收敛</a><a href="#uniform">逐点收敛与一致收敛</a><a href="#fourier">傅里叶级数</a><a href="#measure">可测集与测度</a><a href="#lebesgue">勒贝格积分与极限交换</a></nav>
 <section class="entry" aria-labelledby="sequences"><h2 id="sequences">数列、级数与收敛</h2><p>数列收敛到 L，指对任一正误差，从某项起后面所有项都落在 L 的<a class="concept-link" href="topology.html#open">误差邻域</a>中。柯西条件只比较足够靠后的项彼此有多接近，在实数中它与收敛等价。</p><p>无穷级数的意义由部分和数列决定。通项趋零是收敛的必要条件，却不足以保证收敛。调和级数的每一项都趋零，尾部按长度加倍分组后，每组仍至少累积一个固定正量。</p></section>
 <section class="entry" aria-labelledby="uniform"><h2 id="uniform">逐点收敛与一致收敛</h2><p>函数列逐点收敛时，在每个固定输入处都能通过增加项数来控制误差。一致收敛要求给定误差后，能选择同一个项数控制定义域内全部输入。</p><p>连续函数列若一致收敛，其极限仍连续。在 [0, 1] 上，xⁿ 在 1 处恒为 1，在每个小于 1 的点趋于 0，极限在 1 处不连续。这也说明该收敛只能是逐点的。</p></section>
+<section class="entry" aria-labelledby="fourier">
+  <h2 id="fourier">傅里叶级数</h2>
+  <p>把周期波形分解成不同频率的波，再把它们加回去，就能看见傅里叶级数怎样逼近原波形。这里的三种波形周期都是 2π，每支旋转矢量的纵向分量贡献一项，末端的高度就是这些项的和。</p>
+  <figure class="illustration fourier-model" data-fourier hidden>
+    <figcaption><strong>旋转矢量与波形重建</strong></figcaption>
+    <div class="fourier-controls">
+      <fieldset class="fourier-presets">
+        <legend>目标波形</legend>
+        <div class="fourier-options">
+          <label><input type="radio" name="fourier-waveform" value="square" checked><span>方波</span></label>
+          <label><input type="radio" name="fourier-waveform" value="triangle"><span>三角波</span></label>
+          <label><input type="radio" name="fourier-waveform" value="sawtooth"><span>锯齿波</span></label>
+        </div>
+      </fieldset>
+      <div class="fourier-range">
+        <label for="fourier-terms">非零谐波</label><span id="fourier-term-value" aria-hidden="true"></span>
+        <input id="fourier-terms" type="range" min="1" max="24" step="1" value="5">
+      </div>
+      <div class="fourier-timeline">
+        <button id="fourier-play" class="illustration-play" type="button">播放</button>
+        <div class="fourier-range">
+          <label for="fourier-phase">相位 θ</label><span id="fourier-phase-value" aria-hidden="true"></span>
+          <input id="fourier-phase" type="range" min="0" max="360" step="0.5" value="55">
+        </div>
+      </div>
+    </div>
+    <div class="fourier-panels">
+      <div class="fourier-panel">
+        <h3>首尾相接的旋转矢量</h3>
+        <canvas id="fourier-vectors" role="img" aria-label="旋转矢量首尾相接。黄色末端投到纵轴后的高度等于部分和。" aria-describedby="fourier-readout"></canvas>
+      </div>
+      <div class="fourier-panel">
+        <h3>一周期内的波形</h3>
+        <canvas id="fourier-wave" role="img" aria-label="虚线是目标波形，实线是傅里叶部分和。金点表示当前相位的位置。" aria-describedby="fourier-readout"></canvas>
+        <div class="fourier-legend"><span>目标波形</span><span class="fourier-sum-key">部分和</span><span class="fourier-phase-key">当前相位</span></div>
+      </div>
+    </div>
+    <dl class="fourier-values" id="fourier-readout">
+      <div><dt>目标 f(θ)</dt><dd id="fourier-target"></dd></div>
+      <div><dt>部分和 S<sub id="fourier-order">9</sub>(θ)</dt><dd id="fourier-sum"></dd></div>
+      <div><dt>绝对差</dt><dd id="fourier-error"></dd></div>
+    </dl>
+    <div class="fourier-spectrum-wrap">
+      <h3>谐波振幅 |b<sub>n</sub>| <span>亮色表示参与叠加的项</span></h3>
+      <canvas id="fourier-spectrum" role="img" aria-label="各阶谐波的振幅柱状图，亮色为当前使用的谐波。" aria-describedby="fourier-rule"></canvas>
+    </div>
+    <p class="illustration-note fourier-rule" id="fourier-rule"></p>
+  </figure>
+  <noscript><p>启用 JavaScript 后可以播放模型和调节参数。</p></noscript>
+  <details class="fourier-details">
+    <summary>系数与收敛</summary>
+    <p>对可积的 2π 周期函数，可以用积分计算傅里叶系数。展开形式包括常数项、余弦项和正弦项。图中的三种波形都是奇函数，因此只留下正弦项。</p>
+    <div class="formula">b<sub>n</sub> = (1/π) ∫<sub>−π</sub><sup>π</sup> f(t) sin(nt) dt　　S<sub>N</sub>(θ) = ∑<sub>n=1</sub><sup>N</sup> b<sub>n</sub> sin(nθ)</div>
+    <p>对图中的方波和锯齿波，部分和在连续处趋于原值，在跳跃处趋于左右极限的平均。加项时，跳跃附近的过冲逐渐挤向跳跃点，峰值仍然高出原波形，这就是吉布斯现象。<a class="concept-link" href="https://dlmf.nist.gov/6.16">NIST · 吉布斯现象</a></p>
+  </details>
+</section>
 <section class="entry" aria-labelledby="measure"><h2 id="measure">可测集与测度</h2><p>σ 代数是一族包含全集、对补集与可数并封闭的集合。测度在这族集合上赋予非负大小，要求空集大小为零，且可数个两两不交集合的并具有可加的大小。</p><p>长度、面积和概率都能放进这套结构。勒贝格测度把区间长度推广到更广的集合族，<a class="concept-link" href="probability.html#events">概率测度</a>则额外规定全集的测度为 1。测度为零的例外集合引出了「几乎处处」这一表述。</p></section>
 <section class="entry" aria-labelledby="lebesgue"><h2 id="lebesgue">勒贝格积分与极限交换</h2><p>先给只取有限多个非负值的简单函数定义积分：把每个值乘以对应集合的测度再相加。对非负可测函数，取所有不超过它的非负简单函数积分的上确界，便得到勒贝格积分。</p><p>控制收敛定理给出交换极限与积分的一组条件：函数可测、几乎处处收敛，且绝对值都被同一可积函数控制。这个控制排除了积分质量集中到越来越窄的区域而被逐点极限忽略的情形。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="probability.html#events"><small>概率论</small>样本空间、事件与分布</a><a href="numerical.html#error"><small>数值分析</small>误差、条件性与稳定性</a></div></section>
 <p class="reference">延伸阅读　<a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/">MIT · Real Analysis</a></p>
