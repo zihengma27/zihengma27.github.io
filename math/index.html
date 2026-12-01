@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101524">
+  <meta name="description" content="探索八个数学领域的核心概念、公式与例题，动手观察环面的几何结构。">
+  <title>数学图鉴 · Math Atlas</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="knowledge.js"></script>
+  <script defer src="figures.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <a class="skip" href="#library">跳到领域目录</a>
+  <header class="topbar"><div class="wrap nav">
+    <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">∿</span>数学图鉴 <span class="brand-en" lang="en">MATH ATLAS</span></a>
+    <nav aria-label="主导航"><a class="here" href="#library">领域目录</a><a href="../index.html">个人主页</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">数学图鉴<span lang="en">Math Atlas</span></h1>
+        <p>从整数的余数到曲面的形状，沿着概念、公式和例题，探索数学的八个领域。</p>
+        <a class="primary" href="#library"><span class="grid-icon" aria-hidden="true">⊞</span> 浏览领域</a>
+      </div>
+      <figure class="cover">
+        <figcaption><span>几何实验 · 环面</span><i lang="en">Torus</i></figcaption>
+        <canvas id="torus" role="img" aria-label="环面的三维网格投影。调整截面半径，可以观察管身粗细和中心孔径的变化。"></canvas>
+        <div class="figure-controls"><label for="radius">截面半径 <i>r</i></label><input type="range" id="radius" min="0.25" max="0.80" step="0.01" value="0.52"><output id="radius-value" for="radius">0.52</output></div>
+      </figure>
+    </section>
+    <section id="library" aria-labelledby="library-title">
+      <div class="library-head"><div><h2 id="library-title">领域目录</h2><p id="count" aria-live="polite"></p></div>
+        <label class="search"><span class="lens" aria-hidden="true"></span><input type="search" id="query" aria-label="搜索领域、概念或公式" placeholder="搜索领域、概念或公式"></label>
+      </div>
+      <div class="filters" aria-label="按类别筛选" role="group" id="filters"></div>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="empty" hidden><p>没有找到匹配的知识点。</p><button id="clear" type="button">重置筛选</button></div>
+      <noscript>请开启 JavaScript 以浏览知识目录和交互图形。</noscript>
+    </section>
+  </main>
+  <footer class="wrap"><span>数学图鉴 <i>Math Atlas</i></span><a href="#title">回到页首</a></footer>
+  <dialog id="reader" aria-labelledby="lesson-title">
+    <div class="reader-top"><span id="field-name"></span><button id="close" aria-label="关闭阅读窗口">×</button></div>
+    <article><h2 id="lesson-title"></h2><p id="explain"></p><div class="formula" id="formula"></div><h3>例题</h3><p id="problem"></p><h3>解法</h3><p id="solution"></p></article>
+    <div class="reader-bottom"><label for="lesson-choice">本领域知识点</label><select id="lesson-choice"></select></div>
+  </dialog>
+</body>
+</html>
