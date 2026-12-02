@@ -1,302 +1,155 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e7f3e9">
-  <meta name="description" content="Ziheng Ma 的个人主页。统计数学的基础、高阶理论、难题推导与数据分析实践。">
-  <title>Ziheng Ma — Applied Statistics & AI</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=4">
-  <link rel="stylesheet" href="./statistics.css?v=1">
-  <script src="./script.js?v=4" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">跳转到主要内容</a>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Ziheng Ma 首页"><span class="brand-symbol">z<span>m</span><i></i></span><span class="brand-caption">ZIHENG MA<span>PERSONAL SPACE / 01</span></span></a>
-    <nav aria-label="主导航">
-      <a href="./math/index.html" data-atlas-launch>数学图鉴</a>
-      <a href="./game.html">Game</a>
-    </nav>
-    <a class="header-contact" href="#contact">LET’S CONNECT <span aria-hidden="true">↗</span></a>
-  </header>
+<!doctype html>
+<html lang="zh-CN" class="atlas-home"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f2e5"><meta name="description" content="从数学语言与代数结构到几何、分析、概率和计算，按分支、概念及其联系阅读数学。">
+<title>数学图鉴 · 数学知识手册</title><link rel="icon" href="favicon.svg">
+<script>
+  (() => {
+    const root = document.documentElement;
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    if (!motion.matches || location.hash) return;
+    try {
+      if (sessionStorage.getItem('atlas-intro-seen')) return;
+      sessionStorage.setItem('atlas-intro-seen', '1');
+    } catch { /* Storage access is optional. */ }
 
-  <main id="main">
-    <section class="hero section-shell" id="home" aria-labelledby="hero-title">
-      <div class="hero-topline"><span><i class="status-dot"></i> A MIND IN EXPLORATION</span><span class="topline-right">STATISTICS × MATHEMATICS × AI</span></div>
-      <div class="hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow"><span>HELLO, WORLD.</span></p>
-          <div class="hero-role"><span class="role-line"></span>应用统计专业 <span class="role-separator">/</span> 本科生</div>
-          <h1 class="hero-statement" id="hero-title">在数据中发现规律，<br>用算法探索<span class="highlight">未来的可能。</span></h1>
-          <p class="hero-description">以统计为语言，以数学为工具，<br class="desktop-break">探索数据与智能交汇处的无限可能。</p>
-        </div>
-        <div class="hero-art" aria-label="由神经网络、轨道和数学曲线组成的交互式可视化">
-          <div class="art-corner corner-tl"></div><div class="art-corner corner-tr"></div><div class="art-corner corner-bl"></div><div class="art-corner corner-br"></div>
-          <div class="art-label"><span class="tiny-square"></span> NEURAL LANDSCAPE <span class="art-live">LIVE</span></div>
-          <canvas id="network-canvas" aria-hidden="true"></canvas>
-          <div class="art-equation equation-one">P(θ | D) ∝ P(D | θ) P(θ)</div>
-          <div class="art-equation equation-two">∇L(θ) → 0</div>
-          <div class="art-coordinate">x: <span id="coord-x">0.000</span><br>y: <span id="coord-y">0.000</span></div>
-          <div class="art-bottom"><span><i class="status-dot"></i> CONNECTING THE DOTS</span><span>FIG. 001</span></div>
-          <div class="floating-note"><span class="note-icon">∑</span><div>一切皆有迹可循<span>FIND THE SIGNAL IN THE NOISE</span></div></div>
-        </div>
+    const theme = document.querySelector('meta[name="theme-color"]');
+    const pageColor = theme.content;
+    const clearLaunch = (moveFocus = false) => {
+      if (!root.hasAttribute('data-atlas-launch')) return;
+      const skip = document.querySelector('.atlas-launch-skip');
+      const restoreFocus = moveFocus || document.activeElement === skip;
+      delete root.dataset.atlasLaunch;
+      theme.content = pageColor;
+      const content = document.getElementById('atlas-content');
+      if (content) content.inert = false;
+      if (restoreFocus) document.getElementById('atlas-heading')?.focus({ preventScroll: true });
+    };
+
+    root.dataset.atlasLaunch = 'play';
+    theme.content = '#131d27';
+    const cast = document.createElement('link');
+    cast.rel = 'preload';
+    cast.as = 'image';
+    cast.href = 'math/portraits/atlas-cast.webp';
+    document.head.append(cast);
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!root.hasAttribute('data-atlas-launch')) return;
+      const screen = document.querySelector('.atlas-launch');
+      if (getComputedStyle(screen).display === 'none') {
+        clearLaunch();
+        return;
+      }
+      document.getElementById('atlas-content').inert = true;
+      const skip = screen.querySelector('.atlas-launch-skip');
+      skip.addEventListener('click', () => clearLaunch(true));
+      skip.focus({ preventScroll: true });
+    }, { once: true });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !root.hasAttribute('data-atlas-launch')) return;
+      event.preventDefault();
+      clearLaunch(true);
+    });
+    for (const type of ['animationend', 'animationcancel']) {
+      document.addEventListener(type, (event) => {
+        if (event.animationName === 'atlas-launch-exit' && event.target.classList.contains('atlas-launch')) clearLaunch();
+      });
+    }
+    window.addEventListener('pagehide', () => clearLaunch());
+    motion.addEventListener('change', () => clearLaunch(), { once: true });
+  })();
+</script>
+<link rel="stylesheet" href="math/atlas.css?v=5"><link rel="stylesheet" href="math/atlas-launch.css?v=2"><script defer src="math/atlas.js?v=3"></script>
+</head><body>
+<div class="atlas-launch" role="dialog" aria-modal="true" aria-label="数学图鉴开场" hidden>
+  <div class="atlas-launch-scene" aria-hidden="true">
+    <div class="atlas-shot atlas-shot-numbers">
+      <div class="atlas-launch-pattern"></div>
+      <div class="atlas-launch-portrait atlas-launch-euler">
+        <div class="atlas-launch-print"></div>
+        <p class="atlas-launch-caption"><span>欧拉</span><i>e<sup>iπ</sup> + 1 = 0</i></p>
       </div>
-      <div class="hero-bottom"><span class="scroll-cue"><span aria-hidden="true">↓</span> SCROLL TO EXPLORE</span><span class="hero-quote">“不确定性之中，亦有优雅的秩序。”</span><span class="page-count">01 — 05</span></div>
-    </section>
-
-    <div class="formula-strip" aria-hidden="true"><div><span>f(x) = E[Y | X = x]</span><i>✳</i><span>DATA TELLS A STORY</span><i>✳</i><span>θ ← θ − η∇L(θ)</span><i>✳</i><span>STAY CURIOUS. KEEP EXPLORING.</span><i>✳</i><span>σ² = E[(X − μ)²]</span><i>✳</i></div></div>
-
-
-    <div class="stats-guide">
-      <section class="stats-section section-shell" id="foundations" aria-labelledby="foundations-title">
-        <span id="about" class="stats-bookmark" aria-hidden="true"></span>
-        <header class="stats-heading">
-          <div><h2 id="foundations-title">统计数学的基础架构</h2></div>
-          <p>从一次抽样到一个可信的结论，中间要回答四个问题。数据从哪来？我们要知道什么？怎么估计？还会错多少？</p>
-        </header>
-        <nav class="stats-index" aria-label="统计数学目录">
-          <a href="#foundations-title">基础与先修</a><a href="#advanced">高阶架构</a><a href="#hard-problems">难题与推导</a><a href="#practice">实践与延伸</a>
-        </nav>
-        <ol class="stats-flow" aria-label="从数据到统计决策的过程">
-          <li><strong>数据生成</strong><span>单位、抽样、测量与缺失</span></li>
-          <li><strong>定义目标</strong><span>总体参数、预测值或因果效应</span></li>
-          <li><strong>构造估计</strong><span>似然、矩条件、正则化或后验</span></li>
-          <li><strong>量化不确定性</strong><span>误差、覆盖率与决策风险</span></li>
-        </ol>
-
-        <div class="stats-foundations">
-          <article>
-            <h3>概率与抽样</h3>
-            <p>先写清谁是总体，什么是独立观测。条件期望把信息写进模型，全期望公式将组内平均汇总为总体平均。独立同分布且二阶矩有限时，样本均值的标准误为 σ/√n。</p>
-            <dl><div><dt>先修</dt><dd>集合、积分与条件概率</dd></div><div><dt>关键条件</dt><dd>重复测量和组内相关会改变方差，抽样权重会改变总体解释。</dd></div></dl>
-            <a href="./math/probability.html#laws">大数定律与中心极限定理</a>
-          </article>
-          <article>
-            <h3>线性代数与优化</h3>
-            <p>最小二乘把响应向量投影到设计矩阵的列空间。满列秩保证系数唯一，正交性则意味着残差与每个回归列的内积为零。凸性将局部信息转化为全局最优的依据。</p>
-            <dl><div><dt>先修</dt><dd>线性空间、内积、微分与凸函数</dd></div><div><dt>关键条件</dt><dd>共线时拟合值仍可唯一，单个系数可能无法唯一确定。</dd></div></dl>
-            <a href="./math/linear.html#inner">看懂正交投影</a>
-          </article>
-          <article>
-            <h3>估计、似然与风险</h3>
-            <p>似然在数据固定后比较参数。得分函数是对数似然的梯度。在正则模型中，Fisher 信息等于对数似然负曲率的期望。评价估计量时要先选择损失，平方损失下的均方误差等于方差加上偏差的平方。</p>
-            <dl><div><dt>先修</dt><dd>分布族、期望、求导与优化</dd></div><div><dt>关键条件</dt><dd>从可识别性开始，再检查参数边界和模型错设。</dd></div></dl>
-            <a href="./math/statistics.html#estimate">估计量与似然</a>
-          </article>
-          <article>
-            <h3>推断、预测与决策</h3>
-            <p>置信水平描述区间构造程序的长期覆盖率。预测区间还要计入未来一次观测的随机波动。做检验时先明确原假设和错误控制目标，做决策时则需要说明误判代价。</p>
-            <dl><div><dt>先修</dt><dd>抽样分布、标准误、条件分布</dd></div><div><dt>关键条件</dt><dd>同一批数据参与选模型后，计算区间和检验时要考虑选择过程。</dd></div></dl>
-            <a href="./math/statistics.html#interval">标准误与区间</a>
-          </article>
-        </div>
-        <aside class="stats-note"><strong>可识别性与精度</strong><p>可识别性决定总体分布是否足以确定目标，精度衡量有限样本能估得多准。下面从这两层分别走向因果推断和渐近理论。</p></aside>
-      </section>
-
-
-      <section class="stats-section section-shell" id="advanced" aria-labelledby="advanced-title">
-        <span id="interests" class="stats-bookmark" aria-hidden="true"></span>
-        <header class="stats-heading">
-          <div><h2 id="advanced-title">高阶统计架构</h2></div>
-          <p>经典理论从固定维、独立样本和可识别参数出发。这里逐一放宽条件，看看当维数、依赖、模型表达能力或研究目标改变时，需要换一套什么工具。</p>
-        </header>
-        <div class="stats-theory">
-          <details class="stats-disclosure" id="lan" open>
-            <summary><span><strong>渐近实验与效率下界</strong><small>似然曲率、局部渐近正态性、估计量效率</small></span></summary>
-            <div class="stats-detail">
-              <p>在适当正则的一维独立模型里，把参数从 θ₀ 挪动 h/√n，比较两种参数下整份数据的对数似然。局部曲率由单个观测的 Fisher 信息 I 描述。</p>
-              <p class="stats-equation">ℓ<sub>n</sub>(θ₀ + h/√n) − ℓ<sub>n</sub>(θ₀) = hΔ<sub>n</sub> − ½h²I + o<sub>P</sub>(1)，Δ<sub>n</sub> ⇒ N(0, I)</p>
-              <p>展开右端与高斯位移实验的对数似然同形。可以用它推导正则估计的渐近效率界。若参数改变数据的支持集，展开可能失效，收敛速度也会改变。</p>
-              <div class="stats-links"><a href="#endpoint">沿均匀分布端点的反例往下读</a><a href="https://www.cambridge.org/core/books/abs/asymptotic-statistics/local-asymptotic-normality/558B4798D5D70D9B1C3ABC15FAFE3BA7">van der Vaart · 局部渐近正态性</a></div>
-            </div>
-          </details>
-          <details class="stats-disclosure" id="semiparametric">
-            <summary><span><strong>半参数推断与正交估计</strong><small>干扰函数、影响函数、交叉拟合</small></span></summary>
-            <div class="stats-detail">
-              <p>想估计的可能只有一个数 τ，辅助结构却包含若干未知函数，例如倾向得分和条件均值。影响函数刻画目标对总体分布微小扰动的变化。有效影响函数在相应模型的切空间里给出效率界。</p>
-              <p>构造正交得分，使目标方程对干扰函数误差的一阶导数为零。交叉拟合用折外模型计算每条观测的得分。要获得根 n 推断，还需控制两类误差的乘积、权重与二阶矩。</p>
-              <div class="stats-links"><a href="#orthogonality">展开双重稳健余项</a><a href="https://academic.oup.com/ectj/article/21/1/C1/5056401">Chernozhukov 等 · 双重机器学习</a></div>
-            </div>
-          </details>
-          <details class="stats-disclosure" id="high-dimensional">
-            <summary><span><strong>高维统计与非渐近控制</strong><small>稀疏性、集中不等式、极小极大风险</small></span></summary>
-            <div class="stats-detail">
-              <p>当 p 随 n 增长，固定维近似往往失去意义。集中不等式直接控制有限 n 的坏事件概率，再用联合界或覆盖数比较许多方向。稀疏线性回归用 ℓ₁ 惩罚换取稳定性。</p>
-              <p>在标准化设计、适当受限特征值条件与独立次高斯噪声下，噪声最大相关常由 σ√(log p/n) 定标，稀疏 Lasso 的典型平方估计误差量级为 σ²s log p/n。误差小、选中正确变量与系数区间有效，是三个不同的保证。</p>
-              <div class="stats-links"><a href="#shrinkage">亲手推一遍软阈值</a><a href="https://www.cambridge.org/core/books/highdimensional-statistics/8A91ECEEC38F46DAB53E9FF8757C7A4E">Wainwright · 高维统计</a></div>
-            </div>
-          </details>
-          <details class="stats-disclosure" id="causal">
-            <summary><span><strong>因果推断与可识别性</strong><small>潜在结果、可交换性、重叠与敏感性</small></span></summary>
-            <div class="stats-detail">
-              <p>因果问题比较同一目标人群在不同干预下的潜在结果。对平均处理效应，若一致性、给定协变量的可交换性与重叠成立，可以在每个协变量层内比较条件均值，再按目标人群的分布积分。</p>
-              <p class="stats-equation">τ = E<sub>X</sub>[E(Y | A = 1, X) − E(Y | A = 0, X)]</p>
-              <p>建模前先画时间顺序与干预路径。处理后变量、碰撞点和几乎没有重叠的人群会改变可解释性。无法可靠辩护点识别时，可报告界或不同假设下的敏感性结果。</p>
-              <div class="stats-links"><a href="#identification">看两个同分布的因果模型</a><a href="https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf">Hernán 与 Robins · Causal Inference: What If</a></div>
-            </div>
-          </details>
-          <details class="stats-disclosure" id="bayes">
-            <summary><span><strong>层级贝叶斯与统计计算</strong><small>部分汇聚、后验预测、数值诊断</small></span></summary>
-            <div class="stats-detail">
-              <p>层级模型让各组参数既有各自的信息，也共享一个总体分布。小样本组通常更依靠共同结构。区间和预测来自后验分布，因此分析要同时说明观测模型、先验与目标量。</p>
-              <p>先检查先验生成的数据是否合理，再比较后验模拟能否复现与研究问题有关的分位数、极端值或组间差异。用多链诊断、有效样本量和 Monte Carlo 标准误评估计算精度。</p>
-              <div class="stats-links"><a href="https://mc-stan.org/docs/reference-manual/analysis.html">Stan 参考手册 · 后验计算诊断</a></div>
-            </div>
-          </details>
-          <details class="stats-disclosure" id="nonparametric">
-            <summary><span><strong>非参数估计与逆问题</strong><small>平滑性、正则化、维数灾难</small></span></summary>
-            <div class="stats-detail">
-              <p>当目标是一条曲线或密度，平滑度是模型约束。带宽小能保留局部结构，但参与平均的样本更少。以光滑密度的内点核估计为例，二阶核的典型偏差为 O(h²)，方差为 O(1/(nhᵈ))。</p>
-              <p>测量误差等逆问题还要反演一个观测算子。小奇异值会放大噪声，可按奇异值截断或使用 Tikhonov 正则化。估计速度取决于目标平滑性，也取决于观测过程丢失信息的程度。</p>
-              <div class="stats-links"><a href="./math/linear.html#spectrum">复习谱分解</a><a href="https://www.cambridge.org/core/books/highdimensional-statistics/8A91ECEEC38F46DAB53E9FF8757C7A4E">Wainwright · 非参数估计</a></div>
-            </div>
-          </details>
-          <details class="stats-disclosure" id="dependence">
-            <summary><span><strong>依赖数据与序贯分析</strong><small>长期方差、区块重抽样、反复查看</small></span></summary>
-            <div class="stats-detail">
-              <p>同一用户的多次观测或连续日期的数据可能相关。在满足适当弱依赖条件的平稳序列中，样本均值的渐近方差由自协方差之和决定。估计时可考虑按群组聚合或保留时间连续性的区块重抽样。</p>
-              <p>如果看到显著就立即停止，需使用适合停止规则的错误控制。监控和预测也要按时间切分验证，以贴近当时真实可取得的信息。</p>
-              <div class="stats-links"><a href="#multiplicity">从多次比较的概率算起</a><a href="#audit">查看分析审查清单</a></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-
-      <section class="stats-section section-shell" id="hard-problems" aria-labelledby="hard-title">
-        <span id="lab" class="stats-bookmark" aria-hidden="true"></span>
-        <header class="stats-heading">
-          <div><h2 id="hard-title">难题与推导</h2></div>
-          <p>这些题分别挑战渐近近似、总体现象的可识别性和分析流程中的选择偏差。每题列明假设，并给出可展开的推导。</p>
-        </header>
-
-        <div class="stats-problems">
-          <article class="stats-problem" id="endpoint">
-            <div class="stats-problem-type"><span>渐近理论</span><a href="#lan">关联 · 渐近实验</a></div>
-            <h3>参数是支撑集端点，为什么收敛速度是 n？</h3>
-            <p>设 X₁,…,Xₙ 独立同分布于 U(0, θ)，θ &gt; 0。取 M = max Xᵢ。求 M 的精确分布、无偏修正，以及 n(θ − M)/θ 的极限。再构造覆盖率恰为 1 − α 的区间。</p>
-            <details class="stats-answer" open><summary>展开推导</summary><div>
-              <p>对 0 ≤ t ≤ θ，所有样本都落在 [0,t] 的概率为 (t/θ)ⁿ。于是 E(M) = nθ/(n+1)，无偏估计为 (n+1)M/n。</p>
-              <p>对固定 z≥0，P[n(θ−M)/θ &gt; z] = (1−z/n)ⁿ（n≥z），趋于 e<sup>−z</sup>，所以极限为速率 1 的指数分布。</p>
-              <p>枢轴 M/θ 的 α 分位数为 α<sup>1/n</sup>。由于 M≤θ，区间 [M, M/α<sup>1/n</sup>] 的覆盖率恰为 1−α。这个例子中，改变 θ 会移动支持集，最大值捕捉到边界信息。</p>
-            </div></details>
-          </article>
-          <article class="stats-problem" id="identification">
-            <div class="stats-problem-type"><span>可识别性</span><a href="#causal">关联 · 因果推断</a></div>
-            <h3>观测分布一模一样，干预效果能不同吗？</h3>
-            <p>只有二元处理 A 与结果 Y 可观测。设隐变量 U 服从 Bernoulli(1/2)。两个模型都令 A=U，但模型一令 Y=U，模型二令 Y=A。比较观测分布与干预 A 的结果。</p>
-            <details class="stats-answer"><summary>展开推导</summary><div>
-              <p>两个模型在观测下都满足 A=Y，两点 (0,0) 和 (1,1) 各占一半。</p>
-              <p>干预 A=a 时，模型一仍给出 Y=U，所以两个干预下期望都为 1/2，平均效应为 0。模型二给出 Y=a，平均效应为 1。</p>
-              <p>同一观测分布对应两个目标值，说明仅靠样本无法确定这个效应。打破观察等价性需要研究设计或额外假设。这里即使量到了 U，U 层内也缺乏处理重叠。</p>
-            </div></details>
-          </article>
-          <article class="stats-problem" id="orthogonality">
-            <div class="stats-problem-type"><span>半参数推断</span><a href="#semiparametric">关联 · 正交估计</a></div>
-            <h3>两个辅助模型的误差，为什么在余项里相乘？</h3>
-            <p>设 e<sub>*</sub>(X) 是真实倾向得分，m<sub>a,*</sub>(X)=E(Y | A=a,X)。用候选函数 e、m₀、m₁ 构造增广得分，并假设 e 有正的重叠下界。求得分的期望偏差。</p>
-            <div class="stats-equation">g = m₁ − m₀ + A(Y − m₁)/e − (1 − A)(Y − m₀)/(1 − e)</div>
-            <details class="stats-answer"><summary>展开推导</summary><div>
-              <p>先对 X 取条件期望。第三项变成 e<sub>*</sub>(m<sub>1,*</sub>−m₁)/e，第四项同样按 A=0 的概率加权。</p>
-              <p>记 δ<sub>a</sub>=m<sub>a</sub>−m<sub>a,*</sub>，分别收集 δ₁ 与 δ₀ 的系数。相对于 τ=E(m<sub>1,*</sub>−m<sub>0,*</sub>)，偏差为：</p>
-              <p class="stats-equation">E(g) − τ = E[(e − e<sub>*</sub>)(δ₁/e + δ₀/(1 − e))]</p>
-              <p>任一类辅助函数正确时，等式右边为零。用 Cauchy–Schwarz 控制其绝对值，得到倾向得分误差与两组回归误差的 L² 范数乘积。若要做根 n 推断，还需以适当的收敛、矩与交叉拟合条件控制抽样项。</p>
-            </div></details>
-          </article>
-          <article class="stats-problem" id="shrinkage">
-            <div class="stats-problem-type"><span>高维与优化</span><a href="#high-dimensional">关联 · 稀疏性</a></div>
-            <h3>ℓ₁ 惩罚为什么会让系数恰好为零？</h3>
-            <p>在线性回归中令 XᵀX/n=I，定义 z=Xᵀy/n。研究目标函数 ‖y−Xβ‖²/(2n)+λ‖β‖₁。求各坐标的最优解，并说明列相关时哪一步失效。</p>
-            <details class="stats-answer"><summary>展开推导</summary><div>
-              <p>展开平方，除去与 β 无关的常数，目标分成逐坐标的 ½(βⱼ−zⱼ)²+λ|βⱼ|。在 βⱼ=0 处，绝对值的次梯度为 [−1,1]。</p>
-              <p>当 |zⱼ|≤λ，零进入次梯度区间，最优系数就是 0。其余情况分别在两侧求导，得到 β̂ⱼ=sign(zⱼ) max(|zⱼ|−λ,0)。</p>
-              <p>列相关时平方项含交叉项，坐标不再独立。坐标下降对当前残差的部分相关做软阈值，不能直接对初始 z 一次阈值化。</p>
-            </div></details>
-          </article>
-          <article class="stats-problem" id="multiplicity">
-            <div class="stats-problem-type"><span>错误率控制</span><a href="#dependence">关联 · 重复查看与依赖</a></div>
-            <h3>同时做 100 个检验，至少一次误报的概率是多少？</h3>
-            <p>设 100 个原假设均为真，p 值独立且连续均匀，逐个以 0.05 为阈值。计算至少一次误报的概率。若允许 p 值相互依赖，怎样控制这批检验的总体误报概率？</p>
-            <details class="stats-answer"><summary>展开推导</summary><div>
-              <p>无一误报的概率是 0.95<sup>100</sup>。补事件给出 1−0.95<sup>100</sup>≈99.41%。</p>
-              <p>用联合界，将单个阈值改为 α/100。只要每个真实原假设下的 p 值都有效，至少一次错误拒绝的概率不超过真实原假设个数乘以 α/100，因而不超过 α。这就是 Bonferroni 控制。</p>
-              <p>延伸时先选清目标。控制至少一次错报的概率，和控制报告结果中错误比例的期望，服务于不同决策。</p>
-            </div></details>
-          </article>
-        </div>
-      </section>
-
-
-      <section class="stats-section section-shell" id="practice" aria-labelledby="practice-title">
-        <header class="stats-heading">
-          <div><h2 id="practice-title">把理论用到真实数据</h2></div>
-          <p>同一份数据能回答的问题，取决于目标、观测机制和使用场景。先说明结论要服务什么，再选模型与验证方式。</p>
-        </header>
-
-        <div class="stats-scenarios">
-          <article><h3>估计一个总体量</h3><p>先确定目标人群和抽样单位。区分随机抽样、分层抽样与便利样本，再匹配权重、标准误和区间。</p><a href="#bias-demo">观察误差如何随样本量变动</a></article>
-          <article><h3>预测未来观测</h3><p>以部署时的信息为准划分训练与验证。时间、群组、个体要按真实使用方式切分，并报告校准、误差和关键子群表现。</p><a href="#dependence">依赖数据与序贯分析</a></article>
-          <article><h3>比较两种干预</h3><p>先写干预、对照、随访期限和目标人群。检查混杂和重叠，再选择标准化、加权或正交估计。</p><a href="#causal">因果推断与可识别性</a></article>
-        </div>
-
-        <div class="stats-case">
-          <h3>把一个项目拆开看</h3>
-          <p>假设某学习平台记录了「是否收到提醒」与「一周内是否完成学习」。预测完成率时，只使用提醒发送前可取得的信息。想估计提醒的效果时，先检查发送规则。如果平台专门提醒较不活跃的人，直接比较两组完成率会混入原来的活跃度差异。</p>
-          <p>一个可执行的设计是按用户随机分配提醒策略，报告按分配组估计的完成率差，给出绝对百分点和区间。如果只能使用已有日志，就明确目标人群、可测混杂因素和重叠范围，并展示结论对未测混杂假设的敏感性。</p>
-        </div>
-
-        <figure class="stats-bias" id="bias-demo" aria-labelledby="bias-title">
-          <figcaption><h3 id="bias-title">样本变大时，区间为何会更自信地错开？</h3><p>目标均值取 0。设独立正态观测的方差为 1，观测均值偏离目标 b。下面比较样本均值的重复抽样分布，和忽略偏差时所报区间的实际覆盖率。</p></figcaption>
-          <div class="bias-controls">
-            <label for="stats-n"><span>样本量 n</span><output id="stats-n-value" for="stats-n" aria-live="off">100</output><input id="stats-n" type="range" disabled min="25" max="1600" step="25" value="100"></label>
-            <label for="stats-b"><span>系统偏差 b</span><output id="stats-b-value" for="stats-b" aria-live="off">0.20</output><input id="stats-b" type="range" disabled min="0" max="0.60" step="0.025" value="0.20"></label>
-          </div>
-          <div class="bias-graph" id="stats-bias-plot" role="img" aria-label="样本均值的中央 95% 范围和目标均值 0">
-            <div class="bias-rail"><span class="bias-band"></span><span class="bias-zero"></span><span class="bias-center"></span></div>
-            <div class="bias-axis" aria-hidden="true"><span>−0.5</span><span>0</span><span>0.5</span><span>1</span></div>
-            <div class="bias-legend" aria-hidden="true"><span>目标均值</span><span>样本均值的中央 95% 范围</span><span>抽样分布中心</span></div>
-          </div>
-          <dl class="bias-values">
-            <div><dt>标准误</dt><dd id="stats-se">0.100</dd></div>
-            <div><dt>所报区间的半宽</dt><dd id="stats-width">0.196</dd></div>
-            <div><dt>实际覆盖率</dt><dd id="stats-coverage">48.4%</dd></div>
-          </dl>
-          <details class="stats-answer"><summary>查看模型与计算</summary><div><p>设 Xᵢ 独立同分布于 N(b,1)。样本均值 X̄ 服从 N(b,1/n)。所报区间 X̄±z/√n 覆盖目标 0 的概率为 Φ(z−b√n)−Φ(−z−b√n)，其中 z≈1.96。b 保持为正时，样本量增加会让分布集中在 b，覆盖率趋向 0。</p></div></details>
-        </figure>
-
-        <div class="stats-resources">
-          <section id="audit" aria-labelledby="audit-title">
-            <h3 id="audit-title">交付结论前的审查清单</h3>
-            <ol>
-              <li><strong>目标</strong> 写出对谁、在何时、估计什么，包括单位和比较方向。</li>
-              <li><strong>数据</strong> 记录筛选条件、缺失机制、重复观测和量测误差。</li>
-              <li><strong>假设</strong> 区分可用数据检查的诊断和依靠研究设计支撑的假设。</li>
-              <li><strong>不确定性</strong> 说明区间如何构造，是否纳入群组相关、模型选择或多次比较。</li>
-              <li><strong>可复现</strong> 固定数据快照与版本，保存切分方式和随机种子，报告会改变结论的敏感性分析。</li>
-            </ol>
-          </section>
-          <section aria-labelledby="reading-title">
-            <h3 id="reading-title">按目标继续读</h3>
-            <dl class="stats-routes">
-              <div><dt>数理推断</dt><dd>从似然、充分性与决策风险读到大样本推断。 <a href="https://ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/pages/lecture-notes/">MIT 数理统计讲义</a></dd></div>
-              <div><dt>高维与计算</dt><dd>先掌握投影、凸优化与误差分解，再读有限样本界。 <a href="./math/optimization.html#convex">数学图鉴 · 凸优化</a></dd></div>
-              <div><dt>因果与稳健推断</dt><dd>先读识别条件，再看辅助模型误差如何传递。 <a href="#identification">从不可识别的反例开始</a></dd></div>
-              <div><dt>补数学先修</dt><dd>数列、测度、概率、向量空间与数值分析。 <a href="./math/index.html" data-atlas-launch>打开数学图鉴</a></dd></div>
-            </dl>
-          </section>
-        </div>
-      </section>
+      <div class="atlas-launch-portrait atlas-launch-gauss">
+        <div class="atlas-launch-print"></div>
+        <p class="atlas-launch-caption"><span>高斯</span><i>φ(x) = e<sup>−x²/2</sup> / √(2π)</i></p>
+      </div>
+      <p class="atlas-launch-title"><span>数学图鉴</span><small lang="en">Atlas of Mathematics</small></p>
+      <i class="atlas-launch-symbol">∫</i><i class="atlas-launch-symbol">∑</i>
     </div>
-
-    <section class="contact section-shell section-spacing" id="contact" aria-labelledby="contact-title">
-      <div class="section-heading"><p class="section-index">04 / WHAT’S NEXT?</p><span class="section-line"></span><span class="section-note">THE NEXT DOT COULD BE YOU</span></div>
-      <div class="contact-content"><div class="contact-orbit" aria-hidden="true"><span>✳</span></div><p class="eyebrow">GOOD IDEAS BEGIN WITH A CONVERSATION.</p><h2 id="contact-title">以数据为起点，<br>让<span class="serif-accent">想法</span>相遇。</h2><p>关于统计、数学、AI，或是一个有趣的新想法。<br>期待与同样好奇的你交流。</p><div class="contact-actions"><a id="email-link" class="button button-primary" hidden>给我发邮件 <span aria-hidden="true">↗</span></a><a id="github-link" class="button button-outline" hidden target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><button class="button button-outline" id="copy-link" type="button">复制主页链接 <span aria-hidden="true">↗</span></button></div><span class="contact-note" id="contact-note">保持好奇，持续探索。</span></div>
-    </section>
-  </main>
-
-  <footer class="site-footer section-shell"><a class="footer-name" href="#home">Ziheng Ma<span>.</span></a><span>© <span id="year">2026</span> Ziheng Ma · Built with curiosity.</span><a class="back-top" href="#home">BACK TO TOP <span aria-hidden="true">↑</span></a></footer>
-  <div class="toast" role="status" aria-live="polite" id="toast"></div>
-</body>
-</html>
+    <div class="atlas-shot atlas-shot-space">
+      <div class="atlas-launch-pattern"></div>
+      <div class="atlas-launch-portrait atlas-launch-newton">
+        <div class="atlas-launch-print"></div>
+        <p class="atlas-launch-caption"><span>牛顿</span><i>F = dp/dt</i></p>
+      </div>
+      <div class="atlas-launch-portrait atlas-launch-riemann">
+        <div class="atlas-launch-print"></div>
+        <p class="atlas-launch-caption"><span>黎曼</span><i>ds² = ∑<sub>i,j</sub> g<sub>ij</sub> dx<sup>i</sup> dx<sup>j</sup></i></p>
+      </div>
+      <p class="atlas-launch-title"><span>运动与空间</span><small lang="en">Motion &amp; Space</small></p>
+      <i class="atlas-launch-symbol">∇</i><i class="atlas-launch-symbol">∂</i>
+    </div>
+    <div class="atlas-shot atlas-shot-symmetry">
+      <div class="atlas-launch-pattern"></div>
+      <div class="atlas-launch-portrait atlas-launch-noether">
+        <div class="atlas-launch-print"></div>
+        <p class="atlas-launch-caption"><span>埃米·诺特</span><i>∂L/∂t = 0 ⇒ dE/dt = 0</i></p>
+      </div>
+      <div class="atlas-launch-portrait atlas-launch-ramanujan">
+        <div class="atlas-launch-print"></div>
+        <p class="atlas-launch-caption"><span>拉马努金</span><i>p(5n + 4) ≡ 0 (mod 5)</i></p>
+      </div>
+      <p class="atlas-launch-title"><span>对称与无穷</span><small lang="en">Symmetry &amp; Infinity</small></p>
+      <i class="atlas-launch-symbol">π</i><i class="atlas-launch-symbol">∞</i>
+    </div>
+    <div class="atlas-launch-finale">
+      <div class="atlas-launch-pattern"></div>
+      <p class="atlas-finale-title" lang="en"><span>Welcome to the World of</span> <strong>Mathematics</strong></p>
+    </div>
+    <div class="atlas-launch-progress"></div>
+  </div>
+  <button class="atlas-launch-skip" type="button">跳过开场</button>
+</div>
+<div id="atlas-content">
+<a class="skip" href="#main">跳到正文</a>
+<header><nav class="wrap top" aria-label="主导航"><a class="brand" href="#main"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="#index">学科目录</a></div></nav></header>
+<main id="main"><section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1 id="atlas-heading" tabindex="-1">数学图鉴</h1><div class="en-title" lang="en">Atlas of Mathematics</div><p>从集合与证明出发，阅读数的结构、空间的形状与函数的变化，再走进随机现象和数学模型。</p><div class="hero-actions"><a class="cta" href="#index">浏览学科目录</a><a href="math/logic.html">从逻辑与证明读起</a></div></div><figure class="plate">
+<figcaption>单位圆与正弦曲线 <span lang="en">Unit circle</span></figcaption>
+<svg viewBox="0 0 500 195" role="img" aria-labelledby="plot-title"><title id="plot-title">单位圆上点的纵坐标与正弦曲线上点的高度相等</title>
+<defs><pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" fill="none" stroke="#8fbb9c" stroke-opacity=".15"/></pattern></defs>
+<rect width="500" height="195" fill="url(#grid)"/>
+<g fill="none" stroke="#89ad95" stroke-width="1"><path d="M22 98h171M106 15v165M203 98h273M210 16v163"/><circle cx="106" cy="98" r="66"/></g>
+<path d="M210 98.00 L212.08333333333334 94.55 L214.16666666666666 91.10 L216.25 87.68 L218.33333333333334 84.28 L220.41666666666666 80.92 L222.5 77.60 L224.58333333333334 74.35 L226.66666666666666 71.16 L228.75 68.04 L230.83333333333334 65.00 L232.91666666666666 62.05 L235 59.21 L237.08333333333334 56.46 L239.16666666666666 53.84 L241.25 51.33 L243.33333333333334 48.95 L245.41666666666666 46.71 L247.5 44.60 L249.58333333333334 42.65 L251.66666666666666 40.84 L253.75 39.19 L255.83333333333334 37.71 L257.9166666666667 36.38 L260 35.23 L262.0833333333333 34.25 L264.1666666666667 33.44 L266.25 32.81 L268.3333333333333 32.36 L270.4166666666667 32.09 L272.5 32.00 L274.5833333333333 32.09 L276.6666666666667 32.36 L278.75 32.81 L280.8333333333333 33.44 L282.9166666666667 34.25 L285 35.23 L287.0833333333333 36.38 L289.1666666666667 37.71 L291.25 39.19 L293.3333333333333 40.84 L295.4166666666667 42.65 L297.5 44.60 L299.5833333333333 46.71 L301.6666666666667 48.95 L303.75 51.33 L305.8333333333333 53.84 L307.9166666666667 56.46 L310 59.21 L312.0833333333333 62.05 L314.1666666666667 65.00 L316.25 68.04 L318.3333333333333 71.16 L320.4166666666667 74.35 L322.5 77.60 L324.5833333333333 80.92 L326.6666666666667 84.28 L328.75 87.68 L330.8333333333333 91.10 L332.9166666666667 94.55 L335 98.00 L337.0833333333333 101.45 L339.16666666666663 104.90 L341.25 108.32 L343.33333333333337 111.72 L345.41666666666663 115.08 L347.5 118.40 L349.58333333333337 121.65 L351.66666666666663 124.84 L353.75 127.96 L355.83333333333337 131.00 L357.91666666666663 133.95 L360 136.79 L362.08333333333337 139.54 L364.16666666666663 142.16 L366.25 144.67 L368.33333333333337 147.05 L370.41666666666663 149.29 L372.5 151.40 L374.58333333333337 153.35 L376.66666666666663 155.16 L378.75 156.81 L380.83333333333337 158.29 L382.91666666666663 159.62 L385 160.77 L387.08333333333337 161.75 L389.16666666666663 162.56 L391.25 163.19 L393.33333333333337 163.64 L395.41666666666663 163.91 L397.5 164.00 L399.58333333333337 163.91 L401.66666666666663 163.64 L403.75 163.19 L405.83333333333337 162.56 L407.91666666666663 161.75 L410 160.77 L412.08333333333337 159.62 L414.16666666666663 158.29 L416.25 156.81 L418.33333333333337 155.16 L420.41666666666663 153.35 L422.5 151.40 L424.58333333333337 149.29 L426.66666666666663 147.05 L428.75 144.67 L430.83333333333337 142.16 L432.91666666666663 139.54 L435 136.79 L437.08333333333337 133.95 L439.16666666666663 131.00 L441.25 127.96 L443.33333333333337 124.84 L445.41666666666663 121.65 L447.5 118.40 L449.58333333333337 115.08 L451.66666666666663 111.72 L453.75 108.32 L455.83333333333337 104.90 L457.91666666666663 101.45 L460 98.00" fill="none" stroke="#b9dbad" stroke-width="2.7"/>
+<line id="radius-line" x1="106" y1="98" x2="152.67" y2="51.33" stroke="#f0c77a" stroke-width="2.5"/>
+<path id="projection" d="M152.67 98V51.33H241.25" stroke="#dfc086" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+<g fill="#f5cf89"><circle id="point-p" cx="152.67" cy="51.33" r="4.5"/><circle id="point-q" cx="241.25" cy="51.33" r="4.5"/></g>
+<g fill="#c4d5c9" font-family="Georgia,serif" font-style="italic" font-size="15"><text x="90" y="114">O</text><text x="180" y="116">x</text><text x="114" y="22">y</text><text x="212" y="119">0</text><text x="329" y="119">π</text><text x="449" y="119">2π</text></g></svg>
+<div class="plot-tools"><label for="theta">角度 θ</label><input type="range" id="theta" min="0" max="360" value="45" aria-label="单位圆角度"><output for="theta" id="theta-val">45°</output></div>
+<a class="plate-read" href="math/geometry.html#circle">阅读「单位圆与三角函数」</a></figure></div></section>
+<section class="wrap directory" id="index"><div class="dir-head"><div><h2>学科目录</h2><p>六卷 · 十九个分支 · 七十七个概念小节</p></div><form role="search" id="find" hidden><label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="搜索分支与概念" placeholder="搜索分支与概念"><kbd>/</kbd></label></form></div>
+<div id="results" hidden><p role="status" id="status"></p><ul id="hits"></ul><button type="button" id="reset">返回完整目录</button></div><div id="volumes"><section class="volume" style="--tone:#25604f" id="vol-foundations"><div class="volume-head"><span class="sigil" aria-hidden="true">∀</span><div><h3>数学的语言</h3><span lang="en">Foundations</span></div></div><p>从命题、集合与映射开始，理解数学对象如何定义，结论如何成立。</p>
+<ul><li><details class="branch"><summary><span>逻辑与证明</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/logic.html">通读本章</a><a class="term" data-keys=" 命题是具有确定真值的陈述。含有自由变量的句子要先指定变量或加上量词，才能断定真假。「x² ≥ 0」的含义就取决于 x 在哪个数系中取值。" href="math/logic.html#statements">命题与蕴含</a><a class="term" data-keys="全称 存在 forall 全称量词 ∀ 把性质推广到指定范围内的每个对象，存在量词 ∃ 只要求其中有一个对象满足性质。书写定义时，变量的范围同量词本身一样重要。" href="math/logic.html#quantifiers">量词与顺序</a><a class="term" data-keys=" 直接证明从假设出发，用已知定义和定理推出结论。在经典逻辑中，蕴含与其逆否命题等价。要证明「平方为偶数的整数一定为偶数」，可以展开奇数的平方，说明它仍为奇数。" href="math/logic.html#deduction">直接证明、逆否与反证</a><a class="term" data-keys=" 归纳法依赖自然数的后继结构。先确定起点满足性质，再证明任意一步成立都足以推出下一步成立，两者共同覆盖从起点开始的所有自然数。" href="math/logic.html#induction">数学归纳法</a></div></details></li>
+<li><details class="branch"><summary><span>集合与映射</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/sets.html">通读本章</a><a class="term" data-keys="并集 交集 元素关系 x ∈ A 表示 x 属于 A，包含关系 A ⊆ B 表示 A 的每个元素都在 B 中。集合由其元素决定，列出的次序和重复次数均不改变集合。" href="math/sets.html#operations">元素、子集与集合运算</a><a class="term" data-keys="函数 单射 满射 双射 核与像 矩阵 映射 f 从定义域 A 的每个元素指定唯一的 B 中元素。B 是陪域，实际取到的元素组成像集。给定 B 的子集 U，它的原像收集所有被送入 U 的输入。" href="math/sets.html#maps">映射、像与原像</a><a class="term" data-keys=" 关系把一对对象联系起来。满足自反、对称、传递三条性质的关系称为等价关系。与给定元素等价的全部对象构成它的等价类。" href="math/sets.html#relations">等价关系与商集</a><a class="term" data-keys="偏序 sup 上界 偏序满足自反性、反对称性和传递性。两个元素可以互不可比，例如集合族按包含关系排序时，两个互不包含的集合之间没有先后。" href="math/sets.html#orders">偏序与上确界</a></div></details></li>
+<li><details class="branch"><summary><span>数系与表示</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/systems.html">通读本章</a><a class="term" data-keys=" 自然数刻画计数与次序。加入加法逆元得到整数，任意两个整数的差都有意义。继续引入非零整数之比，就得到有理数。" href="math/systems.html#integers">自然数、整数与有理数</a><a class="term" data-keys=" 有理数在数轴上稠密，任意两个不同的有理数之间还有有理数。但有些有理数列可以无限逼近一个量，却在有理数中没有极限，例如逐位逼近 √2 的小数。" href="math/systems.html#real">实数的完备性</a><a class="term" data-keys=" 复数写成 a + bi，其中 a、b 是实数，i² = −1。在复平面上，实部给出横坐标，虚部给出纵坐标，复数的模就是该点到原点的距离。" href="math/systems.html#complex">复数与复平面</a><a class="term" data-keys=" 在 b 进制中，每一位的权是 b 的整数次幂。整数部分使用非负次幂，小数部分使用负次幂。换进制改变的是记号，表示的数值保持一致。" href="math/systems.html#expansions">进位制与表示精度</a></div></details></li></ul></section>
+<section class="volume" style="--tone:#93522e" id="vol-algebra"><div class="volume-head"><span class="sigil" aria-hidden="true">⊕</span><div><h3>数与结构</h3><span lang="en">Algebra</span></div></div><p>从整数的因子到空间的对称，辨认不同对象所共有的运算规律。</p>
+<ul><li><details class="branch"><summary><span>初等数论</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/integers.html">通读本章</a><a class="term" data-keys="欧几里得算法 gcd 互素 若存在整数 k 使 b = ak，就说 a 整除 b。两个不全为零的整数的最大公因数，是其正公因数中最大的一个。把一个数减去另一个数的整数倍，公因数集合不变。" href="math/integers.html#divisibility">整除与最大公因数</a><a class="term" data-keys=" 大于 1 的正整数，若正因数只有 1 与自身，就是素数。算术基本定理断言，每个大于 1 的整数都能分解成素数的乘积，忽略次序后分解唯一。" href="math/integers.html#primes">素数与唯一分解</a><a class="term" data-keys=" 若 m 整除整数 a 与 b 的差，就称它们模 m 同余。固定正整数 m 后，同余关系把整数分成 m 类。改变某一类的代表元不会改变加法和乘法所得的类。" href="math/integers.html#modular">同余与剩余类</a><a class="term" data-keys=" 当 ax 与 1 模 m 同余时，x 的剩余类称为 a 的模逆元，其中 m &gt; 1。逆元存在恰好等价于 a 与 m 互素。" href="math/integers.html#inverse">模逆元与互素性</a></div></details></li>
+<li><details class="branch"><summary><span>线性代数</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/linear.html">通读本章</a><a class="term" data-keys=" 向量空间允许向量相加并乘以标量。由若干向量的全部线性组合得到它们张成的子空间。一组向量线性无关，意味着零向量只有系数全为零这一种组合方式。" href="math/linear.html#basis">向量空间、基与维数</a><a class="term" data-keys="函数 单射 满射 双射 核与像 矩阵 保持加法和数乘的映射称为线性映射。它在一组基上的取值决定整个映射。把这些取值的坐标排成列，就得到给定输入基和输出基下的矩阵。" href="math/linear.html#maps">线性映射、核与像</a><a class="term" data-keys="内积 正交 投影 dot product 实内积空间用一个对称、双线性、正定的内积同时定义长度和夹角。向量内积为零时称为正交。标准欧氏空间的内积等于对应坐标乘积之和。" href="math/linear.html#inner">内积、正交与投影</a><a class="term" data-keys="特征向量 eigenvalue 方阵作用在某个非零向量上，若结果是原向量的标量倍数，就得到一对特征值与特征向量。它们揭示了变换中保持的一维子空间。" href="math/linear.html#spectrum">特征值与谱分解</a></div></details></li>
+<li><details class="branch"><summary><span>抽象代数</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/structures.html">通读本章</a><a class="term" data-keys=" 群由集合和一种封闭的二元运算组成。运算满足结合律，存在单位元，并且每个元素都有逆元。这些条件保证群元素表示的操作可以接续，也可以撤销。" href="math/structures.html#groups">群与对称</a><a class="term" data-keys=" 环在加法交换群上再配以满足结合律和分配律的乘法。整数环允许加、减、乘，通常无法在其中进行任意非零除法。" href="math/structures.html#rings">环、域与多项式</a><a class="term" data-keys=" 群同态保持乘法结构，因而也保持单位元与逆元。双射同态称为同构；同构允许把一个群中的关系逐项翻译到另一个群中。" href="math/structures.html#morphisms">同态、同构与商群</a><a class="term" data-keys=" 群作用把抽象元素实现为集合上的可逆变换，而且群乘法与变换复合相符。一个点在全部作用下能到达的位置组成轨道，固定该点的元素形成稳定子群。" href="math/structures.html#actions">群作用与轨道</a></div></details></li></ul></section>
+<section class="volume" style="--tone:#376a80" id="vol-space"><div class="volume-head"><span class="sigil" aria-hidden="true">△</span><div><h3>空间与形状</h3><span lang="en">Geometry</span></div></div><p>从坐标、距离与角度，逐步走向连续性、曲率和全局形状。</p>
+<ul><li><details class="branch"><summary><span>欧氏与解析几何</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/geometry.html">通读本章</a><a class="term" data-keys=" 直角三角形两直角边的平方和等于斜边的平方。建立互相垂直且使用同一长度单位的坐标轴后，点的坐标差就是直角边的有向长度。" href="math/geometry.html#distance">距离与勾股定理</a><a class="term" data-keys=" 以原点为圆心、半径为 1 的圆称为单位圆。从正横轴起按逆时针方向转过 θ 角，圆上对应点的横、纵坐标分别定义为 cos θ 和 sin θ。弧度制下，这个角等于所经过的有向弧长。" href="math/geometry.html#circle">单位圆与三角函数</a><a class="term" data-keys=" 几何轨迹通过点共同满足的条件确定形状。平面内到两个焦点的距离之和为正常数且大于焦距的点形成椭圆，到一焦点与一条不经过它的准线等距的点形成抛物线。" href="math/geometry.html#conics">圆锥曲线与轨迹</a><a class="term" data-keys=" 等距变换保持任意两点的距离，因而保持线段长度、角度和全等关系。平移、旋转和反射是欧氏平面的基本等距变换。" href="math/geometry.html#isometries">等距变换与相似</a></div></details></li>
+<li><details class="branch"><summary><span>拓扑学</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/topology.html">通读本章</a><a class="term" data-keys=" 在度量空间中，开集中的每个点都能找到完全落在集合内的小开球。拓扑把这一结构抽象出来：空集和全集是开集，开集的任意并和有限交仍是开集。" href="math/topology.html#open">开集、邻域与拓扑</a><a class="term" data-keys=" 拓扑空间之间的映射连续，当且仅当目标空间每个开集的原像在出发空间中都是开集。这个定义把对所有点的局部控制合为一个统一条件。" href="math/topology.html#continuous">连续映射与同胚</a><a class="term" data-keys=" 紧致指任意开覆盖都能挑出有限子覆盖。它使局部信息有机会汇合成全局结论，例如非空紧空间上的连续实值函数必取到最大值和最小值。" href="math/topology.html#compact">紧致性与连通性</a><a class="term" data-keys="欧拉 Euler 把闭曲面分解成有限个顶点、边和圆盘状面，可以由三者的数量得到欧拉示性数。适当细分保持这个交错和，因此它记录曲面的一种整体性质。" href="math/topology.html#euler">曲面与欧拉示性数</a></div></details></li>
+<li><details class="branch"><summary><span>曲线与微分几何</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/manifolds.html">通读本章</a><a class="term" data-keys=" 参数曲线将参数区间中的每一点映到空间位置。对位置求导得到速度向量，它的方向给出切线，长度给出参数变化一单位时的瞬时行程。" href="math/manifolds.html#curves">参数曲线与弧长</a><a class="term" data-keys=" 一个 n 维流形在每一点附近都可用 n 个实坐标描述。不同坐标图可能在同一区域重叠；光滑流形要求它们之间的坐标变换足够光滑，使微分运算能跨图衔接。" href="math/manifolds.html#charts">流形、坐标图与切空间</a><a class="term" data-keys=" 把一个圆绕同平面内且不与它相交的直线旋转，就得到常见的环面。一个角 u 表示绕轴转到的位置，另一个角 v 表示管截面圆上的位置。" href="math/manifolds.html#torus">环面与周期坐标</a><a class="term" data-keys=" 对弧长参数 s 求单位切向量的变化率，其长度就是曲线的曲率。半径为 r 的圆具有常曲率 1/r，直线曲率为零。曲率区分快慢不同的转向。" href="math/manifolds.html#curvature">曲率与内蕴几何</a></div></details></li></ul></section>
+<section class="volume" style="--tone:#66558e" id="vol-analysis"><div class="volume-head"><span class="sigil" aria-hidden="true">∫</span><div><h3>极限与变化</h3><span lang="en">Analysis</span></div></div><p>沿着逼近、微分与积分，理解函数的局部行为和整体性质。</p>
+<ul><li><details class="branch"><summary><span>微积分</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/calculus.html">通读本章</a><a class="term" data-keys=" 极限把「越来越近」写成精确的控制关系。若给定任意正误差 ε，总能找到正数 δ，使 0 &lt; |x − a| &lt; δ 时都有 |f(x) − L| &lt; ε，就称 f 在 a 处的极限为 L。这里 a 是定义域的聚点。" href="math/calculus.html#limits">极限与连续</a><a class="term" data-keys="切线 derivative 两点之间的差商衡量平均变化率。第二点趋近第一点时，若差商有有限极限，就得到导数。几何上它是切线斜率，物理上位置对时间的导数是瞬时速度。" href="math/calculus.html#derivative">导数与局部线性化</a><a class="term" data-keys=" 把区间划成小段，在每段中取一个样本值乘以段长。当最大段长趋于零，如果这些和无论如何取样都趋于同一个极限，就得到黎曼积分。被积函数的符号允许积分表达净积累。" href="math/calculus.html#integral">定积分与基本定理</a><a class="term" data-keys=" 多元函数的全微分用一个线性映射同时近似所有方向的增量。偏导数只沿坐标方向观察；各偏导数在邻域存在并在所考察点连续，是保证全微分存在的一个充分条件。" href="math/calculus.html#gradient">多元微分、梯度与方向</a></div></details></li>
+<li><details class="branch"><summary><span>实分析与测度</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/real.html">通读本章</a><a class="term" data-keys=" 数列收敛到 L，指对任一正误差，从某项起后面所有项都落在 L 的误差邻域中。柯西条件只比较足够靠后的项彼此有多接近，在实数中它与收敛等价。" href="math/real.html#sequences">数列、级数与收敛</a><a class="term" data-keys="一致极限 函数列逐点收敛时，在每个固定输入处都能通过增加项数来控制误差。一致收敛要求给定误差后，能选择同一个项数控制定义域内全部输入。" href="math/real.html#uniform">逐点收敛与一致收敛</a><a class="term" data-keys="Fourier series 谐波 吉布斯 方波 三角波 锯齿波 频谱" href="math/real.html#fourier">傅里叶级数</a><a class="term" data-keys=" σ 代数是一族包含全集、对补集与可数并封闭的集合。测度在这族集合上赋予非负大小，要求空集大小为零，且可数个两两不交集合的并具有可加的大小。" href="math/real.html#measure">可测集与测度</a><a class="term" data-keys=" 先给只取有限多个非负值的简单函数定义积分：把每个值乘以对应集合的测度再相加。对非负可测函数，取所有不超过它的非负简单函数积分的上确界，便得到勒贝格积分。" href="math/real.html#lebesgue">勒贝格积分与极限交换</a></div></details></li>
+<li><details class="branch"><summary><span>复分析</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/complex.html">通读本章</a><a class="term" data-keys="欧拉 Euler 实指数函数由幂级数定义后，可以把自变量扩展为复数。令自变量为 iθ，偶数次幂与奇数次幂分别组合成余弦与正弦的级数，得到欧拉公式。" href="math/complex.html#euler">复指数与旋转</a><a class="term" data-keys=" 在开集上每一点都复可导的函数称为全纯函数。沿实轴和虚轴方向分别计算复导数，结果必须一致，这使实部 u 和虚部 v 的偏导数成对关联。" href="math/complex.html#holomorphic">全纯函数与柯西–黎曼条件</a><a class="term" data-keys=" 复路径积分沿有方向的曲线累加函数值乘以复位移。路径反向会改变积分符号，两段路径首尾相接则可以把沿途积分相加。" href="math/complex.html#integral">复路径积分与柯西定理</a><a class="term" data-keys=" 全纯函数在每一点附近都能展开成收敛的泰勒级数，因而一次复可导的要求带来了任意阶可导性。在环域中，洛朗展开进一步允许出现负整数次幂。" href="math/complex.html#series">解析展开与孤立奇点</a></div></details></li></ul></section>
+<section class="volume" style="--tone:#855269" id="vol-random"><div class="volume-head"><span class="sigil" aria-hidden="true">Σ</span><div><h3>离散与随机</h3><span lang="en">Discrete &amp; Stochastic</span></div></div><p>从有限集合的计数出发，研究连接关系、随机规律和统计推断。</p>
+<ul><li><details class="branch"><summary><span>组合数学</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/counting.html">通读本章</a><a class="term" data-keys=" 把对象划分为互不相交的几类，总数就是各类数量之和。若一个构造分若干步，且每个已有前缀的下一步选择数固定，就可将各步选择数相乘。" href="math/counting.html#rules">加法、乘法与双射</a><a class="term" data-keys=" 从 n 个不同元素中选出 k 个组成子集，其数目记为 C(n, k)。依次取出 k 个元素会给每个子集附加 k! 种顺序，除掉这些顺序便得到组合数公式。" href="math/counting.html#binomial">组合数与二项式定理</a><a class="term" data-keys=" 若把 n 个对象分入 k 个盒子，至少一个盒子含有不少于 ⌈n/k⌉ 个对象，其中 k 为正整数。这把对总数的约束转化成对局部占用的必然结论。" href="math/counting.html#pigeonhole">抽屉原理与容斥</a><a class="term" data-keys=" 递推关系用较小规模的结构描述较大规模的结构。只有同时给出足够的初始值，递推才唯一确定一个序列。不同分类方式能为同一序列产生不同的递推式。" href="math/counting.html#generating">递推与生成函数</a></div></details></li>
+<li><details class="branch"><summary><span>图论</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/graphs.html">通读本章</a><a class="term" data-keys="握手定理 简单无向图的每条边连接两个不同顶点，且同一对顶点之间至多一条边。顶点的度是与它关联的边数。把所有顶点的度相加，每条边恰好贡献两次。" href="math/graphs.html#degree">顶点、边与度数</a><a class="term" data-keys=" 路径沿相邻顶点前进。若无向图中两个顶点可通过路径相达，就称它们连通。将路径反向、拼接，并允许长度为零的路径，说明可达性是等价关系。" href="math/graphs.html#paths">路径、连通与分量</a><a class="term" data-keys=" 树是连通且不含环的无向图。树中任意两点间恰有一条简单路径，因为若有两条不同路径，它们分开再相遇的部分就会形成环。" href="math/graphs.html#trees">树与生成树</a><a class="term" data-keys=" 固定顶点顺序后，邻接矩阵 A 的第 i 行第 j 列记录顶点 i 到 j 的边。对简单无向图，它是对称的零一矩阵。改变顶点编号只会同步重排行和列。" href="math/graphs.html#matrix">邻接矩阵与游走</a></div></details></li>
+<li><details class="branch"><summary><span>概率论</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/probability.html">通读本章</a><a class="term" data-keys="随机变量 分布 distribution 样本空间列出可能结果，事件是其中的可测子集，概率测度为事件赋值。只有在有限个基本结果等可能时，事件概率才可直接用有利结果数除以总结果数。" href="math/probability.html#events">样本空间、事件与分布</a><a class="term" data-keys=" 已知事件 B 发生后，把观察范围缩小到 B，并按 P(B) 重新归一化，就得到条件概率。若 P(A ∩ B) = P(A)P(B)，则 A 与 B 独立。" href="math/probability.html#conditional">条件概率、独立与贝叶斯公式</a><a class="term" data-keys="均值 方差 协方差 variance 期望按概率对取值加权。离散分布对各取值求和，具有密度的连续分布则对取值乘密度积分。期望的线性性允许逐项处理有限和，无须假定这些变量独立。" href="math/probability.html#moments">期望、方差与协方差</a><a class="term" data-keys=" 对独立同分布且绝对一阶矩有限的样本，样本均值依概率收敛到总体均值。它说明均值的随机偏离在固定误差尺度下越来越不常见。" href="math/probability.html#laws">大数定律与中心极限定理</a></div></details></li>
+<li><details class="branch"><summary><span>数理统计</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/statistics.html">通读本章</a><a class="term" data-keys=" 样本是一组观测值，统计量是仅由样本计算得到的量。样本均值描述算术中心，中位数由排序决定，对少量极端观测通常更稳健。分位数进一步描述整个分布的位置结构。" href="math/statistics.html#sample">样本、统计量与描述</a><a class="term" data-keys=" 估计量是用来逼近未知参数的统计量。其期望与参数之差是偏差，其随机波动由方差刻画。在平方损失下，均方误差可以分为方差与偏差平方。" href="math/statistics.html#estimate">估计量与似然</a><a class="term" data-keys=" 标准误是估计量抽样分布的标准差。对独立同分布、方差有限的样本，样本均值的标准误为 σ/√n。总体标准差未知时，可用样本标准差估计。" href="math/statistics.html#interval">标准误与置信区间</a><a class="term" data-keys=" 线性回归把响应表示为解释变量的线性组合加上误差。最小二乘估计通过最小化残差平方和确定系数。几何上，拟合值是响应向量在设计矩阵列空间上的正交投影。" href="math/statistics.html#regression">线性回归与残差</a></div></details></li></ul></section>
+<section class="volume" style="--tone:#3f7061" id="vol-applied"><div class="volume-head"><span class="sigil" aria-hidden="true">≈</span><div><h3>模型与计算</h3><span lang="en">Applied Mathematics</span></div></div><p>把连续变化写成方程，再考察最优解、近似算法及其误差。</p>
+<ul><li><details class="branch"><summary><span>微分方程</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/equations.html">通读本章</a><a class="term" data-keys=" 常微分方程中的未知函数依赖一个自变量。给出 y′ = f(t, y) 相当于在时间与状态的每一点指定允许的速度。解曲线沿途的切向量必须与这个速度场相容。" href="math/equations.html#initial">常微分方程与初值</a><a class="term" data-keys=" 当变化率始终正比于当前状态时，方程 y′ = ky 给出指数演化。正比例系数导致幅度随时间增长，负比例系数导致幅度衰减，初值决定起始尺度。" href="math/equations.html#growth">指数演化与叠加</a><a class="term" data-keys=" 在自治系统中，速度为零的状态称为平衡点。从该点出发会一直停留在那里。稳定性考察从附近出发的轨道是否持续留在附近，渐近稳定还要求它们最终趋于该点。" href="math/equations.html#stability">平衡点与稳定性</a><a class="term" data-keys=" 未知量同时依赖空间与时间等多个变量时，方程可以联系不同方向的偏导数。热方程把温度的时间变化率与温度的空间二阶导数相联，刻画扩散对局部温差的平滑作用。" href="math/equations.html#pde">偏微分方程与边界条件</a></div></details></li>
+<li><details class="branch"><summary><span>最优化</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/optimization.html">通读本章</a><a class="term" data-keys=" 满足全部约束的点构成可行域。目标函数在整个可行域上达到的最小值称为全局最小值，局部最小值只需在该点的某个邻域内最小。" href="math/optimization.html#feasible">可行域与极值存在性</a><a class="term" data-keys=" 凸集包含连接其中任意两点的整条线段。定义在凸集上的凸函数满足，沿线段得到的函数值不超过两端函数值的线性插值。" href="math/optimization.html#convex">凸集、凸函数与全局最优</a><a class="term" data-keys=" 对可微函数，无约束内部极小点必须满足梯度为零，因为一旦存在非零梯度，沿其反方向做足够小的移动便可降低函数值。鞍点也可能梯度为零，因此驻点仍需进一步判断。" href="math/optimization.html#gradient">一阶条件与梯度法</a><a class="term" data-keys="拉格朗日 Lagrange 沿着光滑等式约束面移动，可行的瞬时方向位于切空间。若目标函数在约束面上达到局部极值，其沿这些切向方向的导数都必须为零。" href="math/optimization.html#constraints">等式约束与拉格朗日乘子</a></div></details></li>
+<li><details class="branch"><summary><span>数值分析</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/numerical.html">通读本章</a><a class="term" data-keys=" 绝对误差衡量近似值与真值之差的大小。真值非零时，除以真值的绝对值便得到相对误差。对跨越不同数量级的数值，相对误差通常更便于比较。" href="math/numerical.html#error">误差、条件性与稳定性</a><a class="term" data-keys="求根 bisection Newton 连续实函数在区间两端异号时，介值定理保证区间内存在零点。二分法每次检验中点，保留仍能包住零点的半个区间。若中点就是零点则可直接结束。" href="math/numerical.html#roots">二分法与牛顿法</a><a class="term" data-keys=" 给定若干节点上的函数值，插值构造一个经过全部数据点的函数。两节点之间的线性插值按距离作加权平均。对 n + 1 个互异节点，存在唯一一个次数不超过 n 的插值多项式。" href="math/numerical.html#interpolation">插值与离散积分</a><a class="term" data-keys="欧拉法 Euler 对初值问题 y′ = f(t, y)，显式欧拉法用每一步起点的斜率推进一个时间步。可以把它理解为把解曲线短暂地用切线代替，再在新位置重建切线。" href="math/numerical.html#steps">时间离散与收敛</a></div></details></li></ul></section></div></section></main>
+<footer class="wrap"><span class="brand">数学图鉴 <small lang="en">Math Atlas</small></span><a href="#main">回到页首</a></footer></div></body></html>

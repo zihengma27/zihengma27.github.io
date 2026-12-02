@@ -4,6 +4,7 @@
   --green:#195844; --deep:#103f35; --serif:"STIX Two Text","Noto Serif SC","Songti SC","SimSun",Georgia,serif;
   font-family:"Inter","Microsoft YaHei","PingFang SC",sans-serif; color:var(--ink); background:var(--paper);
 }
+.atlas-home { --paper:#f7f2e5; --line:#d8cdb1; --muted:#51635b; }
 body { margin:0; line-height:1.65 }
 .wrap { width:min(1180px,90%); margin-inline:auto }
 a { color:inherit; text-decoration:none }
@@ -28,6 +29,9 @@ header { background:var(--paper); border-bottom:1px solid var(--line) }
 .en-title { font:italic clamp(1.6rem,2.6vw,2.5rem)/1.2 Georgia,serif; color:var(--deep); margin-top:5px }
 .hero-copy p { max-width:29em; margin:18px 0 22px; line-height:1.85 }
 .cta { display:inline-block; background:var(--deep); padding:9px 17px; color:#f7f6e8; font-weight:650; border-radius:4px }
+.hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px }
+.hero-actions > a { display:inline-flex; align-items:center; min-height:44px; font-weight:650 }
+.hero-actions > a:not(.cta) { color:var(--green) }
 .plate { border:1px solid #6f927e; border-radius:8px; background:linear-gradient(130deg,#1d5143,#1b483d); overflow:hidden }
 .plate :focus-visible { outline-color:var(--paper) }
 .plate figcaption { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:13px 18px 5px; color:#eef1df }
@@ -151,6 +155,13 @@ aside a[aria-current] { background:#e3eadd; color:var(--green); border-left:3px 
   background-image: var(--gauss-print);
   opacity: .22;
 }
+.atlas-home .hero {
+  background: radial-gradient(ellipse at 82% 18%, #e7eddd 0, transparent 58%),
+    linear-gradient(130deg, #fbf7ea, #eee5ce);
+  border-bottom-width: 1px;
+}
+.atlas-home .hero::before { opacity: .16; }
+.atlas-home .hero::after { opacity: .10; }
 .reading::before,
 .reading::after {
   position: fixed;

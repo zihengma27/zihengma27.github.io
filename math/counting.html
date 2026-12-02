@@ -4,14 +4,14 @@
 <meta name="theme-color" content="#ffdf00"><meta name="description" content="组合数学描述离散对象的选择、排列与构造。计数常从一种表示转到另一种表示，通过双射、递推或代数运算揭示同一组对象的结构。">
 <title>组合数学 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=4"><script defer src="atlas.js?v=2"></script><link rel="stylesheet" href="illustrations/illustrations.css?v=1"><script type="module" src="illustrations/viewer.js?v=1"></script>
 </head><body><a class="skip" href="#main">跳到正文</a>
-<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
-<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<header><nav class="wrap top"><a class="brand" href="../"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="../#index">学科目录</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="../#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
 <details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
 <details><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
 <details><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
 <details open><summary>离散与随机</summary><a href="counting.html" aria-current="page">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
 <details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
-<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-random">离散与随机</a></nav>
+<article><nav aria-label="面包屑" class="crumb"><a href="../#index">学科目录</a> / <a href="../#vol-random">离散与随机</a></nav>
 <h1>组合数学</h1><span class="article-en" lang="en">Combinatorics</span><p class="lead">组合数学描述离散对象的选择、排列与构造。计数常从一种表示转到另一种表示，通过双射、递推或代数运算揭示同一组对象的结构。</p>
 <nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#rules">加法、乘法与双射</a><a href="#binomial">组合数与二项式定理</a><a href="#pigeonhole">抽屉原理与容斥</a><a href="#generating">递推与生成函数</a></nav>
 <section class="entry" aria-labelledby="rules"><h2 id="rules">加法、乘法与双射</h2><p>把对象划分为互不相交的几类，总数就是各类数量之和。若一个构造分若干步，且每个已有前缀的下一步选择数固定，就可将各步选择数相乘。</p><p><a class="concept-link" href="sets.html#maps">双射</a>计数依靠可逆的对应。有限集合的每个<a class="concept-link" href="sets.html#operations">子集</a>都对应一串由 0 和 1 组成的指示序列，每位记录一个元素是否入选。于是 n 元集合有 2ⁿ 个子集。</p></section>
@@ -19,5 +19,5 @@
 <section class="entry" aria-labelledby="pigeonhole"><h2 id="pigeonhole">抽屉原理与容斥</h2><p>若把 n 个对象分入 k 个盒子，至少一个盒子含有不少于 ⌈n/k⌉ 个对象，其中 k 为正整数。这把对总数的约束转化成对局部占用的必然结论。</p><p>遇到会重叠的类别时，简单相加会重复计数。容斥原理先加单个集合大小，再减两两交集，接着加回三重交集，依此交替。在两个有限集合的情形，减一次交集便够了。</p><div class="formula">|A ∪ B| = |A| + |B| − |A ∩ B|</div></section>
 <section class="entry" aria-labelledby="generating"><h2 id="generating">递推与生成函数</h2><p>递推关系用较小规模的结构描述较大规模的结构。只有同时给出足够的初始值，递推才唯一确定一个序列。不同分类方式能为同一序列产生不同的递推式。</p><p>普通生成函数把序列作为形式幂级数的系数保存。两条级数相乘时，n 次项汇集所有下标之和为 n 的系数乘积，正好表达两个独立部分拼成总规模 n 的过程。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="graphs.html#degree"><small>图论</small>顶点、边与度数</a><a href="probability.html#events"><small>概率论</small>样本空间、事件与分布</a></div></section>
 
-<nav class="paging" aria-label="章节翻页"><a href="complex.html"><small>上一章</small>复分析</a><a href="graphs.html"><small>下一章</small>图论</a></nav><a class="back-index" href="index.html#vol-random">返回「离散与随机」目录</a></article></main>
-<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>
+<nav class="paging" aria-label="章节翻页"><a href="complex.html"><small>上一章</small>复分析</a><a href="graphs.html"><small>下一章</small>图论</a></nav><a class="back-index" href="../#vol-random">返回「离散与随机」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="../">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

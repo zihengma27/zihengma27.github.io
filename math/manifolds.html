@@ -4,14 +4,14 @@
 <meta name="theme-color" content="#ffdf00"><meta name="description" content="微分几何在可用坐标作微积分的空间上研究形状。切空间提供局部线性近似，曲率记录这种近似怎样随位置变化。">
 <title>曲线与微分几何 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=4"><script defer src="atlas.js?v=2"></script><link rel="stylesheet" href="illustrations/illustrations.css?v=1"><script type="module" src="illustrations/viewer.js?v=1"></script>
 </head><body><a class="skip" href="#main">跳到正文</a>
-<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
-<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<header><nav class="wrap top"><a class="brand" href="../"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="../#index">学科目录</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="../#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
 <details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
 <details open><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html" aria-current="page">曲线与微分几何</a></details>
 <details><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
 <details><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
 <details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
-<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-space">空间与形状</a></nav>
+<article><nav aria-label="面包屑" class="crumb"><a href="../#index">学科目录</a> / <a href="../#vol-space">空间与形状</a></nav>
 <h1>曲线与微分几何</h1><span class="article-en" lang="en">Differential Geometry</span><p class="lead">微分几何在可用坐标作微积分的空间上研究形状。切空间提供局部线性近似，曲率记录这种近似怎样随位置变化。</p>
 <nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#curves">参数曲线与弧长</a><a href="#charts">流形、坐标图与切空间</a><a href="#torus">环面与周期坐标</a><a href="#curvature">曲率与内蕴几何</a></nav>
 <section class="entry" aria-labelledby="curves"><h2 id="curves">参数曲线与弧长</h2><p>参数曲线将参数区间中的每一点映到空间位置。对位置求导得到速度向量，它的方向给出切线，长度给出参数变化一单位时的瞬时行程。</p><p>沿曲线积分速率就得到弧长。保持方向的光滑正则换参会改变速度大小，但总弧长不变。以弧长自身为参数时，速度向量成为单位切向量。</p><div class="formula">L = ∫ₐᵇ ‖γ′(t)‖ dt</div></section>
@@ -19,5 +19,5 @@
 <section class="entry" aria-labelledby="torus"><h2 id="torus">环面与周期坐标</h2><p>把一个圆绕同平面内且不与它相交的直线旋转，就得到常见的环面。一个角 u 表示绕轴转到的位置，另一个角 v 表示管截面圆上的位置。</p><p>两个角都以 2π 为周期。于是参数矩形的左右边成对粘合，上下边也成对粘合。这从几何参数化自然过渡到环面的<a class="concept-link" href="topology.html#euler">拓扑描述</a> S¹ × S¹。</p><div class="formula">(x, y, z) = ((R + r cos v) cos u, (R + r cos v) sin u, r sin v)，R &gt; r &gt; 0</div></section>
 <section class="entry" aria-labelledby="curvature"><h2 id="curvature">曲率与内蕴几何</h2><p>对弧长参数 s 求单位切向量的变化率，其长度就是曲线的曲率。半径为 r 的圆具有常曲率 1/r，直线曲率为零。曲率区分快慢不同的转向。</p><p>在曲面上，度量规定切向量的长度和夹角，由此定义曲面内的弧长和测地线。平面纸张卷成圆柱时局部长度与角度保持，高斯曲率也保持为零，这说明内蕴几何可以与嵌入空间中的弯折区分开。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="topology.html#euler"><small>拓扑学</small>曲面与欧拉示性数</a><a href="calculus.html#gradient"><small>微积分</small>多元微分、梯度与方向</a></div></section>
 
-<nav class="paging" aria-label="章节翻页"><a href="topology.html"><small>上一章</small>拓扑学</a><a href="calculus.html"><small>下一章</small>微积分</a></nav><a class="back-index" href="index.html#vol-space">返回「空间与形状」目录</a></article></main>
-<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>
+<nav class="paging" aria-label="章节翻页"><a href="topology.html"><small>上一章</small>拓扑学</a><a href="calculus.html"><small>下一章</small>微积分</a></nav><a class="back-index" href="../#vol-space">返回「空间与形状」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="../">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

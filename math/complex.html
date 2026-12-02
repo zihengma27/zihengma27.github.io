@@ -4,14 +4,14 @@
 <meta name="theme-color" content="#ffdf00"><meta name="description" content="在复平面上，同一差商可以沿无数方向逼近。要求所有方向给出相同导数，会使复函数的局部行为受到很强约束。">
 <title>复分析 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=4"><script defer src="atlas.js?v=2"></script><link rel="stylesheet" href="illustrations/illustrations.css?v=1"><script type="module" src="illustrations/viewer.js?v=1"></script>
 </head><body><a class="skip" href="#main">跳到正文</a>
-<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
-<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<header><nav class="wrap top"><a class="brand" href="../"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="../#index">学科目录</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="../#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
 <details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
 <details><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
 <details open><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html" aria-current="page">复分析</a></details>
 <details><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
 <details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
-<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-analysis">极限与变化</a></nav>
+<article><nav aria-label="面包屑" class="crumb"><a href="../#index">学科目录</a> / <a href="../#vol-analysis">极限与变化</a></nav>
 <h1>复分析</h1><span class="article-en" lang="en">Complex Analysis</span><p class="lead">在复平面上，同一差商可以沿无数方向逼近。要求所有方向给出相同导数，会使复函数的局部行为受到很强约束。</p>
 <nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#euler">复指数与旋转</a><a href="#holomorphic">全纯函数与柯西–黎曼条件</a><a href="#integral">复路径积分与柯西定理</a><a href="#series">解析展开与孤立奇点</a></nav>
 <section class="entry" aria-labelledby="euler"><h2 id="euler">复指数与旋转</h2><p>实指数函数由幂级数定义后，可以把自变量扩展为复数。令自变量为 iθ，偶数次幂与奇数次幂分别组合成余弦与正弦的级数，得到欧拉公式。</p><p>当 θ 取实数时，exp(iθ) 沿<a class="concept-link" href="geometry.html#circle">单位圆</a>运动。指数加法公式把先后两次旋转合并为角度之和，比较等式两侧的实部和虚部，便得到三角函数的和角公式。</p><div class="formula">exp(iθ) = cos θ + i sin θ</div></section>
@@ -19,5 +19,5 @@
 <section class="entry" aria-labelledby="integral"><h2 id="integral">复路径积分与柯西定理</h2><p>复路径积分沿有方向的曲线累加函数值乘以复位移。路径反向会改变积分符号，两段路径首尾相接则可以把沿途积分相加。</p><p>在单连通开区域内，<a class="concept-link" href="complex.html#holomorphic">全纯函数</a>沿任一分段光滑闭曲线的积分为零。这让区域的拓扑进入分析：函数 1/z 在去掉原点的平面上全纯，沿绕原点一周的正向单位圆积分却是 2πi。</p></section>
 <section class="entry" aria-labelledby="series"><h2 id="series">解析展开与孤立奇点</h2><p>全纯函数在每一点附近都能展开成收敛的泰勒级数，因而一次复可导的要求带来了任意阶可导性。在环域中，洛朗展开进一步允许出现负整数次幂。</p><p>孤立奇点附近，若负次幂系数全为零，奇点可去；若仅有限个非零，则为极点；若有无穷多个非零，则为本性奇点。负一次项的系数称为留数，它控制绕该点的小闭曲线积分。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="geometry.html#circle"><small>欧氏与解析几何</small>单位圆与三角函数</a><a href="topology.html#continuous"><small>拓扑学</small>连续映射与同胚</a></div></section>
 <p class="reference">延伸阅读　<a href="https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/">MIT · Complex Variables with Applications</a></p>
-<nav class="paging" aria-label="章节翻页"><a href="real.html"><small>上一章</small>实分析与测度</a><a href="counting.html"><small>下一章</small>组合数学</a></nav><a class="back-index" href="index.html#vol-analysis">返回「极限与变化」目录</a></article></main>
-<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>
+<nav class="paging" aria-label="章节翻页"><a href="real.html"><small>上一章</small>实分析与测度</a><a href="counting.html"><small>下一章</small>组合数学</a></nav><a class="back-index" href="../#vol-analysis">返回「极限与变化」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="../">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

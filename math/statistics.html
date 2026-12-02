@@ -4,14 +4,14 @@
 <meta name="theme-color" content="#ffdf00"><meta name="description" content="概率论从分布推导观测的规律，数理统计则从观测反过来研究分布中的未知量。关键在于把样本自身的随机性也纳入推断。">
 <title>数理统计 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=4"><script defer src="atlas.js?v=2"></script><link rel="stylesheet" href="illustrations/illustrations.css?v=1"><script type="module" src="illustrations/viewer.js?v=1"></script>
 </head><body><a class="skip" href="#main">跳到正文</a>
-<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
-<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<header><nav class="wrap top"><a class="brand" href="../"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="../#index">学科目录</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="../#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
 <details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
 <details><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
 <details><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
 <details open><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html" aria-current="page">数理统计</a></details>
 <details><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html">数值分析</a></details></aside>
-<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-random">离散与随机</a></nav>
+<article><nav aria-label="面包屑" class="crumb"><a href="../#index">学科目录</a> / <a href="../#vol-random">离散与随机</a></nav>
 <h1>数理统计</h1><span class="article-en" lang="en">Statistics</span><p class="lead">概率论从分布推导观测的规律，数理统计则从观测反过来研究分布中的未知量。关键在于把样本自身的随机性也纳入推断。</p>
 <nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#sample">样本、统计量与描述</a><a href="#estimate">估计量与似然</a><a href="#interval">标准误与置信区间</a><a href="#regression">线性回归与残差</a></nav>
 <section class="entry" aria-labelledby="sample"><h2 id="sample">样本、统计量与描述</h2><p>样本是一组观测值，统计量是仅由样本计算得到的量。样本均值描述算术中心，中位数由排序决定，对少量极端观测通常更稳健。分位数进一步描述整个分布的位置结构。</p><p>重复抽样时，同一个统计量会取得不同数值，这些数值的概率规律称为抽样分布。了解这种分布，才能说明一个点估计有多精确。</p></section>
@@ -19,5 +19,5 @@
 <section class="entry" aria-labelledby="interval"><h2 id="interval">标准误与置信区间</h2><p>标准误是估计量抽样分布的标准差。对独立同分布、方差有限的样本，样本均值的标准误为 σ/√n。总体标准差未知时，可用样本标准差估计。</p><p>频率学派的置信水平描述区间构造程序的长期覆盖率。如果抽样假设成立，反复构造的 95% 置信区间中约有 95% 会覆盖固定的真参数。某次得到的区间边界由该次数据确定。</p></section>
 <section class="entry" aria-labelledby="regression"><h2 id="regression">线性回归与残差</h2><p>线性回归把响应表示为解释变量的线性组合加上误差。最小二乘估计通过最小化残差平方和确定系数。几何上，拟合值是响应向量在设计矩阵列空间上的<a class="concept-link" href="linear.html#inner">正交投影</a>。</p><p>残差和设计矩阵的每一列正交。设计矩阵列满秩时系数解唯一；即使不满秩，投影得到的拟合值仍然唯一。回归关系的因果解释还依赖额外的研究设计与假设。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="linear.html#inner"><small>线性代数</small>内积、正交与投影</a><a href="optimization.html#gradient"><small>最优化</small>一阶条件与梯度法</a></div></section>
 
-<nav class="paging" aria-label="章节翻页"><a href="probability.html"><small>上一章</small>概率论</a><a href="equations.html"><small>下一章</small>微分方程</a></nav><a class="back-index" href="index.html#vol-random">返回「离散与随机」目录</a></article></main>
-<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>
+<nav class="paging" aria-label="章节翻页"><a href="probability.html"><small>上一章</small>概率论</a><a href="equations.html"><small>下一章</small>微分方程</a></nav><a class="back-index" href="../#vol-random">返回「离散与随机」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="../">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>

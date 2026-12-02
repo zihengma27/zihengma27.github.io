@@ -14,7 +14,7 @@ function restoreOldLink() {
   const old = /^#read\/([a-z]+)\/([1-3])$/.exec(location.hash);
   if (old && Object.hasOwn(oldSections, old[1])) {
     const [page, section] = oldSections[old[1]][Number(old[2]) - 1].split("#");
-    location.replace(page + ".html#" + section);
+    location.replace("math/" + page + ".html#" + section);
   } else if (location.hash === "#library") {
     location.replace("#index");
   }

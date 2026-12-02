@@ -4,14 +4,14 @@
 <meta name="theme-color" content="#ffdf00"><meta name="description" content="精确的数学对象进入有限精度计算后，会产生近似。数值分析分别追踪输入扰动、离散化和舍入的影响，并研究近似过程是否收敛。">
 <title>数值分析 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=4"><script defer src="atlas.js?v=2"></script><link rel="stylesheet" href="illustrations/illustrations.css?v=1"><script type="module" src="illustrations/viewer.js?v=1"></script>
 </head><body><a class="skip" href="#main">跳到正文</a>
-<header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="index.html#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
-<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="index.html#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
+<header><nav class="wrap top"><a class="brand" href="../"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="../#index">学科目录</a></div></nav></header>
+<main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="../#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
 <details><summary>数与结构</summary><a href="integers.html">初等数论</a><a href="linear.html">线性代数</a><a href="structures.html">抽象代数</a></details>
 <details><summary>空间与形状</summary><a href="geometry.html">欧氏与解析几何</a><a href="topology.html">拓扑学</a><a href="manifolds.html">曲线与微分几何</a></details>
 <details><summary>极限与变化</summary><a href="calculus.html">微积分</a><a href="real.html">实分析与测度</a><a href="complex.html">复分析</a></details>
 <details><summary>离散与随机</summary><a href="counting.html">组合数学</a><a href="graphs.html">图论</a><a href="probability.html">概率论</a><a href="statistics.html">数理统计</a></details>
 <details open><summary>模型与计算</summary><a href="equations.html">微分方程</a><a href="optimization.html">最优化</a><a href="numerical.html" aria-current="page">数值分析</a></details></aside>
-<article><nav aria-label="面包屑" class="crumb"><a href="index.html#index">学科目录</a> / <a href="index.html#vol-applied">模型与计算</a></nav>
+<article><nav aria-label="面包屑" class="crumb"><a href="../#index">学科目录</a> / <a href="../#vol-applied">模型与计算</a></nav>
 <h1>数值分析</h1><span class="article-en" lang="en">Numerical Analysis</span><p class="lead">精确的数学对象进入有限精度计算后，会产生近似。数值分析分别追踪输入扰动、离散化和舍入的影响，并研究近似过程是否收敛。</p>
 <nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#error">误差、条件性与稳定性</a><a href="#roots">二分法与牛顿法</a><a href="#interpolation">插值与离散积分</a><a href="#steps">时间离散与收敛</a></nav>
 <section class="entry" aria-labelledby="error"><h2 id="error">误差、条件性与稳定性</h2><p>绝对误差衡量近似值与真值之差的大小。真值非零时，除以真值的绝对值便得到相对误差。对跨越不同数量级的数值，相对误差通常更便于比较。</p><p>条件性描述数学问题对输入扰动有多敏感，稳定性描述具体算法如何传播计算误差。一个问题自身若极其敏感，即使用稳定算法，也可能因为初始数据略有偏差而得到相差很大的结果。</p></section>
@@ -19,5 +19,5 @@
 <section class="entry" aria-labelledby="interpolation"><h2 id="interpolation">插值与离散积分</h2><p>给定若干节点上的函数值，插值构造一个经过全部数据点的函数。两节点之间的线性插值按距离作加权平均。对 n + 1 个互异节点，存在唯一一个次数不超过 n 的插值多项式。</p><p>把分段线性插值逐段积分便得到复合梯形公式。它说明数值求积与插值之间的关系。节点间距缩小时，光滑函数的局部弯曲通常能被更精细地捕捉。</p></section>
 <section class="entry" aria-labelledby="steps"><h2 id="steps">时间离散与收敛</h2><p>对<a class="concept-link" href="equations.html#initial">初值问题</a> y′ = f(t, y)，显式欧拉法用每一步起点的斜率推进一个时间步。可以把它理解为把解曲线短暂地用切线代替，再在新位置重建切线。</p><p>在有限时间区间上，当解足够光滑且速度场满足适当利普希茨条件时，单步从精确值出发产生的误差为 O(h²)，逐步累积后的全局误差为 O(h)。误差阶描述的是步长趋零时的尺度。</p><div class="formula">yₖ₊₁ = yₖ + h f(tₖ, yₖ)</div></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="calculus.html#derivative"><small>微积分</small>导数与局部线性化</a><a href="equations.html#initial"><small>微分方程</small>常微分方程与初值</a></div></section>
 
-<nav class="paging" aria-label="章节翻页"><a href="optimization.html"><small>上一章</small>最优化</a></nav><a class="back-index" href="index.html#vol-applied">返回「模型与计算」目录</a></article></main>
-<footer class="wrap"><a class="brand" href="index.html">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>
+<nav class="paging" aria-label="章节翻页"><a href="optimization.html"><small>上一章</small>最优化</a></nav><a class="back-index" href="../#vol-applied">返回「模型与计算」目录</a></article></main>
+<footer class="wrap"><a class="brand" href="../">数学图鉴 <small lang="en">Math Atlas</small></a><a href="#main">回到页首</a></footer></body></html>
