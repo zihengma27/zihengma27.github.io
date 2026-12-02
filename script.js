@@ -41,7 +41,7 @@ const PROFILE = {
     }
   });
 
-  // 两个画布共用高清屏适配，限制像素比以控制移动端开销。
+  // 对主视觉画布做高清屏适配，限制像素比以控制移动端开销。
   function canvasSurface(canvas) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
@@ -204,244 +204,52 @@ const PROFILE = {
     network.resize(); syncNetwork();
   }
 
-  // 数学实验室：不依赖服务端或第三方图表库，数据均为演示用模拟数据。
-  const surface = canvasSurface($('experiment-canvas'));
-  if (!surface) return;
-  const ctx = surface.ctx;
-  const state = { mode: 'gradient', rate: .1, sigma: 1, noise: .8, theta: 2.5, iteration: 0, path: [2.5], running: false, seed: 42, frame: 0, lastTime: 0, phase: 0, sample: [] };
-  const descriptions = {
-    gradient: { title: '每一小步，<br>都更接近答案。', description: '沿着函数梯度的反方向更新参数。学习率决定步子的大小：太小走得慢，太大则可能错过最优点。', equation: 'θ<sub>t+1</sub> = θ<sub>t</sub> − η ∇L(θ<sub>t</sub>)', label: '学习率 η', min: '.02', max: '.45', step: '.01', name: 'GRADIENT DESCENT', footnote: '从一个起点，逐步靠近最优解。', metric1: 'ITERATION', metric2: 'LOSS', button: '开始迭代' },
-    normal: { title: '随机背后，<br>藏着熟悉的钟形。', description: '均值 μ 固定为 0，改变标准差 σ，观察分布如何变宽或变窄。阴影面积是随机变量落在 [−1, 1] 内的概率。', equation: 'f(x) = e<sup>−(x−μ)²/(2σ²)</sup> / (σ√<span style="text-decoration:overline">2π</span>)', label: '标准差 σ', min: '.4', max: '2', step: '.01', name: 'NORMAL DISTRIBUTION', footnote: '阴影区域：P(−1 ≤ X ≤ 1)，均值 μ = 0。', metric1: 'STD. DEVIATION', metric2: 'P(−1 ≤ X ≤ 1)', button: '播放变化' },
-    regression: { title: '一条直线，<br>理解数据的趋势。', description: '用最小二乘法为模拟样本拟合一条直线。调节噪声，观察散点与拟合优度 R² 如何变化；重新采样可生成新数据。', equation: 'ŷ = β̂<sub>0</sub> + β̂<sub>1</sub> x', label: '噪声强度', min: '0', max: '2.5', step: '.05', name: 'LINEAR REGRESSION', footnote: '仅使用浏览器生成的模拟数据，不代表实测结果。', metric1: 'SLOPE β̂₁', metric2: 'R² SCORE', button: '重新采样' },
-  };
-
-  function setMetrics(a, b) { $('metric-one').textContent = a; $('metric-two').textContent = b; }
-  function buttonLabel() {
-    const runningText = state.mode === 'normal' ? '暂停变化' : '暂停迭代';
-    $('run-experiment').innerHTML = `${state.running ? runningText : descriptions[state.mode].button} <span aria-hidden="true">${state.running ? 'Ⅱ' : state.mode === 'regression' ? '↻' : '▶'}</span>`;
-  }
-  function stop() {
-    state.running = false;
-    cancelAnimationFrame(state.frame);
-    state.frame = 0;
-    buttonLabel();
-  }
-  function seededRandom(seed) {
-    let n = seed >>> 0;
-    return () => { n = (Math.imul(1664525, n) + 1013904223) >>> 0; return n / 4294967296; };
-  }
-  function createSample() {
-    const random = seededRandom(state.seed);
-    state.sample = Array.from({ length: 36 }, (_, i) => ({ x: .2 + i / 35 * 5.6, error: (random() + random() + random() - 1.5) * 1.8 }));
-  }
-  function fitRegression() {
-    const data = state.sample.map(p => ({ x: p.x, y: .9 + 1.45 * p.x + p.error * state.noise }));
-    const mx = data.reduce((s, p) => s + p.x, 0) / data.length;
-    const my = data.reduce((s, p) => s + p.y, 0) / data.length;
-    const sxx = data.reduce((s, p) => s + (p.x - mx) ** 2, 0);
-    const slope = data.reduce((s, p) => s + (p.x - mx) * (p.y - my), 0) / sxx;
-    const intercept = my - slope * mx;
-    const sst = data.reduce((s, p) => s + (p.y - my) ** 2, 0);
-    const sse = data.reduce((s, p) => s + (p.y - (intercept + slope * p.x)) ** 2, 0);
-    return { data, slope, intercept, r2: sst ? 1 - sse / sst : 1 };
-  }
   function erf(x) {
     const t = 1 / (1 + .3275911 * Math.abs(x));
     const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x);
     return (x < 0 ? -1 : 1) * y;
   }
 
-  function chart(xMin, xMax, yMin, yMax, xTicks, yTicks) {
-    const { width: w, height: h } = surface;
-    ctx.clearRect(0, 0, w, h);
-    const margin = { left: 38, top: 25, right: 15, bottom: 30 };
-    const plotW = Math.max(w - margin.left - margin.right, 1);
-    const plotH = Math.max(h - margin.top - margin.bottom, 1);
-    const x = v => margin.left + (v - xMin) / (xMax - xMin) * plotW;
-    const y = v => margin.top + plotH - (v - yMin) / (yMax - yMin) * plotH;
-    ctx.lineWidth = 1;
-    ctx.font = '8px monospace';
-    for (const tick of xTicks) {
-      ctx.strokeStyle = '#b4dbcb25'; ctx.beginPath(); ctx.moveTo(x(tick), margin.top); ctx.lineTo(x(tick), h - margin.bottom); ctx.stroke();
-      ctx.fillStyle = '#b4cbbe'; ctx.textAlign = 'center'; ctx.fillText(String(tick), x(tick), h - 12);
-    }
-    for (const tick of yTicks) {
-      ctx.strokeStyle = '#b4dbcb25'; ctx.beginPath(); ctx.moveTo(margin.left, y(tick)); ctx.lineTo(w - margin.right, y(tick)); ctx.stroke();
-      ctx.fillStyle = '#b4cbbe'; ctx.textAlign = 'right'; ctx.fillText(String(tick), margin.left - 9, y(tick) + 3);
-    }
-    ctx.strokeStyle = '#add6be52';
-    if (yMin <= 0 && yMax >= 0) { ctx.beginPath(); ctx.moveTo(margin.left, y(0)); ctx.lineTo(w - margin.right, y(0)); ctx.stroke(); }
-    if (xMin <= 0 && xMax >= 0) { ctx.beginPath(); ctx.moveTo(x(0), margin.top); ctx.lineTo(x(0), h - margin.bottom); ctx.stroke(); }
-    return { x, y, w, h, margin };
-  }
-  function curve(graph, fn, from, to, color, width = 2) {
-    ctx.beginPath();
-    for (let i = 0; i <= 200; i++) {
-      const vx = from + (to - from) * i / 200;
-      if (i === 0) ctx.moveTo(graph.x(vx), graph.y(fn(vx))); else ctx.lineTo(graph.x(vx), graph.y(fn(vx)));
-    }
-    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
-  }
-  function dot(x, y, size, color, glow = false) {
-    ctx.save(); ctx.fillStyle = color;
-    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 14; }
-    ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-  }
-  function annotation(text, x, y, color = '#bdd5c7') {
-    ctx.font = '9px monospace'; ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.fillText(text, x, y);
+  // Coverage is calculated from the specified normal model, without simulated samples.
+  const sampleSize = $('stats-n');
+  const biasControl = $('stats-b');
+  const critical = 1.95996398454;
+
+  function normalCDF(x) {
+    return (1 + erf(x / Math.SQRT2)) / 2;
   }
 
-  function drawExperiment() {
-    if (!surface.width || !surface.height) return;
-    if (state.mode === 'gradient') {
-      const g = chart(-3.2, 3.2, -.6, 10.5, [-3, -2, -1, 0, 1, 2, 3], [0, 2, 4, 6, 8, 10]);
-      curve(g, x => x * x, -3.1, 3.1, '#abe0ae', 2);
-      annotation('L(θ) = θ²', g.margin.left + 12, 22, '#abe0ae');
-      state.path.forEach((theta, i) => {
-        if (i > 0) {
-          const last = state.path[i - 1];
-          ctx.strokeStyle = '#a3dfc05c'; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(g.x(last), g.y(last * last)); ctx.lineTo(g.x(theta), g.y(theta * theta)); ctx.stroke();
-        }
-        dot(g.x(theta), g.y(theta * theta), i === state.path.length - 1 ? 5 : 2.4, i === state.path.length - 1 ? '#d7edaa' : '#8adaca80', i === state.path.length - 1);
-      });
-      ctx.setLineDash([3, 4]); ctx.strokeStyle = '#d7edaa38'; ctx.beginPath(); ctx.moveTo(g.x(state.theta), g.y(state.theta ** 2)); ctx.lineTo(g.x(state.theta), g.y(0)); ctx.stroke(); ctx.setLineDash([]);
-      annotation(`θ = ${state.theta.toFixed(4)}`, g.w - 115, 22, '#d7edaa');
-      setMetrics(String(state.iteration), (state.theta ** 2).toFixed(4));
-      $('experiment-canvas').setAttribute('aria-label', `梯度下降：迭代 ${state.iteration} 次，θ 为 ${state.theta.toFixed(4)}，损失为 ${(state.theta ** 2).toFixed(4)}。`);
-    } else if (state.mode === 'normal') {
-      const density = x => Math.exp(-x * x / (2 * state.sigma ** 2)) / (state.sigma * Math.sqrt(2 * Math.PI));
-      const g = chart(-4, 4, -.04, 1.12, [-4, -2, 0, 2, 4], [0, .25, .5, .75, 1]);
-      const fill = ctx.createLinearGradient(0, g.y(1), 0, g.y(0));
-      fill.addColorStop(0, '#abe0ae55'); fill.addColorStop(1, '#abe0ae0a');
-      ctx.beginPath(); ctx.moveTo(g.x(-1), g.y(0));
-      for (let i = 0; i <= 100; i++) { const x = -1 + i / 50; ctx.lineTo(g.x(x), g.y(density(x))); }
-      ctx.lineTo(g.x(1), g.y(0)); ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
-      curve(g, density, -4, 4, '#abe0ae');
-      for (const x of [-1, 1]) {
-        ctx.setLineDash([3, 4]); ctx.strokeStyle = '#abe0ae55'; ctx.beginPath(); ctx.moveTo(g.x(x), g.y(0)); ctx.lineTo(g.x(x), g.y(density(x))); ctx.stroke(); ctx.setLineDash([]);
-      }
-      dot(g.x(0), g.y(density(0)), 4, '#d7edaa', true);
-      annotation(`N(0, ${state.sigma.toFixed(2)}²)`, g.margin.left + 12, 22, '#abe0ae');
-      const probability = erf(1 / (state.sigma * Math.sqrt(2)));
-      setMetrics(state.sigma.toFixed(2), `${(probability * 100).toFixed(1)}%`);
-      $('experiment-canvas').setAttribute('aria-label', `均值为 0 的正态分布：标准差 ${state.sigma.toFixed(2)}，落在负 1 到 1 之间的概率为 ${(probability * 100).toFixed(1)}%。`);
-    } else {
-      const fit = fitRegression();
-      const ys = fit.data.map(p => p.y);
-      const yMin = Math.min(-1, Math.floor(Math.min(...ys)) - 1);
-      const yMax = Math.max(10, Math.ceil(Math.max(...ys)) + 1);
-      const ticks = [];
-      for (let y = Math.ceil(yMin / 2) * 2; y <= yMax; y += 2) ticks.push(y);
-      const g = chart(0, 6.2, yMin, yMax, [0, 1, 2, 3, 4, 5, 6], ticks);
-      fit.data.forEach(p => {
-        ctx.strokeStyle = '#8adaca26'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(g.x(p.x), g.y(p.y)); ctx.lineTo(g.x(p.x), g.y(fit.intercept + fit.slope * p.x)); ctx.stroke();
-        dot(g.x(p.x), g.y(p.y), 3, '#8adacac9');
-      });
-      curve(g, x => fit.intercept + fit.slope * x, 0, 6, '#abe0ae');
-      annotation(`ŷ = ${fit.slope.toFixed(2)}x ${fit.intercept < 0 ? '−' : '+'} ${Math.abs(fit.intercept).toFixed(2)}`, g.margin.left + 12, 20, '#abe0ae');
-      setMetrics(fit.slope.toFixed(3), fit.r2.toFixed(3));
-      $('experiment-canvas').setAttribute('aria-label', `36 个模拟样本的线性回归：斜率 ${fit.slope.toFixed(3)}，拟合优度 R 平方为 ${fit.r2.toFixed(3)}。`);
-    }
+  function plotPosition(value) {
+    return ((value + .5) / 1.5 * 100) + '%';
   }
-  function updateSlider() {
-    const value = state.mode === 'gradient' ? state.rate : state.mode === 'normal' ? state.sigma : state.noise;
-    $('parameter-slider').value = value;
-    $('parameter-value').textContent = value.toFixed(2);
+
+  function updateBias() {
+    const n = sampleSize.valueAsNumber;
+    const bias = biasControl.valueAsNumber;
+    const se = 1 / Math.sqrt(n);
+    const halfWidth = critical * se;
+    const zBias = bias / se;
+    const coverage = normalCDF(critical - zBias) - normalCDF(-critical - zBias);
+    const percentage = (Math.max(0, coverage) * 100).toFixed(1) + '%';
+    const figure = $('bias-demo');
+    const low = bias - halfWidth;
+    const high = bias + halfWidth;
+
+    figure.style.setProperty('--bias-left', plotPosition(low));
+    figure.style.setProperty('--bias-span', (2 * halfWidth / 1.5 * 100) + '%');
+    figure.style.setProperty('--bias-center', plotPosition(bias));
+    $('stats-n-value').textContent = n;
+    $('stats-b-value').textContent = bias.toFixed(3).replace(/0$/, '');
+    $('stats-se').textContent = se.toFixed(3);
+    $('stats-width').textContent = halfWidth.toFixed(3);
+    $('stats-coverage').textContent = percentage;
+    $('stats-bias-plot').setAttribute('aria-label', '样本均值的中央 95% 范围从 ' + low.toFixed(3) +
+      ' 到 ' + high.toFixed(3) + '，中心为 ' + bias.toFixed(3) + '，目标均值为 0。');
   }
-  function resetExperiment() {
-    stop();
-    state.theta = 2.5; state.iteration = 0; state.path = [2.5];
-    state.rate = .1; state.sigma = 1; state.noise = .8; state.seed = 42;
-    createSample(); updateSlider();
-    $('plot-status').textContent = 'READY';
-    drawExperiment();
+
+  for (const slider of [sampleSize, biasControl]) {
+    slider.disabled = false;
+    slider.addEventListener('input', updateBias);
   }
-  function selectMode(mode) {
-    stop(); state.mode = mode;
-    const config = descriptions[mode];
-    document.querySelectorAll('.lab-tab').forEach(tab => {
-      const selected = tab.dataset.mode === mode;
-      tab.classList.toggle('active', selected);
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-    });
-    $('experiment-panel').setAttribute('aria-labelledby', `tab-${mode}`);
-    $('experiment-title').innerHTML = config.title;
-    $('experiment-description').textContent = config.description;
-    $('experiment-equation').innerHTML = config.equation;
-    $('parameter-label').textContent = config.label;
-    for (const key of ['min', 'max', 'step']) $('parameter-slider')[key] = config[key];
-    $('plot-name').textContent = config.name;
-    $('plot-footnote').textContent = config.footnote;
-    $('metric-label-one').textContent = config.metric1;
-    $('metric-label-two').textContent = config.metric2;
-    resetExperiment();
-  }
-  function stepGradient() {
-    state.theta -= state.rate * 2 * state.theta;
-    state.iteration++;
-    state.path.push(state.theta);
-    return Math.abs(state.theta) < .001 || state.iteration >= 200;
-  }
-  function animateExperiment(time) {
-    if (!state.running) return;
-    if (document.hidden) { stop(); $('plot-status').textContent = 'PAUSED'; return; }
-    if (state.mode === 'gradient' && time - state.lastTime >= 180) {
-      state.lastTime = time;
-      const complete = stepGradient();
-      drawExperiment();
-      if (complete) { stop(); $('plot-status').textContent = 'CONVERGED'; return; }
-    } else if (state.mode === 'normal') {
-      state.phase += Math.min(time - state.lastTime, 50) * .0008;
-      state.lastTime = time;
-      state.sigma = Math.round((1.2 + Math.sin(state.phase) * .8) * 100) / 100;
-      updateSlider(); drawExperiment();
-    }
-    state.frame = requestAnimationFrame(animateExperiment);
-  }
-  $('run-experiment').addEventListener('click', () => {
-    if (state.mode === 'regression') {
-      state.seed++; createSample(); drawExperiment(); $('plot-status').textContent = 'RESAMPLED'; return;
-    }
-    if (state.running) { stop(); $('plot-status').textContent = 'PAUSED'; return; }
-    if (state.mode === 'gradient' && (Math.abs(state.theta) < .001 || state.iteration >= 200)) {
-      state.theta = 2.5; state.iteration = 0; state.path = [2.5];
-    }
-    if (reducedMotion.matches) {
-      if (state.mode === 'gradient') { while (!stepGradient()) { /* 用户开启减少动态效果时直接显示计算结果。 */ } $('plot-status').textContent = 'CONVERGED'; }
-      else { state.sigma = state.sigma >= 1.95 ? .4 : Math.min(2, state.sigma + .2); updateSlider(); $('plot-status').textContent = 'UPDATED'; }
-      drawExperiment(); return;
-    }
-    state.running = true; state.lastTime = performance.now();
-    state.phase = Math.asin(Math.max(-1, Math.min(1, (state.sigma - 1.2) / .8)));
-    $('plot-status').textContent = 'RUNNING'; buttonLabel();
-    state.frame = requestAnimationFrame(animateExperiment);
-  });
-  $('reset-experiment').addEventListener('click', resetExperiment);
-  $('parameter-slider').addEventListener('input', (event) => {
-    const value = Number(event.target.value);
-    if (state.mode === 'gradient') state.rate = value;
-    else if (state.mode === 'normal') { stop(); state.sigma = value; }
-    else state.noise = value;
-    updateSlider(); drawExperiment();
-    $('plot-status').textContent = state.running ? 'RUNNING' : 'UPDATED';
-  });
-  const tabs = Array.from(document.querySelectorAll('.lab-tab'));
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectMode(tab.dataset.mode));
-    tab.addEventListener('keydown', (event) => {
-      let next;
-      if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      else return;
-      event.preventDefault(); tabs[next].focus(); selectMode(tabs[next].dataset.mode);
-    });
-  });
-  reducedMotion.addEventListener('change', () => { if (state.running) { stop(); $('plot-status').textContent = 'PAUSED'; } });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && state.running) { stop(); $('plot-status').textContent = 'PAUSED'; } });
-  new ResizeObserver(() => { surface.resize(); drawExperiment(); }).observe(surface.canvas);
-  surface.resize(); selectMode('gradient');
+  updateBias();
 })();
