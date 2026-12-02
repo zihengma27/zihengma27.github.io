@@ -9,6 +9,54 @@ const PROFILE = {
 (() => {
   const $ = (id) => document.getElementById(id);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const atlasLinks = document.querySelectorAll('[data-atlas-launch]');
+  let atlasRequested = false;
+  let atlasPrefetched = false;
+  let atlasDepartureTimer;
+
+  function clearAtlasDeparture() {
+    clearTimeout(atlasDepartureTimer);
+    document.documentElement.classList.remove('atlas-departing');
+  }
+
+  function prefetchAtlas() {
+    if (atlasPrefetched || navigator.connection?.saveData ||
+        navigator.connection?.effectiveType?.includes('2g') || !/^https?:$/.test(location.protocol)) return;
+    atlasPrefetched = true;
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.href = atlasLinks[0].href;
+    document.head.append(hint);
+  }
+
+  for (const link of atlasLinks) {
+    link.addEventListener('pointerenter', prefetchAtlas, { once: true });
+    link.addEventListener('focus', prefetchAtlas, { once: true });
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey || reducedMotion.matches) return;
+      atlasRequested = true;
+      document.documentElement.classList.add('atlas-departing');
+      clearTimeout(atlasDepartureTimer);
+      atlasDepartureTimer = setTimeout(clearAtlasDeparture, 3500);
+      try { sessionStorage.setItem('atlas-launch', String(Date.now())); } catch { /* The link still works. */ }
+    });
+  }
+  window.addEventListener('load', () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(prefetchAtlas);
+  }, { once: true });
+  window.addEventListener('pageswap', (event) => {
+    const transition = event.viewTransition;
+    if (!transition) return;
+    // The outgoing ready promise rejects when its document goes away.
+    transition.ready.catch(() => {});
+    if (!atlasRequested || reducedMotion.matches) transition.skipTransition();
+  });
+  window.addEventListener('pageshow', () => {
+    atlasRequested = false;
+    clearAtlasDeparture();
+  });
+
   $('year').textContent = new Date().getFullYear();
   if (PROFILE.email.trim()) {
     $('email-link').href = `mailto:${PROFILE.email.trim()}`;

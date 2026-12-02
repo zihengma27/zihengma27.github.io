@@ -2,8 +2,72 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffdf00"><meta name="description" content="从数学语言与代数结构到几何、分析、概率和计算，按分支、概念及其联系阅读数学。">
-<title>数学图鉴 · 数学知识手册</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=4"><script defer src="atlas.js?v=2"></script>
-</head><body><a class="skip" href="#main">跳到正文</a>
+<title>数学图鉴 · 数学知识手册</title><link rel="icon" href="../favicon.svg">
+<script>
+  (() => {
+    const root = document.documentElement;
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    let requestedAt;
+    try {
+      requestedAt = Number(sessionStorage.getItem('atlas-launch'));
+      sessionStorage.removeItem('atlas-launch');
+    } catch { /* The atlas remains directly accessible. */ }
+
+    const home = new URL('../', location.href);
+    const referrer = document.referrer && new URL(document.referrer);
+    const fromHome = location.protocol === 'file:' || (referrer?.origin === home.origin &&
+      (referrer.pathname === home.pathname || referrer.pathname === `${home.pathname}index.html`));
+    const launch = motion.matches && fromHome && requestedAt > Date.now() - 30000 &&
+      performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+    const clearLaunch = () => { delete root.dataset.atlasLaunch; };
+
+    // Set snapshot names before the browser captures the incoming page.
+    window.addEventListener('pagereveal', ({ viewTransition }) => {
+      if (!viewTransition) return;
+      if (!launch || !root.hasAttribute('data-atlas-launch')) {
+        viewTransition.ready.catch(() => {});
+        viewTransition.skipTransition();
+        return;
+      }
+      root.dataset.atlasLaunch = 'native';
+      viewTransition.ready.catch(() => {
+        if (root.dataset.atlasLaunch === 'native') root.dataset.atlasLaunch = 'play';
+      });
+      viewTransition.finished.then(() => {
+        if (root.dataset.atlasLaunch === 'native') clearLaunch();
+      });
+    });
+
+    if (!launch) return;
+    root.dataset.atlasLaunch = 'play';
+    document.addEventListener('animationend', (event) => {
+      if (event.animationName === 'atlas-scene' && event.target.classList.contains('atlas-launch-scene')) clearLaunch();
+    });
+    window.addEventListener('pagehide', clearLaunch);
+    motion.addEventListener('change', clearLaunch, { once: true });
+  })();
+</script>
+<link rel="stylesheet" href="atlas.css?v=4"><link rel="stylesheet" href="atlas-launch.css?v=1"><script defer src="atlas.js?v=2"></script>
+</head><body>
+<div class="atlas-launch" aria-hidden="true" hidden>
+  <div class="atlas-launch-scene">
+    <div class="atlas-launch-orbits"></div>
+    <div class="atlas-launch-portrait atlas-launch-euler">
+      <div class="atlas-launch-print"></div>
+      <div class="atlas-launch-caption"><span>欧拉</span><i>e<sup>iπ</sup> + 1 = 0</i></div>
+    </div>
+    <div class="atlas-launch-portrait atlas-launch-gauss">
+      <div class="atlas-launch-print"></div>
+      <div class="atlas-launch-caption"><span>高斯</span><i>φ(x) = e<sup>−x²/2</sup> / √(2π)</i></div>
+    </div>
+    <i class="atlas-launch-integral">∫</i><i class="atlas-launch-sum">∑</i><i class="atlas-launch-infinity">∞</i>
+  </div>
+  <div class="atlas-launch-title">
+    <span>数学图鉴</span>
+    <span lang="en">Atlas of Mathematics</span>
+  </div>
+</div>
+<a class="skip" href="#main">跳到正文</a>
 <header><nav class="wrap top"><a class="brand" href="index.html"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="#index">学科目录</a><a href="../index.html">个人主页</a></div></nav></header>
 <main id="main"><section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1>数学图鉴</h1><div class="en-title" lang="en">Atlas of Mathematics</div><p>从集合与证明出发，阅读数的结构、空间的形状与函数的变化，再走进随机现象和数学模型。</p><a class="cta" href="logic.html">从逻辑与证明读起</a></div><figure class="plate">
 <figcaption>单位圆与正弦曲线 <span lang="en">Unit circle</span></figcaption>

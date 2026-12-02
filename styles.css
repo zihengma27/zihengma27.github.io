@@ -1,5 +1,21 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .atlas-departing::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    pointer-events: none;
+    background: linear-gradient(125deg, #143e34, #523823);
+    animation: atlas-departure 240ms ease-out both;
+  }
+}
+
+@keyframes atlas-departure { from { opacity: 0; } to { opacity: .28; } }
+
 :root{color-scheme:light;
   --bg:#e7f3e9;--panel:#15382e;--panel-light:#1f493a;--text:#183429;--muted:#456253;
   --line:#305e462e;--accent:#216747;--mint:#327558;--lime:#637e3e;
