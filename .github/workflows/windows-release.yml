@@ -1,0 +1,107 @@
+name: mak Windows release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - desktop/**
+      - .github/workflows/windows-release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-desktop-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+      sha256: ${{ steps.package.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and verify the x64 executable
+        id: package
+        shell: pwsh
+        run: |
+          $projectPath = 'desktop/MathAtlas.csproj'
+          $outputPath = Join-Path $env:RUNNER_TEMP 'mak-publish'
+          dotnet publish $projectPath -c Release -r win-x64 -o $outputPath -p:DebugType=None -p:DebugSymbols=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $files = @(Get-ChildItem -LiteralPath $outputPath -Force)
+          if ($files.Count -ne 1 -or $files[0].PSIsContainer -or $files[0].Name -cne 'mak.exe') {
+            throw 'Publish must produce only mak.exe.'
+          }
+          $reader = [IO.BinaryReader]::new([IO.File]::OpenRead($files[0].FullName))
+          try {
+            if ($reader.ReadUInt16() -ne 0x5a4d) { throw 'Missing Windows executable header.' }
+            $reader.BaseStream.Position = 0x3c
+            $reader.BaseStream.Position = $reader.ReadInt32()
+            if ($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne 0x8664) {
+              throw 'The executable is not a Windows x64 PE file.'
+            }
+          } finally {
+            $reader.Dispose()
+          }
+
+          $project = [xml](Get-Content -LiteralPath $projectPath -Raw)
+          $version = $project.SelectSingleNode('/Project/PropertyGroup/Version').InnerText
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Expected a three-part desktop project version.' }
+          $sha256 = (Get-FileHash -LiteralPath $files[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "sha256=$sha256" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mak-windows-x64
+          path: ${{ runner.temp }}/mak-publish/mak.exe
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: mak-windows-x64
+      - name: Publish the versioned GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          EXPECTED_SHA256: ${{ needs.build.outputs.sha256 }}
+        shell: bash
+        run: |
+          asset=mak.exe
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$asset" | sha256sum --check
+          tag="desktop-v$VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url --jq .url; then
+            echo "Release $tag already exists. Increment the desktop project version to publish a new release."
+            exit 0
+          fi
+
+          notes="$RUNNER_TEMP/mak-release.md"
+          cat > "$notes" <<EOF
+          下载 \`$asset\` 后双击启动 mak，即可浏览《数学图鉴》。无需安装，图鉴内容与互动可以离线使用。
+
+          系统要求为 Windows 10 或 11（64 位）及 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
+
+          此版本尚未进行代码签名，首次打开时 Windows 可能提示无法识别发布者。
+
+          SHA-256 为 \`$EXPECTED_SHA256\`。
+          EOF
+          gh release create "$tag" "$asset" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "mak $VERSION · Windows" --notes-file "$notes"
