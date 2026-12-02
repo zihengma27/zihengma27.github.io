@@ -107,3 +107,85 @@ aside a[aria-current] { background:#e3eadd; color:var(--green); border-left:3px 
 @media(max-width:520px){#volumes{grid-template-columns:1fr}.wrap{width:91%}.dir-head form,.search{width:100%}.search input{flex:1}.directory{padding-top:25px}.related{grid-template-columns:1fr}.volume{padding:16px 17px 6px}.hero-copy p{margin:12px 0 16px}.article-en{font-size:1.15rem}}
 @media print{header,footer,aside,.in-chapter,.paging,.back-index,.plot-tools,.cta,.search{display:none!important}.reading,.wrap{display:block;width:auto}.entry{break-inside:avoid}.reading h1,.entry p{color:black}:root,body,.hero{background:white}}
 .concept-link { color:var(--green); text-decoration:underline; text-decoration-color:#a2b5a6; text-underline-offset:.22em }
+
+/* Public-domain prints by Friedrich Weber (Euler) and Siegfried Detlev Bendixen (Gauss).
+   https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpeg
+   https://commons.wikimedia.org/wiki/File:Bendixen_-_Carl_Friedrich_Gau%C3%9F,_1828.jpg */
+:is(.hero, .reading) {
+  --euler-print: url("portraits/euler.jpg");
+  --gauss-print: url("portraits/gauss.jpg");
+  position: relative;
+  isolation: isolate;
+  background-color: var(--paper);
+}
+.hero { overflow: hidden }
+:is(.hero, .reading)::before,
+:is(.hero, .reading)::after {
+  content: "";
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
+  mask-image: radial-gradient(ellipse at 51% 39%, #000 28%, #000d 42%, #0005 60%, transparent 73%),
+    linear-gradient(transparent, #000 8%, #000 77%, transparent);
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.18);
+}
+.hero::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(50% - clamp(13rem, 20vw, 19rem));
+  width: clamp(12rem, 23vw, 20rem);
+  height: 100%;
+  background-image: var(--euler-print);
+  opacity: .29;
+}
+.hero::after {
+  position: absolute;
+  inset-block-start: 37%;
+  inset-inline-start: calc(50% - clamp(19rem, 34vw, 34rem));
+  width: clamp(12rem, 20vw, 17rem);
+  height: 63%;
+  background-image: var(--gauss-print);
+  opacity: .22;
+}
+.reading::before,
+.reading::after {
+  position: fixed;
+  width: clamp(11rem, 20vw, 19rem);
+  aspect-ratio: 5 / 6;
+}
+.reading::before {
+  inset-block-start: max(78px, 11vh);
+  inset-inline-end: max(0px, calc((100vw - 1320px) / 2));
+  background-image: var(--euler-print);
+  opacity: .19;
+}
+.reading::after {
+  inset-block-end: 1rem;
+  inset-inline-start: max(0px, calc((100vw - 1270px) / 2));
+  background-image: var(--gauss-print);
+  opacity: .17;
+}
+@media (max-width:720px) {
+  .hero::before {
+    inset-inline: auto 0;
+    width: min(60vw, 15rem);
+    height: 18rem;
+    opacity: .22;
+  }
+  .hero::after {
+    inset-inline-start: 0;
+    inset-block-start: 6.25rem;
+    width: min(46vw, 11rem);
+    height: 13rem;
+    opacity: .13;
+  }
+  .reading::before, .reading::after { width: min(52vw, 13rem); opacity: .12 }
+}
+@media print {
+  :is(.hero, .reading) { background: white }
+  :is(.hero, .reading)::before, :is(.hero, .reading)::after { display: none }
+}
