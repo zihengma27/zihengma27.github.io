@@ -221,22 +221,7 @@
   opacity: .75;
 }
 
-.atlas-launch-skip {
-  position: absolute;
-  top: max(13px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
-  min-height: 44px;
-  padding-inline: 1em;
-  border: 1px solid #f9e9bc78;
-  border-radius: 99px;
-  background: #111821d9;
-  color: var(--launch-cream);
-  font-size: .875rem;
-}
-
-.atlas-launch-skip:hover { background: #332f35; }
-.atlas-launch-skip:focus-visible { outline-color: var(--launch-cream); }
-#atlas-heading:focus { outline: none; }
+.atlas-launch:focus, #atlas-heading:focus { outline: none; }
 
 @media (max-width: 680px) and (orientation: portrait) {
   .atlas-launch-portrait { width: min(63vw, 32vh); }

@@ -17,8 +17,7 @@
     const pageColor = theme.content;
     const clearLaunch = (moveFocus = false) => {
       if (!root.hasAttribute('data-atlas-launch')) return;
-      const skip = document.querySelector('.atlas-launch-skip');
-      const restoreFocus = moveFocus || document.activeElement === skip;
+      const restoreFocus = moveFocus || document.activeElement?.matches('.atlas-launch');
       delete root.dataset.atlasLaunch;
       theme.content = pageColor;
       const content = document.getElementById('atlas-content');
@@ -41,9 +40,7 @@
         return;
       }
       document.getElementById('atlas-content').inert = true;
-      const skip = screen.querySelector('.atlas-launch-skip');
-      skip.addEventListener('click', () => clearLaunch(true));
-      skip.focus({ preventScroll: true });
+      screen.focus({ preventScroll: true });
     }, { once: true });
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || !root.hasAttribute('data-atlas-launch')) return;
@@ -59,9 +56,9 @@
     motion.addEventListener('change', () => clearLaunch(), { once: true });
   })();
 </script>
-<link rel="stylesheet" href="math/atlas.css?v=5"><link rel="stylesheet" href="math/atlas-launch.css?v=2"><script defer src="math/atlas.js?v=3"></script>
+<link rel="stylesheet" href="math/atlas.css?v=5"><link rel="stylesheet" href="math/atlas-launch.css?v=3"><script defer src="math/atlas.js?v=3"></script>
 </head><body>
-<div class="atlas-launch" role="dialog" aria-modal="true" aria-label="数学图鉴开场" hidden>
+<div class="atlas-launch" role="dialog" aria-modal="true" aria-label="数学图鉴开场，可按 Esc 跳过" tabindex="-1" hidden>
   <div class="atlas-launch-scene" aria-hidden="true">
     <div class="atlas-shot atlas-shot-numbers">
       <div class="atlas-launch-pattern"></div>
@@ -108,7 +105,6 @@
     </div>
     <div class="atlas-launch-progress"></div>
   </div>
-  <button class="atlas-launch-skip" type="button">跳过开场</button>
 </div>
 <div id="atlas-content">
 <a class="skip" href="#main">跳到正文</a>
