@@ -104,6 +104,14 @@ aside a[aria-current] { background:#e3eadd; color:var(--green); border-left:3px 
 .related small,.paging small { font-weight:400 }
 .reference { margin:16px 0; font-size:.95rem; color:var(--muted) }
 .reference a,.back-index { text-decoration:underline; color:var(--green); text-underline-offset:.2em }
+.paper-reading { margin-top:14px; padding:0 14px; border:1px solid var(--line); border-radius:5px; background:#fffefa }
+.paper-reading summary { list-style:revert; min-height:44px; padding:9px 0; color:var(--green); font-weight:650 }
+.paper-reading summary::-webkit-details-marker { display:revert }
+.paper-reading ol { margin:0; padding-inline-start:1.45em }
+.paper-reading li { padding:10px 0 12px; border-top:1px solid var(--line) }
+.paper-reading p { margin:4px 0 6px; font-size:1rem; line-height:1.65 }
+.paper-reading small { display:block; color:var(--muted); font-size:.875rem }
+.paper-reading a { display:inline-block; padding-block:4px; color:var(--green); text-decoration:underline; text-underline-offset:.2em; overflow-wrap:anywhere }
 .paging { border-block:1px solid var(--line); padding:14px 0 }
 .back-index { font-size:.94rem }
 @media(max-width:900px){#volumes{grid-template-columns:repeat(2,minmax(0,1fr))}.reading{grid-template-columns:170px minmax(0,1fr);gap:28px}}

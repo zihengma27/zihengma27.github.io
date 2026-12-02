@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffdf00"><meta name="description" content="整数中的乘法可以从两个方向观察：向下追踪一个数的因子，或把它放进按余数划分的类中。两种视角在模逆元处相遇。">
-<title>初等数论 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=4"><script defer src="atlas.js?v=2"></script><link rel="stylesheet" href="illustrations/illustrations.css?v=1"><script type="module" src="illustrations/viewer.js?v=1"></script>
+<title>初等数论 · 数学图鉴</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="atlas.css?v=6"><script defer src="atlas.js?v=2"></script><link rel="stylesheet" href="illustrations/illustrations.css?v=1"><script type="module" src="illustrations/viewer.js?v=1"></script>
 </head><body><a class="skip" href="#main">跳到正文</a>
 <header><nav class="wrap top"><a class="brand" href="../"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="../#index">学科目录</a></div></nav></header>
 <main class="wrap reading" id="main"><aside aria-label="学科目录"><a class="aside-title" href="../#index">学科目录</a><details><summary>数学的语言</summary><a href="logic.html">逻辑与证明</a><a href="sets.html">集合与映射</a><a href="systems.html">数系与表示</a></details>
@@ -14,7 +14,35 @@
 <article><nav aria-label="面包屑" class="crumb"><a href="../#index">学科目录</a> / <a href="../#vol-algebra">数与结构</a></nav>
 <h1>初等数论</h1><span class="article-en" lang="en">Number Theory</span><p class="lead">整数中的乘法可以从两个方向观察：向下追踪一个数的因子，或把它放进按余数划分的类中。两种视角在模逆元处相遇。</p>
 <nav class="in-chapter" aria-label="本章小节"><b>本章小节</b><a href="#divisibility">整除与最大公因数</a><a href="#primes">素数与唯一分解</a><a href="#modular">同余与剩余类</a><a href="#inverse">模逆元与互素性</a></nav>
-<section class="entry" aria-labelledby="divisibility"><h2 id="divisibility">整除与最大公因数</h2><p>若存在整数 k 使 b = ak，就说 a 整除 b。两个不全为零的整数的最大公因数，是其正公因数中最大的一个。把一个数减去另一个数的整数倍，公因数集合不变。</p><p>这给出辗转相除法的依据。每次用余数替代较大的非负整数，非零余数严格下降，过程必定终止。沿除法等式反向代回，还能将最大公因数表示为原来两个整数的线性组合。</p><div class="formula">gcd(a, b) = gcd(b, a mod b)，a ≥ b &gt; 0</div></section>
+<section class="entry" aria-labelledby="divisibility">
+  <h2 id="divisibility">整除与最大公因数</h2>
+  <p>若存在整数 k 使 b = ak，就说 a 整除 b。两个不全为零的整数的最大公因数，是其正公因数中最大的一个。把一个数减去另一个数的整数倍，公因数集合不变。</p>
+  <p>这给出辗转相除法的依据。每次用余数替代较大的非负整数，非零余数严格下降，过程必定终止。沿除法等式反向代回，还能将最大公因数表示为原来两个整数的线性组合。</p>
+  <div class="formula">gcd(a, b) = gcd(b, a mod b)，a ≥ b &gt; 0</div>
+  <details class="paper-reading">
+    <summary>延伸阅读 · 3 篇论文</summary>
+    <ol>
+      <li>
+        <strong>为什么相邻斐波那契数需要多次相除</strong>
+        <p>会带余除法就可以从第 204 页的引言读起。先手算 gcd(13, 8)，观察余数怎样沿着斐波那契数列倒退，再看文章如何从商反推出需要同样多步数的最小输入。</p>
+        <small>Michael E. Mays · <cite lang="en">The Fibonacci Quarterly</cite> · 1987</small>
+        <a href="https://www.fq.math.ca/Scanned/25-3/mays.pdf" lang="en">Iterating the Division Algorithm (PDF)</a>
+      </li>
+      <li>
+        <strong>斐波那契数的公因数怎样由下标决定</strong>
+        <p>先读第 1 节，用 F<sub>6</sub> = 8 和 F<sub>9</sub> = 34 验证正整数下标的公式 gcd(F<sub>m</sub>, F<sub>n</sub>) = F<sub>gcd(m, n)</sub>。懂递推、互素和贝祖等式后，再读第 2、3 节，看下标的整数线性组合怎样进入证明。</p>
+        <small>Glen Michael · <cite lang="en">The Fibonacci Quarterly</cite> · 1964</small>
+        <a href="https://www.fq.math.ca/Scanned/2-1/michael.pdf" lang="en">A New Proof for an Old Property (PDF)</a>
+      </li>
+      <li>
+        <strong>反向代入给出的整数点为什么离原点最近</strong>
+        <p>先看第 219–220 页的反向代入，再读第 222 页的定理。对满足 a &gt; b &gt; 1 的互素整数，文中算法给出的解是直线 ax + by = 1 上离原点最近的整数点。读证明前先熟悉贝祖等式和平面距离公式。</p>
+        <small>R. P. Kelisky · <cite lang="en">The Fibonacci Quarterly</cite> · 1965</small>
+        <a href="https://www.fq.math.ca/Scanned/3-3/kelisky.pdf" lang="en">Concerning the Euclidean Algorithm (PDF)</a>
+      </li>
+    </ol>
+  </details>
+</section>
 <section class="entry" aria-labelledby="primes"><h2 id="primes">素数与唯一分解</h2><p>大于 1 的正整数，若正因数只有 1 与自身，就是素数。算术基本定理断言，每个大于 1 的整数都能分解成素数的乘积，忽略次序后分解唯一。</p><p>存在性可通过<a class="concept-link" href="logic.html#induction">强归纳</a>得到。唯一性依赖欧几里得引理：素数整除两个整数的积时，必整除其中至少一个。把不同整数的分解写在一起，逐个取较小的素数指数就得到最大公因数。</p></section>
 <section class="entry" aria-labelledby="modular"><h2 id="modular">同余与剩余类</h2><p>若 m 整除整数 a 与 b 的差，就称它们模 m 同余。固定正整数 m 后，同余关系把整数分成 m 类。改变某一类的代表元不会改变加法和乘法所得的类。</p><p>这种运算保留了与周期有关的信息。时钟上的时刻可以按周期相加，整数的高次幂也可在每一步乘法后只保留余数。</p><div class="formula">a ≡ b (mod m) ⇔ m ∣ (a − b)</div></section>
 <section class="entry" aria-labelledby="inverse"><h2 id="inverse">模逆元与互素性</h2><p>当 ax 与 1 模 m 同余时，x 的剩余类称为 a 的模逆元，其中 m &gt; 1。逆元存在恰好等价于 a 与 m 互素。</p><p>其原因来自贝祖等式。只要能写成 au + mv = 1，模 m 后便得到 au ≡ 1。反过来，任何 a 与 m 的公因数都必须整除左侧，因此只能取正公因数 1。</p></section><section class="continuation"><h2>概念之间</h2><div class="related"><a href="sets.html#relations"><small>集合与映射</small>等价关系与商集</a><a href="structures.html#rings"><small>抽象代数</small>环、域与多项式</a></div></section>
