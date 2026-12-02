@@ -109,15 +109,15 @@ const PROFILE = {
             const [x, y] = axis ? meshPoint(i, j) : meshPoint(j, i);
             if (j === -6) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = `rgba(143, 125, 204, ${.09 + (i + 6) * .005})`;
+          ctx.strokeStyle = `rgba(132, 199, 165, ${.09 + (i + 6) * .005})`;
           ctx.stroke();
         }
       }
 
       const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 1.55);
-      glow.addColorStop(0, '#a88be71a');
-      glow.addColorStop(.6, '#7d68b60c');
-      glow.addColorStop(1, '#7d68b600');
+      glow.addColorStop(0, '#97dfad24');
+      glow.addColorStop(.6, '#73bf920e');
+      glow.addColorStop(1, '#73bf9200');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
@@ -128,13 +128,13 @@ const PROFILE = {
         ctx.rotate(-.45 + orbit * .83);
         ctx.beginPath();
         ctx.ellipse(0, 0, radius * (1.42 + orbit * .07), radius * (.4 + orbit * .09), 0, 0, Math.PI * 2);
-        ctx.strokeStyle = orbit === 1 ? '#a4dfca30' : '#b4a0f52e';
+        ctx.strokeStyle = orbit === 1 ? '#a4dfca30' : '#b8e8cc45';
         ctx.lineWidth = .75;
         ctx.stroke();
         const t = rotation * (orbit % 2 ? -1 : 1) + orbit * 2;
         const px = Math.cos(t) * radius * (1.42 + orbit * .07);
         const py = Math.sin(t) * radius * (.4 + orbit * .09);
-        ctx.fillStyle = orbit === 1 ? '#c7ebad' : '#c8b8ff';
+        ctx.fillStyle = orbit === 1 ? '#c7ebad' : '#beeecf';
         ctx.shadowColor = ctx.fillStyle;
         ctx.shadowBlur = 12;
         ctx.beginPath(); ctx.arc(px, py, 2.6, 0, Math.PI * 2); ctx.fill();
@@ -145,25 +145,25 @@ const PROFILE = {
       for (const [i, j] of edges) {
         const a = projected[i]; const b = projected[j];
         const opacity = .12 + ((a.z + b.z + 2) / 4) * .4;
-        ctx.strokeStyle = `rgba(166, 148, 229, ${opacity})`;
+        ctx.strokeStyle = `rgba(162, 220, 183, ${opacity})`;
         ctx.lineWidth = .65;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
       projected.map((p, i) => ({ ...p, i })).sort((a, b) => a.z - b.z).forEach((p) => {
         const alpha = .35 + ((p.z + 1) / 2) * .65;
-        ctx.fillStyle = p.i % 9 === 0 ? `rgba(176, 230, 204, ${alpha})` : `rgba(207, 188, 255, ${alpha})`;
+        ctx.fillStyle = p.i % 9 === 0 ? `rgba(176, 230, 204, ${alpha})` : `rgba(203, 239, 217, ${alpha})`;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.z > .3 ? 2.5 : 1.6, 0, Math.PI * 2); ctx.fill();
         if (p.i % 11 === 0 && p.z > 0) {
-          ctx.strokeStyle = '#c3acff33';
+          ctx.strokeStyle = '#c0e9cb3d';
           ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.stroke();
         }
       });
       ctx.font = 'italic 32px Georgia, serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#ece6ffc9';
+      ctx.fillStyle = '#edf9eddf';
       ctx.fillText('ƒ', cx, cy + 10);
       ctx.font = '7px monospace';
-      ctx.fillStyle = '#ad9dc59a';
+      ctx.fillStyle = '#c0ddc697';
       ctx.fillText('LATENT SPACE', cx, cy + 27);
     }
 
@@ -262,14 +262,14 @@ const PROFILE = {
     ctx.lineWidth = 1;
     ctx.font = '8px monospace';
     for (const tick of xTicks) {
-      ctx.strokeStyle = '#8e95b314'; ctx.beginPath(); ctx.moveTo(x(tick), margin.top); ctx.lineTo(x(tick), h - margin.bottom); ctx.stroke();
-      ctx.fillStyle = '#6e7890'; ctx.textAlign = 'center'; ctx.fillText(String(tick), x(tick), h - 12);
+      ctx.strokeStyle = '#b4dbcb25'; ctx.beginPath(); ctx.moveTo(x(tick), margin.top); ctx.lineTo(x(tick), h - margin.bottom); ctx.stroke();
+      ctx.fillStyle = '#b4cbbe'; ctx.textAlign = 'center'; ctx.fillText(String(tick), x(tick), h - 12);
     }
     for (const tick of yTicks) {
-      ctx.strokeStyle = '#8e95b314'; ctx.beginPath(); ctx.moveTo(margin.left, y(tick)); ctx.lineTo(w - margin.right, y(tick)); ctx.stroke();
-      ctx.fillStyle = '#6e7890'; ctx.textAlign = 'right'; ctx.fillText(String(tick), margin.left - 9, y(tick) + 3);
+      ctx.strokeStyle = '#b4dbcb25'; ctx.beginPath(); ctx.moveTo(margin.left, y(tick)); ctx.lineTo(w - margin.right, y(tick)); ctx.stroke();
+      ctx.fillStyle = '#b4cbbe'; ctx.textAlign = 'right'; ctx.fillText(String(tick), margin.left - 9, y(tick) + 3);
     }
-    ctx.strokeStyle = '#9ba0c033';
+    ctx.strokeStyle = '#add6be52';
     if (yMin <= 0 && yMax >= 0) { ctx.beginPath(); ctx.moveTo(margin.left, y(0)); ctx.lineTo(w - margin.right, y(0)); ctx.stroke(); }
     if (xMin <= 0 && xMax >= 0) { ctx.beginPath(); ctx.moveTo(x(0), margin.top); ctx.lineTo(x(0), h - margin.bottom); ctx.stroke(); }
     return { x, y, w, h, margin };
@@ -287,7 +287,7 @@ const PROFILE = {
     if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 14; }
     ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
-  function annotation(text, x, y, color = '#a6afc4') {
+  function annotation(text, x, y, color = '#bdd5c7') {
     ctx.font = '9px monospace'; ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.fillText(text, x, y);
   }
 
@@ -295,8 +295,8 @@ const PROFILE = {
     if (!surface.width || !surface.height) return;
     if (state.mode === 'gradient') {
       const g = chart(-3.2, 3.2, -.6, 10.5, [-3, -2, -1, 0, 1, 2, 3], [0, 2, 4, 6, 8, 10]);
-      curve(g, x => x * x, -3.1, 3.1, '#b7a3ff', 2);
-      annotation('L(θ) = θ²', g.margin.left + 12, 22, '#b7a3ff');
+      curve(g, x => x * x, -3.1, 3.1, '#abe0ae', 2);
+      annotation('L(θ) = θ²', g.margin.left + 12, 22, '#abe0ae');
       state.path.forEach((theta, i) => {
         if (i > 0) {
           const last = state.path[i - 1];
@@ -313,16 +313,16 @@ const PROFILE = {
       const density = x => Math.exp(-x * x / (2 * state.sigma ** 2)) / (state.sigma * Math.sqrt(2 * Math.PI));
       const g = chart(-4, 4, -.04, 1.12, [-4, -2, 0, 2, 4], [0, .25, .5, .75, 1]);
       const fill = ctx.createLinearGradient(0, g.y(1), 0, g.y(0));
-      fill.addColorStop(0, '#b7a3ff55'); fill.addColorStop(1, '#b7a3ff0a');
+      fill.addColorStop(0, '#abe0ae55'); fill.addColorStop(1, '#abe0ae0a');
       ctx.beginPath(); ctx.moveTo(g.x(-1), g.y(0));
       for (let i = 0; i <= 100; i++) { const x = -1 + i / 50; ctx.lineTo(g.x(x), g.y(density(x))); }
       ctx.lineTo(g.x(1), g.y(0)); ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
-      curve(g, density, -4, 4, '#b7a3ff');
+      curve(g, density, -4, 4, '#abe0ae');
       for (const x of [-1, 1]) {
-        ctx.setLineDash([3, 4]); ctx.strokeStyle = '#b7a3ff55'; ctx.beginPath(); ctx.moveTo(g.x(x), g.y(0)); ctx.lineTo(g.x(x), g.y(density(x))); ctx.stroke(); ctx.setLineDash([]);
+        ctx.setLineDash([3, 4]); ctx.strokeStyle = '#abe0ae55'; ctx.beginPath(); ctx.moveTo(g.x(x), g.y(0)); ctx.lineTo(g.x(x), g.y(density(x))); ctx.stroke(); ctx.setLineDash([]);
       }
       dot(g.x(0), g.y(density(0)), 4, '#d7edaa', true);
-      annotation(`N(0, ${state.sigma.toFixed(2)}²)`, g.margin.left + 12, 22, '#b7a3ff');
+      annotation(`N(0, ${state.sigma.toFixed(2)}²)`, g.margin.left + 12, 22, '#abe0ae');
       const probability = erf(1 / (state.sigma * Math.sqrt(2)));
       setMetrics(state.sigma.toFixed(2), `${(probability * 100).toFixed(1)}%`);
       $('experiment-canvas').setAttribute('aria-label', `均值为 0 的正态分布：标准差 ${state.sigma.toFixed(2)}，落在负 1 到 1 之间的概率为 ${(probability * 100).toFixed(1)}%。`);
@@ -338,8 +338,8 @@ const PROFILE = {
         ctx.strokeStyle = '#8adaca26'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(g.x(p.x), g.y(p.y)); ctx.lineTo(g.x(p.x), g.y(fit.intercept + fit.slope * p.x)); ctx.stroke();
         dot(g.x(p.x), g.y(p.y), 3, '#8adacac9');
       });
-      curve(g, x => fit.intercept + fit.slope * x, 0, 6, '#b7a3ff');
-      annotation(`ŷ = ${fit.slope.toFixed(2)}x ${fit.intercept < 0 ? '−' : '+'} ${Math.abs(fit.intercept).toFixed(2)}`, g.margin.left + 12, 20, '#b7a3ff');
+      curve(g, x => fit.intercept + fit.slope * x, 0, 6, '#abe0ae');
+      annotation(`ŷ = ${fit.slope.toFixed(2)}x ${fit.intercept < 0 ? '−' : '+'} ${Math.abs(fit.intercept).toFixed(2)}`, g.margin.left + 12, 20, '#abe0ae');
       setMetrics(fit.slope.toFixed(3), fit.r2.toFixed(3));
       $('experiment-canvas').setAttribute('aria-label', `36 个模拟样本的线性回归：斜率 ${fit.slope.toFixed(3)}，拟合优度 R 平方为 ${fit.r2.toFixed(3)}。`);
     }

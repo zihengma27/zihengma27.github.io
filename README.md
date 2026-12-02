@@ -1,6 +1,6 @@
 # Ziheng Ma · 个人主页
 
-深色 AI / 数学风格个人主页，为 **Ziheng Ma · 应用统计专业本科生** 制作。
+淡绿色底色的 AI / 数学风格个人主页，为 **Ziheng Ma · 应用统计专业本科生** 制作。
 
 ## 直接部署到 GitHub Pages
 
@@ -37,7 +37,7 @@ const PROFILE = {
 ## 修改内容和配色
 
 - `index.html`：名字、专业、自我介绍、探索方向、页面标题等。
-- `styles.css`：配色、布局、移动端适配。顶部 `:root` 中的 `--purple`、`--mint`、`--lime` 是主要强调色。
+- `styles.css`：配色、布局、移动端适配。顶部 `:root` 中的 `--bg`、`--text`、`--accent` 分别控制主页底色、正文和强调色。
 - `script.js`：联系方式、网络动画和三个数学实验。
 - `favicon.svg`：浏览器标签页的 `zm` 图标。
 
