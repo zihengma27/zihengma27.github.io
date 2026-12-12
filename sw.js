@@ -1,6 +1,6 @@
 // Bump the cache name with each content release. Updates wait for old tabs to close.
 const prefix = "mak-atlas-";
-const version = prefix + "1.4.0";
+const version = prefix + "1.4.1";
 const assets = [
   "./", "index.html", "favicon.svg", "app.webmanifest",
   "math/atlas-launch.css",

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN" class="atlas-home"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a101c"><meta name="description" content="旋转洛伦兹吸引子、放大分形、把你的笔迹变成傅里叶级数。在 mak 的互动实验、数学史故事和 77 个概念小节里探索数学。">
+<meta name="theme-color" content="#0a101c"><meta name="description" content="转动三维星图，从 77 道问题出发，拜访 12 位数学家，动手试验四个未解之谜。用傅里叶级数画画，跟着故事去读数学原文。">
 <title>mak · 数学图鉴</title><link rel="icon" href="favicon.svg">
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="math/mobile/apple-touch-icon.png">
@@ -27,7 +27,7 @@
       theme.content = pageColor;
       const content = document.getElementById('atlas-content');
       if (content) content.inert = false;
-      if (restoreFocus) document.getElementById('atlas-heading')?.focus({ preventScroll: true });
+      if (restoreFocus) document.getElementById('sky-heading')?.focus({ preventScroll: true });
     };
 
     root.dataset.atlasLaunch = 'play';
