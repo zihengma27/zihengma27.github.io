@@ -95,3 +95,24 @@
   .entry .illustration-note { color: #192d27 }
   .illustration-dimension { color: #495f57 }
 }
+
+.solid { margin:26px 0 6px; scroll-margin-top:12px; border-radius:14px; background:#10243a; border-color:#28445b }
+.solid figcaption { background:#11283d; border-color:#2c465e }
+.solid .illustration-dimension { color:#8ee2da }
+.solid .illustration-canvas { aspect-ratio:64/33; min-height:232px; background:#081526; touch-action:none }
+.solid .illustration-controls { border-color:#304d69; background:#122b40; padding-block:14px }
+.solid-reset { min-height:38px; font-size:.9rem; color:#cce6fa; border-radius:6px; border:1px solid #54718c; background:#1a344d }
+.solid-reset:hover { background:#284962 }
+.solid .illustration-range { color:#e1f0ff }
+.solid .illustration-value { min-width:4.6ch; color:#ffda90 }
+.solid .illustration-result,.solid .illustration-note { margin:0; padding:12px 16px 0; font-size:.96rem; line-height:1.7; color:#fff3d5 }
+.solid .illustration-note { padding:5px 16px 15px; color:#b8d3e8 }
+.in-chapter .solid-anchor { color:#096558; font-weight:700 }
+@media(max-width:530px) {
+  .solid .illustration-controls { grid-template-columns:1fr 1fr; gap:9px }
+  .solid .illustration-range { grid-column:1/-1 }
+  .solid-reset { grid-row:1; grid-column:2 }
+  .solid .illustration-dimension { font-size:.76rem }
+  .solid .illustration-canvas { min-height:211px }
+}
+@media print { .solid .illustration-result,.solid .illustration-note {color:#152832} }

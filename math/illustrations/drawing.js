@@ -239,7 +239,7 @@ export function space(g, camera, { unit = 61, center = [W / 2, 139] } = {}) {
     });
   }
   return {
-    point, path, arrow, faces, mesh, axes,
+    point, path, arrow, faces, mesh, axes, depth: p => project(p)[2],
     dot: (p, color, radius) => g.dot(point(p), color, radius),
     label: (text, p, color, shift = [0, -16]) => g.label(text, add(point(p), shift), color),
     shape: (points, fill, stroke) => g.shape(points.map(point), fill, stroke),

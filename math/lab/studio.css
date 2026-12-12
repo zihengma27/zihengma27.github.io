@@ -360,6 +360,7 @@ button.save[aria-pressed="true"] svg { fill:currentColor }
   .mast .utilities { gap:0 }
 }
 
+.atlas-home .solid-link { color:#ffda98; font-weight:600 }
 .atlas-home .paper-link { color:#b8dedd }
 .atlas-home .all-papers { display:inline-block; color:var(--gold); margin-top:7px; font-size:15px }
 .atlas-home .all-papers:hover,.atlas-home .paper-link:hover { text-decoration:underline }

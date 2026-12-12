@@ -1,5 +1,7 @@
 import { Board, clamp, fmt, mod, mix } from "./drawing.js?v=1";
 
+import { solids } from "./solids.js";
+
 const chapters = {
   logic: "foundations", sets: "foundations", systems: "foundations",
   integers: "algebra", linear: "algebra", structures: "algebra",
@@ -53,15 +55,20 @@ function viewControls(id, canvas, controls, camera, schedule) {
     if (drag?.id !== event.pointerId) return;
     const value = Number(angle.input.value) + (event.clientX - drag.x) * 0.8;
     angle.input.value = Math.round(mod(value + 180, 360) - 180);
-    camera.tilt = clamp(camera.tilt + (event.clientY - drag.y) * 0.009, 0.17, 1.3);
+    const tilt = controls.querySelector("#solid-tilt");
+    const nextTilt = camera.tilt + (event.clientY - drag.y) * 0.009;
+    if (tilt) {
+      tilt.value = Math.round(nextTilt/radians);
+      tilt.dispatchEvent(new Event("input"));
+    } else camera.tilt = clamp(nextTilt, 0.17, 1.3);
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     updateAngle();
   });
   canvas.addEventListener("lostpointercapture", () => { drag = undefined; });
 }
 
-function mount(entry, model) {
-  const id = "illustration-" + entry.querySelector("h2").id;
+function mount(entry, model, feature=false) {
+  const id = feature ? "solid" : "illustration-" + entry.querySelector("h2").id;
   const figure = element("figure", "illustration");
   const caption = element("figcaption");
   const title = element("strong", "", model.title);
@@ -86,7 +93,14 @@ function mount(entry, model) {
   const parameter = rangeControl(model.parameter, id + "-param", model.min, model.max, model.value, model.step);
   controls.append(play, parameter.wrapper);
   figure.append(caption, canvas, controls, result, note);
-  entry.append(figure);
+  if (feature) {
+    figure.id = id;
+    figure.classList.add("solid");
+    entry.after(figure);
+    const link = element("a", "solid-anchor", "三维探索");
+    link.href = "#solid";
+    entry.querySelector("b").after(link);
+  } else entry.append(figure);
 
   const camera = { yaw: -37 * radians, tilt: 0.55 };
   let nextDraw = 0;
@@ -96,7 +110,7 @@ function mount(entry, model) {
   function draw() {
     nextDraw = 0;
     const value = parameter.input.valueAsNumber;
-    const board = new Board(canvas, model.spatial);
+    const board = new Board(canvas, model.spatial, feature ? {height:330} : {});
     result.textContent = model.draw(board, value, camera);
     parameter.display.textContent = fmt(value, 4);
     lastValue = value;
@@ -146,6 +160,32 @@ function mount(entry, model) {
     if (document.hidden) pause();
   });
   if (model.spatial) viewControls(id, canvas, controls, camera, scheduleDraw);
+  if (feature) {
+    const reset = element("button","solid-reset","复位");
+    reset.type = "button";
+    const zoom = rangeControl("缩放", "solid-zoom", .7, 1.8, 1, .05);
+    const tilt = rangeControl("俯仰", "solid-tilt", -80, 90, 32, 1);
+    const angle = controls.querySelector("#solid-angle");
+    const refresh=()=>{
+      camera.zoom=zoom.input.valueAsNumber;
+      camera.tilt=tilt.input.valueAsNumber*radians;
+      tilt.display.textContent=tilt.input.value+"°";
+      zoom.display.textContent=Math.round(camera.zoom*100)+"%";
+      scheduleDraw();
+    };
+    zoom.wrapper.classList.add("illustration-angle");
+    tilt.wrapper.classList.add("illustration-angle");
+    controls.insertBefore(reset,angle.closest(".illustration-range"));
+    controls.append(tilt.wrapper,zoom.wrapper);
+    for(const item of [zoom,tilt]) item.input.addEventListener("input",refresh);
+    reset.onclick=()=>{
+      pause();
+      angle.value=0; zoom.input.value=1; tilt.input.value=32;
+      parameter.input.value=model.value;
+      angle.dispatchEvent(new Event("input")); refresh();
+    };
+    refresh();
+  }
   scheduleDraw();
 }
 
@@ -155,6 +195,8 @@ if (name && Object.hasOwn(chapters, name)) {
   const { illustrations } = await import("./" + chapters[name] + ".js?v=1");
   const requested = document.getElementById(location.hash.slice(1));
   const stickToAnchor = requested?.closest(".entry") && Math.abs(requested.getBoundingClientRect().top) < 170;
+  mount(document.querySelector(".in-chapter"), solids[name], true);
+  if (location.hash === "#solid") document.getElementById("solid").scrollIntoView({block:"start"});
   for (const entry of document.querySelectorAll(".entry")) {
     const id = entry.querySelector("h2").id;
     const model = illustrations[name][id];

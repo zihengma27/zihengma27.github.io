@@ -39,12 +39,19 @@
 
 在[论文目录](https://zihengma27.github.io/math/papers.html)可以按学科、英文题名、作者和中文关键词筛选。点击收藏后，可从首页收藏夹或论文目录的「只看收藏」找回。
 
+## 三维探索
+
+展开学科目录中的任一分支，点击 3D 入口，拖动模型旋转，调节视角、俯仰和缩放。播放会逐步改变数学参数。点击复位可恢复初始画面。
+
+- [矩阵如何把立方体压成平面](https://zihengma27.github.io/math/linear.html#solid)
+- [沿着马鞍面比较方向导数](https://zihengma27.github.io/math/calculus.html#solid)
+- [观察复对数的多层曲面](https://zihengma27.github.io/math/complex.html#solid)
+- [观察四维超立方体的投影](https://zihengma27.github.io/math/graphs.html#solid)
+
 ## 手机安装
 
-- [Android](https://zihengma27.github.io/#android) 用 Chrome 打开，点「安装 mak」或从浏览器菜单选择「添加到主屏幕」和「安装」。[Chrome 官方帮助](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=zh-Hans)
-- [iOS 和 iPadOS](https://zihengma27.github.io/#ios) 用 Safari 打开，点击「共享」和「添加到主屏幕」。若显示「作为网页 App 打开」，开启后再添加。[Apple 官方帮助](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
-
-手机版采用可安装的网页应用。安装后先联网启动一次，可在首页下载窗口查看离线准备状态。图鉴、互动实验、数学史和论文目录保存在浏览器缓存中。清除网站数据可能同时清除缓存与收藏。外部论文和史料需要联网打开或另行保存。
+- [下载 Android 安装包 mak.apk](https://github.com/zihengma27/zihengma27.github.io/releases/download/android-v1.5.0/mak.apk)。Android 8.0 及以上，需要较新的 Android 系统 WebView。打开下载的 APK 按系统提示确认，随后从桌面直接启动。图鉴、三维模型、星图与实验已打包，首次启动可离线。阅读外部原文时需要联网。浏览器收藏与应用内收藏分别保存在本机。
+- [iOS 和 iPadOS 网页版](https://zihengma27.github.io/#ios) 目前没有已签名的 iOS 安装包。可使用系统共享菜单添加到主屏幕。[Apple 官方帮助](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
 
 ## Windows 版 mak
 

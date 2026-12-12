@@ -34,7 +34,7 @@ public final class MainActivity extends Activity {
     private WebResourceResponse packaged(Uri url) {
         String path = url.getPath();
         if (local(url) && path != null && !path.contains("..") && !path.contains("\\")) {
-            String file = path.equals("/") ? "index.html" : path.substring(1);
+            String file = (path.isEmpty() || path.equals("/")) ? "index.html" : path.substring(1);
             String type = mime(file);
             if (type != null) {
                 try {

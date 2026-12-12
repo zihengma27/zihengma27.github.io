@@ -3,21 +3,36 @@
   const buttons = [...dialog.querySelectorAll("[data-os]")];
   const offline = dialog.querySelector("#offline-status");
   const response = dialog.querySelector("#install-response");
-  const install = dialog.querySelector("#prompt-install");
+  const apk = dialog.querySelector("#apk-download");
+  const nativeAndroid = location.hostname === "appassets.androidplatform.net";
   const desktopApp = location.hostname === "math-atlas.invalid";
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const platform = apple ? "ios" : /Android/i.test(navigator.userAgent) ? "android" : "windows";
-  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  let promptEvent;
+  if (nativeAndroid) {
+    document.querySelector("#download").hidden = true;
+    document.querySelector(".install-footer").hidden = true;
+  } else if (platform === "android" && !desktopApp) {
+    // A real link also works when the browser has no PWA installation support.
+    for (const a of document.querySelectorAll("#download,.install-footer")) {
+      a.href = apk.href;
+      a.download = "mak.apk";
+      a.title = "下载 Android 安装包";
+      a.setAttribute("aria-label", a.title);
+    }
+    document.querySelector(".install-footer").textContent = "下载 mak.apk ↓";
+    document.querySelector("#download span").textContent = "下载 APK";
+  }
   function select(os) {
     for (const button of buttons) {
       const active = button.dataset.os === os;
       button.setAttribute("aria-pressed", active);
       document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
     }
-    install.hidden = !(promptEvent && platform === "android" && !standalone);
-    response.textContent = standalone && os === platform ? "mak 已在独立窗口中运行。" : "";
+    const site = dialog.querySelector(".install-link a");
+    site.href = os === "android" ? apk.href : "https://zihengma27.github.io/#" + os;
+    site.textContent = os === "android" ? "mak.apk" : "zihengma27.github.io";
+    response.textContent = "";
   }
   function route() {
     const os = location.hash.slice(1);
@@ -51,31 +66,10 @@
     }
   };
 
-  window.addEventListener("beforeinstallprompt", e => {
-    if (platform !== "android" || standalone) return;
-    e.preventDefault();
-    promptEvent = e;
-    install.hidden = false;
-  });
-  install.onclick = async () => {
-    if (!promptEvent) return;
-    const event = promptEvent;
-    promptEvent = null;
-    install.hidden = true;
-    try {
-      await event.prompt();
-      const { outcome } = await event.userChoice;
-      if (outcome === "dismissed") response.textContent = "已取消，也可以从浏览器菜单安装。";
-    } catch {
-      response.textContent = "请从浏览器菜单安装。";
-    }
-  };
-  window.addEventListener("appinstalled", () => {
-    install.hidden = true;
-    promptEvent = null;
-    response.textContent = "安装完成，可从主屏幕打开 mak。";
-  });
-
+  if (nativeAndroid) {
+    offline.textContent = "Android 版已内置图鉴内容。";
+    return;
+  }
   if (desktopApp) {
     offline.textContent = "Windows 版已内置图鉴内容。";
     return;

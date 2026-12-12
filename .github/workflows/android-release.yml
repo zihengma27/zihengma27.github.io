@@ -22,7 +22,7 @@ jobs:
       - name: Build offline APK
         id: build
         env:
-          PREPARE: ${{ github.ref == 'refs/heads/mak-android' && '1' || '0' }}
+          PREPARE: '0'
         run: |
           set -euo pipefail
           if [[ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" || ! -x "$ANDROID_HOME/build-tools/35.0.0/d8" ]]; then
@@ -35,6 +35,11 @@ jobs:
           name: digest-${{ steps.build.outputs.digest }}
           path: android/AndroidManifest.xml
           retention-days: 2
+      - name: Test installed APK without a network connection
+        if: github.ref == 'refs/heads/mak-android' && hashFiles('android/signature.json') != ''
+        run: |
+          sudo setfacl -m "u:$USER:rw" /dev/kvm
+          bash android/smoke.sh
       - name: Verify release file
         if: github.ref == 'refs/heads/main'
         id: verify
