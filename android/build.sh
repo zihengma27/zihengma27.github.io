@@ -9,7 +9,7 @@ mkdir -p "$tmp/res/drawable-xxxhdpi" "$tmp/classes"
 cp math/mobile/icon-192.png "$tmp/res/drawable-xxxhdpi/mak.png"
 aapt2 compile --dir "$tmp/res" -o "$tmp/icons.zip"
 aapt2 link -I "$sdk" --manifest android/AndroidManifest.xml "$tmp/icons.zip" -o "$tmp/base.apk"
-javac -encoding UTF-8 -g:none -source 8 -target 8 -bootclasspath "$sdk" -d "$tmp/classes" android/MainActivity.java
+javac -encoding UTF-8 -g:none --release 8 -classpath "$sdk" -d "$tmp/classes" android/MainActivity.java
 d8 --min-api 26 --lib "$sdk" --output "$tmp" "$tmp/classes/io/github/zihengma27/mak/"*.class
 python3 android/package.py assemble "$tmp"
 zipalign -f 4 "$tmp/payload.apk" "$tmp/unsigned.apk"
