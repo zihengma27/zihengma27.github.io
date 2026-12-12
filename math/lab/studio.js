@@ -1,3 +1,4 @@
+import { people, mysteries } from "../discover/people.js";
 import { papers } from "../papers.js";
 import { bookmarks } from "../bookmarks.js";
 import { stories, storyIndex, highlights, storyKey, storyUrl } from "../history/contents.js";
@@ -450,6 +451,11 @@ const library = [
     id, title, context: "原版论文 · " + subject + " · " + year + " · PDF ↗",
     key: normalize(["原版论文 PDF", title, subject, authors, tags, source, year].join(" ")), url, external: true
   })),
+  ...people.map(p => ({ title:p.name+" · 数学家的世界", context:p.years+" · "+p.field, url:"math/explore.html#person/"+p.id,
+    key:normalize(["数学家 人物档案",p.name,p.latin,p.field,p.hook,p.life,p.work].join(" ")) })),
+  ...mysteries.map(p => ({ title:p.name, context:"未解之谜 · "+p.field, url:"math/explore.html#mystery/"+p.id,
+    key:normalize(["未解之谜",p.name,p.field,p.id, p.id==="np"?"P vs NP P=NP":p.id==="collatz"?"冰雹 角谷 3n+1":""].join(" ")) })),
+  { title:"数学宇宙", context:"知识星图 · 77 个概念", url:"math/explore.html#star/real-fourier", key:"数学宇宙知识星图" },
   ...directoryIndex($("#volumes"))
 ];
 function showMatches(onlySaved) {

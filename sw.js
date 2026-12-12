@@ -1,6 +1,6 @@
 // Bump the cache name with each content release. Updates wait for old tabs to close.
 const prefix = "mak-atlas-";
-const version = prefix + "1.3.0";
+const version = prefix + "1.4.0";
 const assets = [
   "./", "index.html", "favicon.svg", "app.webmanifest",
   "math/atlas-launch.css",
@@ -10,7 +10,19 @@ const assets = [
   "math/calculus.html",
   "math/complex.html",
   "math/counting.html",
+  "math/discover/book.js",
+  "math/discover/chapter.css",
+  "math/discover/chapter.js",
+  "math/discover/discover.css",
+  "math/discover/explore.js",
+  "math/discover/galaxy.js",
+  "math/discover/home.js",
+  "math/discover/models.js",
+  "math/discover/mystery.js",
+  "math/discover/network.js",
+  "math/discover/people.js",
   "math/equations.html",
+  "math/explore.html",
   "math/geometry.html",
   "math/graphs.html",
   "math/history.html",

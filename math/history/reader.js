@@ -1,3 +1,4 @@
+import { people } from "../discover/people.js";
 import { stories, chapterNames, storyKey } from "./contents.js";
 import { essays } from "./essays.js";
 import { plate } from "./plates.js";
@@ -128,6 +129,14 @@ function renderStory() {
     return item;
   }));
   const [page, anchor] = chapter.split("#");
+  document.querySelectorAll(".profile-link").forEach(a => a.remove());
+  for (const person of people.filter(p => p.story === id)) {
+    const a = document.createElement("a");
+    a.className = "profile-link";
+    a.href = "explore.html#person/" + person.id;
+    a.textContent = "人物档案 · " + person.name + " →";
+    $(".related").append(a);
+  }
   $("#chapter").href = page + ".html#" + anchor;
   $("#chapter").textContent = "读懂概念 · " + chapterNames[anchor] + " →";
   $("#lab").hidden = !lab;

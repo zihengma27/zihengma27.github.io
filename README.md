@@ -4,6 +4,14 @@
 
 从一道问题进入实验，拖动图形、改变参数，再沿着阅读链接进入 19 个章节和 77 个概念小节。按 `/` 可搜索实验、概念、数学家、故事和论文。收藏保存在当前设备的浏览器或应用中。实验右上角的下载按钮可导出带参数的 PNG，手绘笔迹只在当前页面处理。
 
+## 数学宇宙
+
+在[星图](https://zihengma27.github.io/math/explore.html#star/real-fourier)拖动旋转，滚轮或双指缩放。77 个概念按六组分布，选中星点可查看跨学科联系。也可用下拉框定位，或随机前往未探索的星点。每节图鉴都有一道可反复尝试的问题。选中星点或答题都会留下金环，进度保存在当前设备。
+
+- 在[数学家的世界](https://zihengma27.github.io/math/explore.html#person/galois)拜访 12 位数学家，从人物转入手稿、故事和相关概念。
+- 在[未解之谜](https://zihengma27.github.io/math/explore.html#mystery/collatz)比较考拉兹轨迹，拆分偶数，寻找 ζ 函数的低谷，或给轮图着色。四个实验都解释了数值观察和数学证明的边界。
+- 图鉴题目与星图关系在 math/discover/book.js 和 network.js 中维护。星图、人物正文和四个实验均支持离线使用，外部原文和传记需要联网。
+
 ## 数学史
 
 从 [伽罗瓦给朋友的信](https://zihengma27.github.io/math/history.html#galois) 或 [牛顿和莱布尼茨的通信](https://zihengma27.github.io/math/history.html#calculus) 开始。12 篇故事按年代排列，可以筛选或随机阅读。每篇都有互动图、可展开的问题与解答、概念链接和史料出处。图示使用现代记法。遇到回忆中的轶事和有争议的细节，正文会说明证据的限度。

@@ -62,10 +62,12 @@
     motion.addEventListener('change', () => clearLaunch(), { once: true });
   })();
 </script>
-<link rel="stylesheet" href="math/atlas.css?v=6"><link rel="stylesheet" href="math/atlas-launch.css?v=3"><link rel="stylesheet" href="math/lab/studio.css?v=3">
+<link rel="stylesheet" href="math/atlas.css?v=6"><link rel="stylesheet" href="math/atlas-launch.css?v=3"><link rel="stylesheet" href="math/lab/studio.css?v=4">
 <link rel="stylesheet" href="math/mobile/install.css">
 <script defer src="math/atlas.js?v=4"></script>
-<script type="module" src="math/lab/studio.js?v=3"></script>
+<script type="module" src="math/lab/studio.js?v=4"></script>
+<link rel="stylesheet" href="math/discover/discover.css">
+<script type="module" src="math/discover/home.js"></script>
 </head><body>
 <div class="atlas-launch" role="dialog" aria-modal="true" aria-label="数学图鉴开场，点按屏幕或按 Esc 跳过" tabindex="-1" hidden>
   <div class="atlas-launch-scene" aria-hidden="true">
@@ -121,7 +123,7 @@
   <nav class="wrap mast" aria-label="主导航">
     <a class="wordmark" href="#home" aria-label="mak 数学图鉴首页"><img src="favicon.svg" width="40" height="40" alt=""><strong lang="en">mak</strong><span>数学图鉴</span></a>
     <div class="routes">
-      <a href="#home" aria-current="location">探索</a>
+      <a href="math/explore.html#star/real-fourier" aria-current="location">数学宇宙</a>
       <a href="#experiments">实验室</a>
       <a href="math/history.html">数学史</a>
       <a href="#index">学科目录</a>
@@ -134,11 +136,36 @@
   </nav>
 </header>
 <main id="main">
+  <section class="landing" aria-labelledby="sky-heading">
+    <div class="wrap launch-pad">
+      <div class="astro-copy">
+        <p class="sky-tag"><span></span>知识星图　 /　 <span id="discovered">77 颗星</span></p>
+        <h1 id="sky-heading" tabindex="-1">数学宇宙</h1>
+        <p class="cosmic-en" lang="en">The Mathematical Universe</p>
+        <p class="constellation">一支正弦波，怎么会和一根正在冷却的铁棒相遇？点亮一颗星，沿着它的连线走下去。</p>
+        <div class="orbit-nav"><a class="gold-button" href="math/explore.html#star/real-fourier">进入星图　→</a><button id="lucky-star">随机出发 ↗</button></div>
+      </div>
+      <div class="sky-box">
+        <canvas id="sky" aria-label="可旋转的数学宇宙，点击星点进入对应概念"></canvas>
+        <div class="sky-tools"><span>拖动旋转 · 点击星点</span><button data-camera="play" type="button" aria-label="暂停自转">Ⅱ</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap frontiers" aria-label="人物与问题">
+    <a class="people-gate" href="math/explore.html#person/galois">
+      <img src="math/portraits/gauss.jpg" alt=""><div><small>人物档案　/　12 位</small>
+      <h2>数学家的世界 <span>↗</span></h2><p>从伽罗瓦的最后一封信出发，追寻一个想法的一生。</p></div>
+    </a>
+    <a class="riddle-gate" href="math/explore.html#mystery/collatz">
+      <svg viewBox="0 0 240 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1" opacity=".62"><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(0 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(6 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(12 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(18 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(24 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(30 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(36 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(42 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(48 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(54 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(60 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(66 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(72 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(78 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(84 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(90 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(96 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(102 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(108 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(114 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(120 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(126 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(132 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(138 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(144 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(150 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(156 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(162 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(168 120 90)"/><ellipse cx="120" cy="90" rx="89" ry="39" transform="rotate(174 120 90)"/></g><text x="120" y="110" text-anchor="middle" fill="#ffe0b2" font-size="66" font-style="italic" font-family="Georgia,serif">ζ</text></svg>
+      <div><small>开放问题　/　04 题</small><h2>未解之谜 <span>↗</span></h2><p>从 27 开始，奇数乘 3 加 1，偶数减半。它会走向哪里？</p></div>
+    </a>
+  </section>
   <section class="feature" aria-label="精选实验">
     <div class="wrap feature-layout">
       <div class="feature-copy">
         <p class="eyebrow"><span class="gold-line"></span>精选实验<em>/</em><span id="subject">混沌理论</span></p>
-        <h1 id="atlas-heading" tabindex="-1">洛伦兹吸引子</h1>
+        <h2 id="atlas-heading" tabindex="-1">洛伦兹吸引子</h2>
         <p class="latin" lang="en" id="english">Lorenz Attractor</p>
         <p id="question">起点只差 0.001，两条轨迹何时分开？</p>
         <div class="feature-actions">

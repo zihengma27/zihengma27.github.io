@@ -1,0 +1,18 @@
+.chapter-scene { padding:22px 25px; margin:20px 0; background:radial-gradient(ellipse at 98% 5%,#275373,transparent 64%),#102036; color:#f9f6eb; border-radius:11px; position:relative; overflow:hidden }
+.chapter-scene::after { content:""; position:absolute; right:-96px; top:-132px; width:240px; height:240px; border:1px solid #d1e0ff30; border-radius:50%; box-shadow:0 0 0 16px #7ba8d217,0 0 0 33px #7ba8d210,0 0 0 55px #7ba8d20b }
+.scene-tag,.chapter-scene span { font-size:14px; color:#f8ce93; letter-spacing:.06em }
+.chapter-scene p { font:600 clamp(19px,2vw,23px)/1.75 var(--serif); margin:10px 0; position:relative; z-index:1 }
+.chapter-scene span { font-size:13px; color:#bed1e6 }
+.trial { margin-block:17px; padding:17px 22px; border:1px solid #d2c7a8; border-radius:9px; background:#fffaf0e0 }
+.challenge-label { display:block; font-size:13px; font-weight:600; color:#8c5116; margin-bottom:4px; letter-spacing:.13em }
+.trial strong { font-size:1.04rem; line-height:1.75 }
+.choices,.connections { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px }
+.choices button { color:#145e54; background:#fffdf7; border:1px solid #90b5aa; border-radius:7px; font-size:15px; padding:8px 18px; min-height:42px }
+.choices button:hover { border-color:#175449 }
+.choices [aria-pressed=true] { color:white; background:#195849 }
+.choices [data-right=no][aria-pressed=true] { background:#8c4a24; border-color:#8c4a24 }
+.feedback:not(:empty) { border-top:1px dashed #d8cdb9; margin-top:14px; padding-top:12px; color:#1d5046; line-height:1.85 }
+.connections { font-size:14px; gap:9px 18px; color:#1f5d57 }
+.connections a:first-child { color:#7a4615; font-weight:600 }
+@media(max-width:540px){.trial,.chapter-scene { padding:15px 16px }.choices button { padding-inline:12px }}
+@media print { .chapter-scene,.trial { color:#111; background:white } .connections,.choices { display:none } }

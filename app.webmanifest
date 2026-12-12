@@ -15,6 +15,7 @@
     { "src": "math/mobile/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    { "name": "数学宇宙", "url": "./math/explore.html#star/real-fourier" },
     { "name": "互动实验室", "url": "./#experiments" },
     { "name": "原版论文", "url": "./math/papers.html" },
     { "name": "数学史", "url": "./math/history.html" }
