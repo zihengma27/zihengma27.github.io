@@ -1,0 +1,44 @@
+.archive { min-height:100vh; background:#f8f5ec; color:#18283a }
+.archive header { background:#101c2e; color:#faf3e4 }
+.archive .wrap { width:min(940px,90%) }
+.archive .brand strong { font:italic bold 2rem Georgia,serif; letter-spacing:-.055em; color:#fff6e7 }
+.archive-head,.archive h2,.chapter-papers h2 { display:flex; gap:10px; align-items:center; justify-content:space-between }
+.archive-head { padding:46px 0 8px }
+.archive-head h1 { font:700 clamp(30px,4vw,43px)/1.4 var(--serif) }
+.archive-head span { color:#88531d; font-size:15px }
+.archive main>p,.chapter-papers .paper-note { font-size:15px; color:#546057 }
+.filters { display:grid; grid-template-columns:1fr auto auto; gap:12px; margin:26px 0 9px }
+.filters>*,#clear { min-width:0; font:inherit; border-radius:7px; border:1px solid #cdc6b4; background:#fffdf7; padding:10px 14px; color:#243536 }
+.filters button[aria-pressed=true],.filters button:hover { background:#175349; color:#fff }
+#clear { margin:24px 0 }
+#shelves section,.chapter-papers { margin:32px 0; scroll-margin-top:20px }
+.archive h2,.chapter-papers h2 { padding:0 0 12px; border-bottom:2px solid #b68c54; font:650 1.42rem/1.5 var(--serif) }
+.archive h2 a,.chapter-papers h2 a { font:500 14px/1.6 "Microsoft YaHei",sans-serif; color:#195844 }
+.chapter-papers .paper-note { padding:12px 0 4px }
+.paper-list { padding:0; margin:0; list-style:none; overflow-wrap:anywhere }
+.paper-list li { padding:19px 0 13px; border-bottom:1px solid var(--line) }
+.paper-title { color:#142e42; font:600 1.25rem/1.42 Georgia,serif }
+.paper-list li p { font-size:.95rem; margin:4px 0 9px; line-height:1.55; color:#535d63 }
+.paper-info { display:flex; flex-wrap:wrap; align-items:center; gap:5px 14px; font-size:14px; color:#735431 }
+.paper-info button,.paper-info a { color:#145747; font-size:14px }
+.paper-info button { background:none; border:0; margin-left:auto; padding:6px; line-height:1.6 }
+.paper-info button[aria-pressed=true],.paper-info button:hover { color:#954d10 }
+.paper-info .open-pdf { background:#152b40; color:#f8d79f; padding:6px 14px; border-radius:5px; text-decoration:none }
+.paper-info .open-pdf:hover { background:#21536a }
+@media(max-width:660px) {
+  .archive-head { padding-top:25px }
+  .filters { grid-template-columns:1fr auto; gap:8px }
+  #keywords { grid-column:1/-1 }
+  .paper-title { font-size:1.14rem }
+  .paper-info { gap:6px 9px; font-size:13px }
+  .paper-info button,.paper-info .open-pdf { padding-block:9px }
+  .archive .top div { gap:10px; font-size:13px }
+  .archive .brand { gap:5px }
+  .archive .brand strong { font-size:1.75rem }
+}
+@media(max-width:385px) {
+  .archive .brand img { display:none }
+  .paper-info .open-pdf { padding-inline:8px }
+  .paper-info button { padding-inline:1px }
+}
+@media print { .filters,.paper-info button { display:none } }

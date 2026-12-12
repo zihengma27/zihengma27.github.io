@@ -10,7 +10,7 @@
     <RootNamespace>MathAtlas</RootNamespace>
     <Product>mak</Product>
     <Description>数学图鉴 · Math Atlas</Description>
-    <Version>1.2.0</Version>
+    <Version>1.3.0</Version>
     <ApplicationIcon>mak.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
@@ -23,7 +23,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4258.31" />
-    <EmbeddedResource Include="../index.html;../favicon.svg" LogicalName="site/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../index.html;../favicon.svg;../app.webmanifest" LogicalName="site/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../math/**/*" LogicalName="site/math/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 

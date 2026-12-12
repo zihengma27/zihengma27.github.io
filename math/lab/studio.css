@@ -359,3 +359,9 @@ button.save[aria-pressed="true"] svg { fill:currentColor }
   .turner button.circle { display:none!important }
   .mast .utilities { gap:0 }
 }
+
+.atlas-home .paper-link { color:#b8dedd }
+.atlas-home .all-papers { display:inline-block; color:var(--gold); margin-top:7px; font-size:15px }
+.atlas-home .all-papers:hover,.atlas-home .paper-link:hover { text-decoration:underline }
+#matches a { min-width:0; overflow-wrap:anywhere }
+@media(max-width:520px) { .atlas-home footer { flex-wrap:wrap; gap:10px; font-size:13px } }

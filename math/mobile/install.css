@@ -1,0 +1,27 @@
+.atlas-home #get-mak { width:min(650px,94vw) }
+.devices { padding:22px 25px; font-size:15px; line-height:1.8; color:#cbd7e6 }
+.device-choice,.install-link,.get-layout { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.device-choice { background:#080f1c; padding:5px; border-radius:10px; gap:3px }
+.device-choice button { flex:1; min-height:40px; border-radius:7px; font-size:14px }
+.device-choice button[aria-pressed=true] { background:#26364b; color:#ffda9d }
+.get-layout { padding:23px 0; gap:22px }
+.get-layout h3 { font:600 1.24rem/1.6 var(--heading); color:#fff7e7; margin-bottom:10px }
+.get-layout ol { margin:0; padding-left:1.35em }
+.get-layout li+li { margin-top:8px }
+.get-layout li::marker { color:var(--gold) }
+#scan { flex:none; text-align:center }
+#scan img { display:block; border-radius:8px }
+#scan figcaption,.install-note,#offline-status { font-size:13px; color:#aabbd1; margin-top:10px }
+.install-link { border-top:1px solid #344153; padding-top:13px; font-size:14px }
+.install-link a { color:var(--gold) }
+.atlas-home #copy-site { padding:8px 11px; border:1px solid #44556b; border-radius:7px }
+.atlas-home #prompt-install,.win-link { background:var(--gold); color:#101a29; min-height:42px; padding:10px 19px; border-radius:7px; font-weight:bold; margin-bottom:14px }
+.win-link { display:inline-block; margin:16px 0 0 }
+#install-response:not(:empty),#offline-status:not(:empty) { margin-top:10px; color:#94ddd6; font-size:14px }
+@media(max-width:600px) {
+  .devices { padding:16px }
+  #scan { display:none }
+  .get-layout { padding:18px 0 }
+  .install-link { flex-wrap:wrap }
+  .device-choice button { font-size:13px }
+}

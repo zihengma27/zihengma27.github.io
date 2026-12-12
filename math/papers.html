@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c2e">
+  <title>原版论文 · mak 数学图鉴</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="atlas.css?v=8">
+  <link rel="stylesheet" href="papers.css">
+  <script type="module" src="paper-list.js"></script>
+</head>
+<body class="archive">
+<header><nav class="wrap top"><a class="brand" href="../#home"><img src="../favicon.svg" width="34" height="34" alt=""><strong>mak</strong></a>
+  <div><a href="../#experiments">实验室</a><a href="history.html">数学史</a><a href="../#index">学科目录</a></div>
+</nav></header>
+<main class="wrap">
+  <div class="archive-head"><h1>原版论文</h1><span id="count" role="status"></span></div>
+  <p>点击题名打开原站 PDF。arXiv 条目显示首次提交年份，可在版本页查阅修订记录。期刊扫描件显示出版年份。</p>
+  <div class="filters">
+    <input type="search" id="keywords" placeholder="搜索题名、作者或中文关键词" aria-label="搜索论文">
+    <select id="discipline" aria-label="筛选学科"><option value="">全部分支</option></select>
+    <button type="button" id="favorites" aria-pressed="false">只看收藏</button>
+  </div>
+  <p class="paper-note" role="status">打开论文需要联网。可用 PDF 阅读器的下载或分享按钮保存原文。</p>
+  <div id="shelves"></div>
+  <button type="button" id="clear" hidden>没有匹配的论文，清除筛选</button>
+</main>
+<footer class="wrap"><a href="../#index">← 学科目录</a><a href="#">回到页首 ↑</a></footer>
+</body></html>

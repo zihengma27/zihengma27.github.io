@@ -1,8 +1,8 @@
 # 数学图鉴 · Math Atlas
 
-[打开 mak](https://zihengma27.github.io/) · [互动实验室](https://zihengma27.github.io/#experiments) · [数学史](https://zihengma27.github.io/math/history.html) · [学科目录](https://zihengma27.github.io/#index)
+[打开 mak](https://zihengma27.github.io/) · [互动实验室](https://zihengma27.github.io/#experiments) · [数学史](https://zihengma27.github.io/math/history.html) · [原版论文](https://zihengma27.github.io/math/papers.html) · [学科目录](https://zihengma27.github.io/#index)
 
-从一道问题进入实验，拖动图形、改变参数，再沿着阅读链接进入 19 个章节和 77 个概念小节。按 `/` 可搜索实验、概念、数学家和故事。收藏保存在当前设备的浏览器或应用中。实验右上角的下载按钮可导出带参数的 PNG，手绘笔迹只在当前页面处理。
+从一道问题进入实验，拖动图形、改变参数，再沿着阅读链接进入 19 个章节和 77 个概念小节。按 `/` 可搜索实验、概念、数学家、故事和论文。收藏保存在当前设备的浏览器或应用中。实验右上角的下载按钮可导出带参数的 PNG，手绘笔迹只在当前页面处理。
 
 ## 数学史
 
@@ -25,6 +25,19 @@
 | [散度与通量](https://zihengma27.github.io/#lab/flux) | 把源强度设为零，只保留旋转。 |
 | [矩阵变形记](https://zihengma27.github.io/#lab/matrix) | 令 ab = 1，看网格压成直线。 |
 
+## 原版论文
+
+19 个学科分支各收录两篇 arXiv 原文，初等数论另外保留三篇《斐波那契季刊》扫描件与原有阅读笔记。展开首页学科分支或打开章节内的「原版论文」，点击题名即可联网阅读。arXiv 条目的年份取首次提交年，版本页可核对修订记录。作者提交的文稿可能与期刊最终版有差异。
+
+在[论文目录](https://zihengma27.github.io/math/papers.html)可以按学科、英文题名、作者和中文关键词筛选。点击收藏后，可从首页收藏夹或论文目录的「只看收藏」找回。
+
+## 手机安装
+
+- [Android](https://zihengma27.github.io/#android) 用 Chrome 打开，点「安装 mak」或从浏览器菜单选择「添加到主屏幕」和「安装」。[Chrome 官方帮助](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=zh-Hans)
+- [iOS 和 iPadOS](https://zihengma27.github.io/#ios) 用 Safari 打开，点击「共享」和「添加到主屏幕」。若显示「作为网页 App 打开」，开启后再添加。[Apple 官方帮助](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
+
+手机版采用可安装的网页应用。安装后先联网启动一次，可在首页下载窗口查看离线准备状态。图鉴、互动实验、数学史和论文目录保存在浏览器缓存中。清除网站数据可能同时清除缓存与收藏。外部论文和史料需要联网打开或另行保存。
+
 ## Windows 版 mak
 
 [下载 mak.exe](https://github.com/zihengma27/zihengma27.github.io/releases/latest/download/mak.exe)。在 Windows 10 或 11 的 64 位系统上双击运行。图鉴内容和互动演示随程序打包，安装 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download) 后可离线阅读。
@@ -33,10 +46,11 @@
 - `math/lab/` 存放实验配置、计算、Canvas 绘图和界面。浏览器与桌面版共用，无外部脚本或字体依赖。
 - `math/` 存放十九个章节及其样式、脚本和图像。旧的 `math/` 目录首页会跳转到根地址，保留章节导航所用的查询参数和锚点。
 - `desktop/MathAtlas.csproj` 将同一份图鉴打包成 Windows 应用。安装 .NET 10 SDK 后，可在仓库根目录运行 `dotnet publish desktop/MathAtlas.csproj -c Release -r win-x64` 本地构建。
+- `math/papers.js` 存放论文元数据。修改资源清单时请同步更新 `sw.js` 的 assets 列表，每次发布内容更新时递增缓存版本。旧窗口全部关闭后，新版缓存生效。
 
 ## 本地预览
 
-在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。可使用 Node.js 22.7 以上版本运行 `node --test tests/*.test.mjs`，检查数值模型、预设、章节链接和故事配图。
+在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。可使用 Node.js 22.7 以上版本运行 `node --test tests/*.test.mjs`，检查数值模型、预设、章节链接、故事配图、论文条目、安装图标与离线资源。
 
 ## 发布
 

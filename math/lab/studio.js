@@ -1,3 +1,4 @@
+import { papers } from "../papers.js";
 import { bookmarks } from "../bookmarks.js";
 import { stories, storyIndex, highlights, storyKey, storyUrl } from "../history/contents.js";
 import { plate } from "../history/plates.js";
@@ -45,6 +46,7 @@ const saved = bookmarks(() => {
   if (picker.open && $("#quick").closest("label").hidden) showMatches(true);
 }, message => { $("#storage-note").textContent = message; });
 const savedTitles = new Map([
+  ...papers.map(({ id, title }) => [id, title]),
   ...ids.map(id => [id, exhibits[id].name]),
   ...stories.map(({ id, title }) => [storyKey(id), title])
 ]);
@@ -122,7 +124,7 @@ function syncPlay(button, scene) {
 
 function paint(now) {
   frame = 0;
-  if (document.hidden || picker.open || (!room.open && (!inView || $("#atlas-content").inert))) {
+  if (document.hidden || picker.open || $("#get-mak").open || (!room.open && (!inView || $("#atlas-content").inert))) {
     last = 0;
     return;
   }
@@ -197,6 +199,7 @@ size.observe(screen);
 size.observe(preview);
 document.addEventListener("visibilitychange", schedule);
 window.addEventListener("pageshow", schedule);
+$("#get-mak").addEventListener("close", schedule);
 new MutationObserver(schedule).observe($("#atlas-content"), { attributes: true, attributeFilter: ["inert"] });
 motion.addEventListener("change", () => {
   hero.paused = motion.matches;
@@ -443,6 +446,10 @@ const library = [
     id: storyKey(id), title, context: "数学史 · " + year + " · " + person,
     key: normalize(["数学史", person, year, title, keys, lead].join(" ")), url: storyUrl(id)
   })),
+  ...papers.map(({ id, title, subject, authors, year, source, tags, url }) => ({
+    id, title, context: "原版论文 · " + subject + " · " + year + " · PDF ↗",
+    key: normalize(["原版论文 PDF", title, subject, authors, tags, source, year].join(" ")), url, external: true
+  })),
   ...directoryIndex($("#volumes"))
 ];
 function showMatches(onlySaved) {
@@ -452,7 +459,7 @@ function showMatches(onlySaved) {
   const matches = $("#matches");
   matches.replaceChildren();
   if (!results.length) {
-    $("#summary").textContent = onlySaved ? "还没有收藏。点击实验或故事旁的书签，就能在这里找到它。" : "没有找到相关内容，换个关键词试试。";
+    $("#summary").textContent = onlySaved ? "还没有收藏。可以收藏实验、故事或论文。" : "没有找到相关内容，换个关键词试试。";
     return;
   }
   $("#summary").textContent = onlySaved ? "已收藏 " + results.length + " 条内容" : q ? "找到 " + results.length + " 条结果" : "从一个实验开始";
@@ -460,6 +467,10 @@ function showMatches(onlySaved) {
     const row = document.createElement("div");
     const a = document.createElement("a");
     a.href = item.url;
+    if (item.external) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
     const meta = document.createElement("small");
     meta.textContent = item.context;
     a.append(item.title, meta);
