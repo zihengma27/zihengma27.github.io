@@ -14,7 +14,7 @@ ini=$(find "$tmp" "$HOME" -name mak_test.ini -print -quit 2>/dev/null || true)
 if [[ -z "$ini" ]]; then avdmanager list avd; exit 1; fi
 export ANDROID_AVD_HOME="$(dirname "$ini")"
 emulator -list-avds | grep -Fx mak_test
-emulator -avd mak_test -no-window -no-boot-anim -noaudio -no-snapshot -gpu swiftshader_indirect -cores 2 -memory 3072 >"$tmp/avd.log" 2>&1 &
+emulator -avd mak_test -no-window -no-boot-anim -noaudio -no-snapshot -gpu off -feature -Vulkan -cores 2 -memory 3072 >"$tmp/avd.log" 2>&1 &
 pid=$!
 adb start-server
 sleep 4
@@ -28,17 +28,19 @@ adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 adb shell svc wifi disable
 adb shell svc data disable
-adb shell wm size 1080x2550
-adb shell wm density 360
+adb shell wm size 720x1620
+adb shell wm density 240
 adb shell input keyevent 82
 adb shell wm dismiss-keyguard
 adb install mak.apk
 adb shell am start -W -n io.github.zihengma27.mak/.MainActivity
-sleep 12
+sleep 10
+adb shell dumpsys window | grep -m1 mCurrentFocus || true
+adb logcat -d -t 450 | grep -E 'chromium|AndroidRuntime|WebViewFactory' | tail -12 || true
 sleep 2
 snapshot() {
-  timeout 25 adb shell uiautomator dump /sdcard/mak.xml >/dev/null
-  adb exec-out cat /sdcard/mak.xml > "$tmp/page.xml"
+  timeout 20 adb shell uiautomator dump /sdcard/mak.xml >&2 || return 1
+  timeout 5 adb exec-out cat /sdcard/mak.xml > "$tmp/page.xml" || return 1
   python3 - "$tmp/page.xml" "$1" <<'PY'
 from xml.etree import ElementTree
 import sys, re
@@ -60,7 +62,7 @@ tap() {
   local point
   for n in 1 2 3; do
     if point=$(snapshot "$1"); then adb shell input tap $point; sleep 4; return; fi
-    adb shell input swipe 1010 1800 1010 1040 390
+    adb shell input swipe 685 1250 685 665 390
     sleep 1
   done
   point=$(snapshot "$1") || { adb logcat -d -t 400 | grep -E 'chromium|AndroidRuntime' | tail -12; return 1; }
@@ -69,5 +71,5 @@ tap() {
 }
 tap '进入星图'
 tap '打开图鉴'
-snapshot '谐波数' || { adb shell input swipe 1010 1800 1010 990 380; sleep 2; snapshot '谐波数'; }
+snapshot '谐波数' || { adb shell input swipe 685 1250 685 655 380; sleep 2; snapshot '谐波数'; }
 echo "Offline app launch, star map, chapter and 3D controls passed."
