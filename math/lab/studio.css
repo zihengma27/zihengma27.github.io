@@ -1,0 +1,329 @@
+/* The exhibition and the index share the same page. Reading pages keep their paper palette. */
+.atlas-home {
+  color-scheme: dark;
+  --paper:#090f1a;
+  --panel:#111b2a;
+  --line:#263242;
+  --rim:#d4e7ff30;
+  --ink:#f2f4f7;
+  --muted:#9aaabd;
+  --gold:#f4cc92;
+  --green:var(--gold);
+  --deep:#0d1522;
+  --heading:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  scrollbar-gutter:stable;
+}
+.atlas-home:has(dialog[open]) { overflow:hidden }
+.atlas-home .wrap { width:min(1320px,86%); margin-inline:auto }
+.atlas-home a:hover { text-decoration:none }
+.atlas-home button {
+  display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; gap:8px;
+  background:none; border:0; padding:0; color:inherit; line-height:1.4;
+}
+.atlas-home button,.mast a,.primary,.card,.card canvas,.card-body svg {
+  transition:color .2s, background .2s, border-color .2s, box-shadow .2s, transform .3s;
+}
+.atlas-home :focus-visible { outline:2px solid var(--gold); outline-offset:4px }
+.atlas-home .skip { color:var(--paper) }
+.atlas-home button:hover,.mast a:hover,.random:hover,.card a:hover .card-body svg { color:var(--gold) }
+.atlas-home :is(button,a,.search,.quick-search)>svg { width:20px; height:20px; flex:none }
+.atlas-home button.circle {
+  width:44px; height:44px; border:1px solid #c4d8f254; border-radius:50%;
+  background:#0b122066;
+}
+.atlas-home button.circle:hover { background:#ffffff0a; border-color:var(--gold) }
+button.save[aria-pressed="true"] { color:var(--gold) }
+button.save[aria-pressed="true"] svg { fill:currentColor }
+.atlas-home h2 { font-family:var(--heading); font-size:clamp(1.56rem,2.07vw,2rem); letter-spacing:.05em; font-weight:650 }
+.mast,.routes,.utilities,.wordmark,.utilities a,.feature-actions,.turner,.view-tools,.gesture,.section-head,
+.dialog-head,.adjust,.stage-tools,.quick-search,#steps { display:flex; align-items:center }
+#home { position:relative; z-index:1; background:#0a101c; border-color:#c3d1fc1c }
+.mast { min-height:76px; gap:clamp(36px,5vw,92px); font-size:15px }
+.wordmark { gap:10px; color:#fff6e7 }
+.wordmark strong { margin-top:-4px; font:italic bold 2.12rem/1 Georgia,serif; letter-spacing:-.055em }
+.wordmark span { padding-left:16px; margin-left:7px; border-left:1px solid #72809660; font-size:17px; font-weight:600; line-height:1.1; letter-spacing:.1em }
+.routes { color:#afbaca; gap:clamp(24px,2.8vw,52px); align-self:stretch }
+.routes a { display:flex; align-items:center; position:relative; padding-inline:2px }
+.routes a[aria-current] { color:var(--gold) }
+.routes a[aria-current]::after { content:""; height:2px; position:absolute; inset:auto 0 -1px; background:var(--gold) }
+.utilities { margin-left:auto; gap:clamp(18px,2vw,34px); color:#d2d9e2; font-size:14px }
+.utilities kbd { font-size:12px; color:var(--muted); padding:0 5px; border:1px solid #475161; border-radius:4px }
+.utilities a { gap:8px; padding:8px 14px; font-size:13px; border-radius:7px; border:1px solid var(--rim) }
+.utilities a:hover { border-color:var(--gold) }
+.atlas-home .utilities svg { width:18px; height:18px }
+
+.feature {
+  position:relative; isolation:isolate; overflow:hidden; border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse 51% 102% at 67% 45%,color-mix(in srgb,var(--accent) 22%,transparent),transparent),
+    linear-gradient(115deg,#0a111e,#0e1929 54%,#0b1220);
+}
+.feature::before,.stage::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(90deg,#9fcaff0c 1px,transparent 1px), linear-gradient(#9fcaff0c 1px,transparent 1px);
+  background-size:54px 54px; mask-image:radial-gradient(ellipse 65% 92% at 69% 50%,#000,transparent);
+}
+.feature::after {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:.8;
+  background:var(--stars) repeat; background-size:640px 480px;
+  mask-image:linear-gradient(100deg, #0001, #0005 36%, #000 57%, #000a);
+}
+.feature-layout {
+  display:grid; grid-template-columns:41% 59%; grid-template-rows:1fr auto; position:relative;
+  min-height:clamp(462px,36.8vw,566px); padding-block:clamp(46px,4.7vw,80px) 28px;
+}
+.feature-copy { align-self:center; position:relative; z-index:1; pointer-events:none; padding-bottom:36px }
+.eyebrow { display:flex; align-items:center; gap:12px; color:var(--gold); font-size:14px; font-weight:550; letter-spacing:.12em }
+.eyebrow em { font:italic 17px Georgia,serif; opacity:.55 }
+.gold-line { width:34px; height:1px; background:var(--gold) }
+#atlas-heading {
+  margin:20px 0 8px -3px; font:650 clamp(2.6rem,4.6vw,4.55rem)/1.22 var(--heading);
+  letter-spacing:.048em; color:#fbf7ee; white-space:nowrap;
+}
+#atlas-heading:focus { outline:none }
+.latin { font:italic clamp(1.32rem,2vw,2rem)/1.3 Georgia,serif; letter-spacing:.008em; color:#b1c5d9 }
+#question { max-width:26em; min-height:1.8em; margin-block:23px 29px; font-size:clamp(15px,1.16vw,18px); line-height:1.85; color:#c6d0de; text-wrap:pretty }
+.feature-actions { gap:16px; pointer-events:auto; width:fit-content }
+.primary {
+  min-height:48px; padding:0 24px; display:inline-flex; align-items:center; gap:21px;
+  color:#141822; background:linear-gradient(115deg,#f9dca7,#edbe7e); border-radius:8px;
+  font-size:16px; font-weight:650; letter-spacing:.045em;
+}
+.primary:hover { background:#ffe1a9; box-shadow:0 4px 24px #f0ad4b30; transform:translateY(-1px) }
+.feature-actions .save.circle { width:48px; height:48px }
+.showpiece { position:absolute; inset:0 -3.5% 0 34% }
+.showpiece canvas,.stage canvas { display:block; width:100%; height:100%; cursor:grab }
+.showpiece canvas { touch-action:pan-y }
+.showpiece canvas:active,.stage canvas:active { cursor:grabbing }
+.turner,.view-tools { position:relative; z-index:1; width:fit-content }
+.turner { grid-column:1; gap:17px; color:#ccd5df }
+.atlas-home .turner button.circle { width:32px; height:32px; border-color:#b4c3dc42 }
+.turner button.circle svg { width:15px; height:15px }
+#steps button { width:20px; height:35px; position:relative }
+#steps button[aria-pressed="true"] { width:35px }
+#steps button::before { content:""; width:6px; height:6px; background:#677386; border-radius:6px }
+#steps button[aria-pressed="true"]::before { width:23px; background:var(--gold) }
+#steps button:hover::before { background:#f5d5a5 }
+.view-tools { justify-self:end; gap:10px; align-self:end; color:#e4ebf4 }
+.view-tools button,.dialog-head button,.stage-tools button { width:36px; height:36px; border-radius:50% }
+.view-tools button:hover,.dialog-head button:hover,.stage-tools button:hover { background:#ffffff0b }
+.view-tools button svg { width:18px; height:18px }
+.gesture { gap:7px; font-size:13px; line-height:1.4; padding:0 20px 0 0; margin-right:2px; border-right:1px solid var(--rim); color:#adbdcf }
+.gesture svg { width:17px; height:17px }
+.experiments,.directory,.original-figure { padding-block:40px 50px; scroll-margin-top:0 }
+.section-head { margin-bottom:22px; justify-content:space-between }
+.atlas-home .random { color:#c9d5e5; font-size:14px; gap:9px; min-height:36px }
+.random svg { transform:rotate(-14deg); color:var(--gold) }
+.collection { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:22px }
+.card {
+  background:var(--panel); position:relative; border:1px solid var(--rim); border-radius:13px;
+  overflow:hidden; isolation:isolate;
+}
+.card:hover { transform:translateY(-3px); border-color:color-mix(in srgb,var(--accent) 60%,#fff); box-shadow:0 14px 28px #0003 }
+.card:focus-within { outline:2px solid var(--gold); outline-offset:3px }
+.card a { display:block }
+.card canvas {
+  display:block; width:100%; aspect-ratio:1.7; position:relative; z-index:-1;
+  background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent) 54%,#0e1424),#090f1b 88%);
+}
+.card a:hover canvas { transform:scale(1.045) }
+.card-body { display:flex; align-items:center; justify-content:space-between; padding:17px 19px; background:var(--panel) }
+.card h3 { font-size:18px; font-weight:600; letter-spacing:.03em }
+.card-body span { font-size:13px; color:var(--muted) }
+.card-body svg { width:18px; height:18px; color:#8697ab }
+.atlas-home .card .save { position:absolute; top:11px; right:11px; background:#080e1a96; border-radius:50%; width:33px; height:33px; border:1px solid #fff2 }
+.card .save svg { width:17px; height:17px }
+
+.directory,.original-figure { border-top:1px solid var(--line) }
+.dir-head p { font-size:14px }
+.atlas-home .search,.atlas-home .volume,.original-figure .plate { background:var(--panel); border-color:var(--line); border-radius:10px }
+.atlas-home .volume { border-top:2px solid color-mix(in srgb,var(--tone),white 35%) }
+.atlas-home .volume-head div span { color:#b4c6d9 }
+.atlas-home .volume p { font-size:.945rem }
+.atlas-home .sigil { background:color-mix(in srgb,var(--tone),var(--panel) 67%); color:color-mix(in srgb,var(--tone),white 66%) }
+.atlas-home .plus::before,.atlas-home .plus::after { background:#a4b8cb }
+.atlas-home #reset { border:1px solid var(--rim); border-radius:6px; padding:10px 16px }
+.atlas-home .branch a:hover,.atlas-home #hits a:hover,.atlas-home footer a:hover { color:var(--gold) }
+.atlas-home .search:focus-within { outline:2px solid var(--gold) }
+.original-figure { display:grid; grid-template-columns:1fr 1.1fr; gap:9%; align-items:center }
+.original-figure h2 { margin-block:12px 14px }
+.original-figure h2+p { color:#bfccdc; max-width:28em; line-height:2 }
+.original-figure .plate-read { background:#192534; color:var(--gold); border-color:var(--rim) }
+.original-figure .plate-read:hover { text-decoration:underline }
+.atlas-home footer { margin-top:0 }
+
+/* Native dialogs keep keyboard focus in the experiment or the search results. */
+.atlas-home dialog {
+  background:#101a29; color:var(--ink); border:1px solid var(--rim); padding:0;
+  width:min(1140px,94vw); max-width:100%; max-height:92dvh; border-radius:16px;
+  box-shadow:0 22px 105px #000a; overscroll-behavior:contain;
+}
+.atlas-home dialog::backdrop { background:#020611c4; backdrop-filter:blur(7px) }
+.dialog-head { padding:14px 18px 14px 24px; gap:10px; border-bottom:1px solid var(--line); background:#101a29; position:sticky; top:0; z-index:3 }
+.dialog-head h2 { font-size:1.3rem; flex:1 }
+.bench { display:grid; grid-template-columns:minmax(0,1fr) minmax(340px,34%); height:min(680px,81dvh); max-height:calc(92dvh - 68px) }
+.stage {
+  position:relative; min-width:0; display:grid; grid-template-rows:minmax(0,1fr) auto;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 34%,#0e1424),#080e1a 91%);
+}
+.stage canvas { position:relative; min-height:0; max-height:100%; touch-action:none }
+.stage canvas[data-id=fourier] { cursor:crosshair }
+.stage canvas[data-id=julia] { cursor:zoom-in }
+.stage-tools { position:relative; gap:15px; padding:12px 20px; color:#ced9e6; font-size:14px }
+.stage-tools #expand { margin-left:auto }
+.atlas-home #room.wide { width:100vw; height:100dvh; max-height:100dvh; border:0; border-radius:0 }
+#room.wide .bench { grid-template-columns:1fr; height:calc(100dvh - 65px); max-height:none }
+#room.wide .instruments { display:none }
+.instruments { padding:25px; border-left:1px solid var(--line); overflow:auto; overscroll-behavior:contain }
+.instruments h3 { font-size:18px; font-weight:600; line-height:1.7 }
+#result { font-size:.94rem; color:var(--gold); margin-top:13px; font-variant-numeric:tabular-nums }
+#parameters { margin:22px 0 12px }
+.control { display:grid; grid-template-columns:1fr auto; align-items:center; font-size:14px; margin-top:9px }
+.control span { color:#b9d4ee; font-variant-numeric:tabular-nums }
+.control input { grid-column:1/-1; width:100%; height:29px; margin:0; accent-color:var(--gold) }
+.adjust { gap:20px; margin-bottom:22px; font-size:14px }
+.atlas-home #try { background:var(--gold); color:#101927; border-radius:7px; padding:10px 16px; font-weight:600 }
+.atlas-home #try:hover { background:#ffe0ac }
+.atlas-home #reset-lab { min-height:40px; color:#bfccdd }
+#reset-lab svg { width:16px; height:16px }
+.explanation { padding-top:18px; border-top:1px solid var(--line) }
+#law { white-space:pre-line; font:italic 18px/1.54 Cambria,Georgia,"Noto Serif SC",serif; color:#b2d3ed }
+#insight { margin:13px 0; color:#bdccda; font-size:.91rem; line-height:1.85 }
+#read { color:var(--gold); font-size:14px }
+.atlas-home #read:hover { text-decoration:underline }
+.atlas-home #picker { width:min(570px,93vw); max-height:84dvh; padding:0 24px 20px }
+#picker .dialog-head { padding-inline:0; border:0 }
+.quick-search { padding:8px 12px; gap:12px; border:1px solid #647186; border-radius:8px; color:#9badc2 }
+.quick-search:focus-within { border-color:var(--gold) }
+.quick-search input { flex:1; width:0; padding-block:3px; border:none; outline:none!important; background:none; color:white }
+#summary,#storage-note { color:var(--muted); font-size:.875rem; margin-block:15px 10px }
+#matches { max-height:48dvh; overflow:auto; padding-inline:4px }
+#matches>div { display:flex; align-items:center; border-top:1px solid var(--line) }
+#matches a { flex:1; padding:9px 0 }
+#matches a:hover { color:var(--gold) }
+#matches small { display:block; color:var(--muted) }
+#matches button { width:40px; height:40px }
+.atlas-launch { cursor:pointer }
+
+@media(max-width:1150px) {
+  .atlas-home .wrap { width:90% }
+  .mast { gap:36px }
+  .collection { gap:16px }
+  .card-body { padding:14px }
+  .card h3 { font-size:17px }
+  .feature-layout { min-height:435px }
+  .feature-copy { padding-bottom:24px }
+  .feature-copy #question { max-width:22em }
+  .wordmark span { margin-left:3px; padding-left:13px }
+  .utilities kbd { display:none }
+  .instruments { padding:19px }
+}
+@media(max-width:940px) {
+  .wordmark span,.utilities button span { display:none }
+  .feature-layout { min-height:420px }
+  .showpiece { left:37%; right:-5% }
+  .collection { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .card canvas { aspect-ratio:1.93 }
+  .feature .eyebrow { font-size:13px }
+  #question { margin-block:16px 22px }
+  .instruments h3 { font-size:16px }
+  .original-figure { grid-template-columns:1fr 1.2fr; gap:4% }
+  .utilities { gap:19px }
+}
+@media(max-width:760px) {
+  .mast { min-height:64px; gap:24px }
+  .mast .routes { gap:20px; font-size:14px }
+  .utilities { gap:11px }
+  .utilities a { border:none; padding:0 }
+  .utilities a span { display:none }
+  .utilities button,.utilities a { min-width:31px; height:38px; justify-content:center }
+  .feature-layout { min-height:0; padding:32px 0 18px; grid-template-columns:1fr auto; grid-template-rows:auto auto auto }
+  .feature-copy { grid-column:1/-1; padding:0; text-align:center }
+  .eyebrow,.feature-actions { justify-content:center; margin-inline:auto }
+  .feature .gold-line { display:none }
+  #atlas-heading { font-size:clamp(2.1rem,8vw,3rem); margin:11px 0 3px; letter-spacing:.035em }
+  .latin { font-size:1.27rem }
+  .feature-copy #question { margin:14px auto 17px; max-width:26em; font-size:15px; text-wrap:balance; line-height:1.65 }
+  .primary { min-height:43px; font-size:15px; padding-inline:19px; gap:14px }
+  .feature-actions .save.circle { width:43px; height:43px }
+  .showpiece { grid-row:2; grid-column:1/-1; height:clamp(246px,65vw,346px); position:relative; inset:auto; margin:0 -5% }
+  .feature::before { mask-image:radial-gradient(ellipse 75% 55% at 50% 70%,#000,transparent); background-size:34px 34px }
+  .feature::after { mask-image:linear-gradient(#0004,#000c) }
+  .view-tools { gap:3px }
+  .gesture { font-size:12px; gap:5px; padding-right:10px }
+  .turner { gap:7px }
+  #steps button { width:16px }
+  #steps button[aria-pressed=true] { width:27px }
+  #steps button[aria-pressed=true]::before { width:18px }
+  .experiments,.directory,.original-figure { padding-block:28px 34px }
+  .section-head { margin-bottom:16px }
+  .original-figure { grid-template-columns:1fr; gap:23px }
+  .original-figure .eyebrow { justify-content:start }
+  .original-figure h2+p { font-size:15px }
+  .bench { display:block; height:auto; max-height:none }
+  .stage { height:clamp(264px,44dvh,435px) }
+  .instruments { border-left:0; border-top:1px solid var(--line); overflow:visible }
+  .atlas-home #room { width:100%; max-height:100dvh; border:0; border-radius:0; height:100dvh }
+  .dialog-head { padding:10px 14px 10px 19px }
+  .dialog-head h2 { font-size:1.18rem }
+  .instruments { padding-bottom:max(30px,env(safe-area-inset-bottom)) }
+  #room.wide .stage,#room.wide .bench { height:calc(100dvh - 57px) }
+  .stage-tools { padding:8px 14px; font-size:13px; gap:10px }
+  .stage-tools .circle#lab-play { width:36px; height:36px }
+  #parameters { margin-top:14px }
+}
+@media(max-width:565px) {
+  .atlas-home .wrap { width:91% }
+  .wordmark { gap:6px }
+  .wordmark img { width:32px; height:32px }
+  .wordmark strong { font-size:1.82rem }
+  .mast .routes a:first-child,.mast .routes a:nth-child(2) { display:none }
+  .mast .routes { margin-left:auto }
+  .mast .utilities { margin-left:0; gap:6px }
+  .mast { gap:15px }
+  .collection { gap:13px }
+  .card { border-radius:10px }
+  .card canvas { aspect-ratio:1.22 }
+  .card-body { padding:10px 12px }
+  .card-body h3 { font-size:15px }
+  .card-body svg { display:none }
+  .card-body span { font-size:12px }
+  .atlas-home .card .save { top:6px; right:6px; width:30px; height:30px }
+  .card .save svg { width:16px; height:16px }
+  .feature-layout { padding-top:26px }
+  .feature-copy #question { font-size:14px; max-width:22em }
+  .view-tools button { width:32px }
+  .gesture svg { display:none }
+  .atlas-home .random { font-size:13px }
+  .dir-head form { width:100% }
+  .atlas-home .search input { flex:1 }
+  .plate figcaption span { font-size:.9rem }
+  .atlas-home #picker { padding-inline:16px }
+}
+@media(max-width:395px) {
+  .gesture { max-width:6em; padding-right:7px }
+  .mast { gap:10px }
+  .turner { gap:2px }
+  .view-tools { gap:1px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .atlas-home *, .atlas-home *::before { transition:none!important }
+}
+@media print {
+  .feature,.section-head,.card .save,.experiments { display:none }
+  .atlas-home,.volume,.atlas-home .volume { color:black; background:white; --muted:#444 }
+  .atlas-home .wrap { width:100% }
+}
+
+#image-status:empty { display:none }
+#image-status { position:absolute; right:10px; top:100%; background:var(--panel); padding:8px; font-size:14px }
+@media(max-width:400px) {
+  #room .dialog-head { gap:4px; padding-left:12px; padding-right:8px }
+  #room .dialog-head h2 { font-size:1.05rem }
+}
+@media(max-width:330px) {
+  .turner button.circle { display:none!important }
+  .mast .utilities { gap:0 }
+}

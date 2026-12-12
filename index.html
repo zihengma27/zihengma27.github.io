@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN" class="atlas-home"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f2e5"><meta name="description" content="从数学语言与代数结构到几何、分析、概率和计算，按分支、概念及其联系阅读数学。">
-<title>数学图鉴 · 数学知识手册</title><link rel="icon" href="favicon.svg">
+<meta name="theme-color" content="#0a101c"><meta name="description" content="旋转洛伦兹吸引子、放大分形、把你的笔迹变成傅里叶级数。在 mak 的互动实验和 77 个概念小节里探索数学。">
+<title>mak · 数学图鉴</title><link rel="icon" href="favicon.svg">
 <script>
   (() => {
     const root = document.documentElement;
@@ -41,9 +41,10 @@
       }
       document.getElementById('atlas-content').inert = true;
       screen.focus({ preventScroll: true });
+      screen.addEventListener('click', () => clearLaunch(true), { once: true });
     }, { once: true });
     document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !root.hasAttribute('data-atlas-launch')) return;
+      if (!['Escape', ' ', 'Enter'].includes(event.key) || !root.hasAttribute('data-atlas-launch')) return;
       event.preventDefault();
       clearLaunch(true);
     });
@@ -56,9 +57,11 @@
     motion.addEventListener('change', () => clearLaunch(), { once: true });
   })();
 </script>
-<link rel="stylesheet" href="math/atlas.css?v=5"><link rel="stylesheet" href="math/atlas-launch.css?v=3"><script defer src="math/atlas.js?v=3"></script>
+<link rel="stylesheet" href="math/atlas.css?v=6"><link rel="stylesheet" href="math/atlas-launch.css?v=3"><link rel="stylesheet" href="math/lab/studio.css?v=1">
+<script defer src="math/atlas.js?v=4"></script>
+<script type="module" src="math/lab/studio.js?v=1"></script>
 </head><body>
-<div class="atlas-launch" role="dialog" aria-modal="true" aria-label="数学图鉴开场，可按 Esc 跳过" tabindex="-1" hidden>
+<div class="atlas-launch" role="dialog" aria-modal="true" aria-label="数学图鉴开场，点按屏幕或按 Esc 跳过" tabindex="-1" hidden>
   <div class="atlas-launch-scene" aria-hidden="true">
     <div class="atlas-shot atlas-shot-numbers">
       <div class="atlas-launch-pattern"></div>
@@ -108,21 +111,58 @@
 </div>
 <div id="atlas-content">
 <a class="skip" href="#main">跳到正文</a>
-<header><nav class="wrap top" aria-label="主导航"><a class="brand" href="#main"><span class="glyph" aria-hidden="true">∿</span> 数学图鉴 <small lang="en">Math Atlas</small></a><div><a href="#index">学科目录</a></div></nav></header>
-<main id="main"><section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1 id="atlas-heading" tabindex="-1">数学图鉴</h1><div class="en-title" lang="en">Atlas of Mathematics</div><p>从集合与证明出发，阅读数的结构、空间的形状与函数的变化，再走进随机现象和数学模型。</p><div class="hero-actions"><a class="cta" href="#index">浏览学科目录</a><a href="math/logic.html">从逻辑与证明读起</a></div></div><figure class="plate">
-<figcaption>单位圆与正弦曲线 <span lang="en">Unit circle</span></figcaption>
-<svg viewBox="0 0 500 195" role="img" aria-labelledby="plot-title"><title id="plot-title">单位圆上点的纵坐标与正弦曲线上点的高度相等</title>
-<defs><pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" fill="none" stroke="#8fbb9c" stroke-opacity=".15"/></pattern></defs>
-<rect width="500" height="195" fill="url(#grid)"/>
-<g fill="none" stroke="#89ad95" stroke-width="1"><path d="M22 98h171M106 15v165M203 98h273M210 16v163"/><circle cx="106" cy="98" r="66"/></g>
-<path d="M210 98.00 L212.08333333333334 94.55 L214.16666666666666 91.10 L216.25 87.68 L218.33333333333334 84.28 L220.41666666666666 80.92 L222.5 77.60 L224.58333333333334 74.35 L226.66666666666666 71.16 L228.75 68.04 L230.83333333333334 65.00 L232.91666666666666 62.05 L235 59.21 L237.08333333333334 56.46 L239.16666666666666 53.84 L241.25 51.33 L243.33333333333334 48.95 L245.41666666666666 46.71 L247.5 44.60 L249.58333333333334 42.65 L251.66666666666666 40.84 L253.75 39.19 L255.83333333333334 37.71 L257.9166666666667 36.38 L260 35.23 L262.0833333333333 34.25 L264.1666666666667 33.44 L266.25 32.81 L268.3333333333333 32.36 L270.4166666666667 32.09 L272.5 32.00 L274.5833333333333 32.09 L276.6666666666667 32.36 L278.75 32.81 L280.8333333333333 33.44 L282.9166666666667 34.25 L285 35.23 L287.0833333333333 36.38 L289.1666666666667 37.71 L291.25 39.19 L293.3333333333333 40.84 L295.4166666666667 42.65 L297.5 44.60 L299.5833333333333 46.71 L301.6666666666667 48.95 L303.75 51.33 L305.8333333333333 53.84 L307.9166666666667 56.46 L310 59.21 L312.0833333333333 62.05 L314.1666666666667 65.00 L316.25 68.04 L318.3333333333333 71.16 L320.4166666666667 74.35 L322.5 77.60 L324.5833333333333 80.92 L326.6666666666667 84.28 L328.75 87.68 L330.8333333333333 91.10 L332.9166666666667 94.55 L335 98.00 L337.0833333333333 101.45 L339.16666666666663 104.90 L341.25 108.32 L343.33333333333337 111.72 L345.41666666666663 115.08 L347.5 118.40 L349.58333333333337 121.65 L351.66666666666663 124.84 L353.75 127.96 L355.83333333333337 131.00 L357.91666666666663 133.95 L360 136.79 L362.08333333333337 139.54 L364.16666666666663 142.16 L366.25 144.67 L368.33333333333337 147.05 L370.41666666666663 149.29 L372.5 151.40 L374.58333333333337 153.35 L376.66666666666663 155.16 L378.75 156.81 L380.83333333333337 158.29 L382.91666666666663 159.62 L385 160.77 L387.08333333333337 161.75 L389.16666666666663 162.56 L391.25 163.19 L393.33333333333337 163.64 L395.41666666666663 163.91 L397.5 164.00 L399.58333333333337 163.91 L401.66666666666663 163.64 L403.75 163.19 L405.83333333333337 162.56 L407.91666666666663 161.75 L410 160.77 L412.08333333333337 159.62 L414.16666666666663 158.29 L416.25 156.81 L418.33333333333337 155.16 L420.41666666666663 153.35 L422.5 151.40 L424.58333333333337 149.29 L426.66666666666663 147.05 L428.75 144.67 L430.83333333333337 142.16 L432.91666666666663 139.54 L435 136.79 L437.08333333333337 133.95 L439.16666666666663 131.00 L441.25 127.96 L443.33333333333337 124.84 L445.41666666666663 121.65 L447.5 118.40 L449.58333333333337 115.08 L451.66666666666663 111.72 L453.75 108.32 L455.83333333333337 104.90 L457.91666666666663 101.45 L460 98.00" fill="none" stroke="#b9dbad" stroke-width="2.7"/>
-<line id="radius-line" x1="106" y1="98" x2="152.67" y2="51.33" stroke="#f0c77a" stroke-width="2.5"/>
-<path id="projection" d="M152.67 98V51.33H241.25" stroke="#dfc086" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
-<g fill="#f5cf89"><circle id="point-p" cx="152.67" cy="51.33" r="4.5"/><circle id="point-q" cx="241.25" cy="51.33" r="4.5"/></g>
-<g fill="#c4d5c9" font-family="Georgia,serif" font-style="italic" font-size="15"><text x="90" y="114">O</text><text x="180" y="116">x</text><text x="114" y="22">y</text><text x="212" y="119">0</text><text x="329" y="119">π</text><text x="449" y="119">2π</text></g></svg>
-<div class="plot-tools"><label for="theta">角度 θ</label><input type="range" id="theta" min="0" max="360" value="45" aria-label="单位圆角度"><output for="theta" id="theta-val">45°</output></div>
-<a class="plate-read" href="math/geometry.html#circle">阅读「单位圆与三角函数」</a></figure></div></section>
-<section class="wrap directory" id="index"><div class="dir-head"><div><h2>学科目录</h2><p>六卷 · 十九个分支 · 七十七个概念小节</p></div><form role="search" id="find" hidden><label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="搜索分支与概念" placeholder="搜索分支与概念"><kbd>/</kbd></label></form></div>
+<header id="home">
+  <nav class="wrap mast" aria-label="主导航">
+    <a class="wordmark" href="#home" aria-label="mak 数学图鉴首页"><img src="favicon.svg" width="40" height="40" alt=""><strong lang="en">mak</strong><span>数学图鉴</span></a>
+    <div class="routes">
+      <a href="#home" aria-current="location">探索</a>
+      <a href="#experiments">实验室</a>
+      <a href="#index">学科目录</a>
+    </div>
+    <div class="utilities">
+      <button id="lookup" aria-label="搜索概念和实验" title="搜索概念和实验 (/)"><i data-icon="search"></i><span>搜索</span><kbd>/</kbd></button>
+      <button id="shelf" aria-label="我的收藏" title="我的收藏"><i data-icon="bookmark"></i><span>收藏</span></button>
+      <a id="download" href="https://github.com/zihengma27/zihengma27.github.io/releases/latest/download/mak.exe" aria-label="下载 Windows 版 mak" title="下载 Windows 版 mak"><i data-icon="download"></i><span>Windows 版</span></a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <section class="feature" aria-label="精选实验">
+    <div class="wrap feature-layout">
+      <div class="feature-copy">
+        <p class="eyebrow"><span class="gold-line"></span>精选实验<em>/</em><span id="subject">混沌理论</span></p>
+        <h1 id="atlas-heading" tabindex="-1">洛伦兹吸引子</h1>
+        <p class="latin" lang="en" id="english">Lorenz Attractor</p>
+        <p id="question">起点只差 0.001，两条轨迹何时分开？</p>
+        <div class="feature-actions">
+          <a class="primary" id="enter" href="#lab/lorenz">开始实验<i data-icon="arrow"></i></a>
+          <button class="save circle" data-save="lorenz" aria-label="收藏洛伦兹吸引子"><i data-icon="bookmark"></i></button>
+        </div>
+      </div>
+      <div class="showpiece">
+        <canvas id="preview" role="img" aria-labelledby="atlas-heading" aria-describedby="gesture"></canvas>
+      </div>
+      <div class="turner" aria-label="切换精选实验">
+        <button class="circle" id="prev" aria-label="上一个精选实验"><i data-icon="left"></i></button>
+        <div id="steps"></div>
+        <button class="circle" id="next" aria-label="下一个精选实验"><i data-icon="right"></i></button>
+      </div>
+      <div class="view-tools">
+        <span class="gesture"><i data-icon="drag"></i><span id="gesture">拖动旋转</span></span>
+        <button id="preview-play" aria-label="暂停"><i data-icon="pause"></i></button>
+        <button id="preview-expand" aria-label="放大图形" title="放大图形"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap experiments" id="experiments" aria-labelledby="experiments-title">
+    <div class="section-head">
+      <h2 id="experiments-title">互动实验室</h2>
+      <button class="random"><i data-icon="dice"></i>随机探索</button>
+    </div>
+    <div class="collection" id="collection"></div>
+  </section>
+<section class="wrap directory" id="index"><div class="dir-head"><div><h2>学科目录</h2><p>六卷 · 十九个分支 · 七十七个概念小节</p></div><form role="search" id="find" hidden><label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="搜索分支与概念" placeholder="搜索分支与概念"></label></form></div>
 <div id="results" hidden><p role="status" id="status"></p><ul id="hits"></ul><button type="button" id="reset">返回完整目录</button></div><div id="volumes"><section class="volume" style="--tone:#25604f" id="vol-foundations"><div class="volume-head"><span class="sigil" aria-hidden="true">∀</span><div><h3>数学的语言</h3><span lang="en">Foundations</span></div></div><p>从命题、集合与映射开始，理解数学对象如何定义，结论如何成立。</p>
 <ul><li><details class="branch"><summary><span>逻辑与证明</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/logic.html">通读本章</a><a class="term" data-keys=" 命题是具有确定真值的陈述。含有自由变量的句子要先指定变量或加上量词，才能断定真假。「x² ≥ 0」的含义就取决于 x 在哪个数系中取值。" href="math/logic.html#statements">命题与蕴含</a><a class="term" data-keys="全称 存在 forall 全称量词 ∀ 把性质推广到指定范围内的每个对象，存在量词 ∃ 只要求其中有一个对象满足性质。书写定义时，变量的范围同量词本身一样重要。" href="math/logic.html#quantifiers">量词与顺序</a><a class="term" data-keys=" 直接证明从假设出发，用已知定义和定理推出结论。在经典逻辑中，蕴含与其逆否命题等价。要证明「平方为偶数的整数一定为偶数」，可以展开奇数的平方，说明它仍为奇数。" href="math/logic.html#deduction">直接证明、逆否与反证</a><a class="term" data-keys=" 归纳法依赖自然数的后继结构。先确定起点满足性质，再证明任意一步成立都足以推出下一步成立，两者共同覆盖从起点开始的所有自然数。" href="math/logic.html#induction">数学归纳法</a></div></details></li>
 <li><details class="branch"><summary><span>集合与映射</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/sets.html">通读本章</a><a class="term" data-keys="并集 交集 元素关系 x ∈ A 表示 x 属于 A，包含关系 A ⊆ B 表示 A 的每个元素都在 B 中。集合由其元素决定，列出的次序和重复次数均不改变集合。" href="math/sets.html#operations">元素、子集与集合运算</a><a class="term" data-keys="函数 单射 满射 双射 核与像 矩阵 映射 f 从定义域 A 的每个元素指定唯一的 B 中元素。B 是陪域，实际取到的元素组成像集。给定 B 的子集 U，它的原像收集所有被送入 U 的输入。" href="math/sets.html#maps">映射、像与原像</a><a class="term" data-keys=" 关系把一对对象联系起来。满足自反、对称、传递三条性质的关系称为等价关系。与给定元素等价的全部对象构成它的等价类。" href="math/sets.html#relations">等价关系与商集</a><a class="term" data-keys="偏序 sup 上界 偏序满足自反性、反对称性和传递性。两个元素可以互不可比，例如集合族按包含关系排序时，两个互不包含的集合之间没有先后。" href="math/sets.html#orders">偏序与上确界</a></div></details></li>
@@ -147,5 +187,75 @@
 <section class="volume" style="--tone:#3f7061" id="vol-applied"><div class="volume-head"><span class="sigil" aria-hidden="true">≈</span><div><h3>模型与计算</h3><span lang="en">Applied Mathematics</span></div></div><p>把连续变化写成方程，再考察最优解、近似算法及其误差。</p>
 <ul><li><details class="branch"><summary><span>微分方程</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/equations.html">通读本章</a><a class="term" data-keys=" 常微分方程中的未知函数依赖一个自变量。给出 y′ = f(t, y) 相当于在时间与状态的每一点指定允许的速度。解曲线沿途的切向量必须与这个速度场相容。" href="math/equations.html#initial">常微分方程与初值</a><a class="term" data-keys=" 当变化率始终正比于当前状态时，方程 y′ = ky 给出指数演化。正比例系数导致幅度随时间增长，负比例系数导致幅度衰减，初值决定起始尺度。" href="math/equations.html#growth">指数演化与叠加</a><a class="term" data-keys=" 在自治系统中，速度为零的状态称为平衡点。从该点出发会一直停留在那里。稳定性考察从附近出发的轨道是否持续留在附近，渐近稳定还要求它们最终趋于该点。" href="math/equations.html#stability">平衡点与稳定性</a><a class="term" data-keys=" 未知量同时依赖空间与时间等多个变量时，方程可以联系不同方向的偏导数。热方程把温度的时间变化率与温度的空间二阶导数相联，刻画扩散对局部温差的平滑作用。" href="math/equations.html#pde">偏微分方程与边界条件</a></div></details></li>
 <li><details class="branch"><summary><span>最优化</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/optimization.html">通读本章</a><a class="term" data-keys=" 满足全部约束的点构成可行域。目标函数在整个可行域上达到的最小值称为全局最小值，局部最小值只需在该点的某个邻域内最小。" href="math/optimization.html#feasible">可行域与极值存在性</a><a class="term" data-keys=" 凸集包含连接其中任意两点的整条线段。定义在凸集上的凸函数满足，沿线段得到的函数值不超过两端函数值的线性插值。" href="math/optimization.html#convex">凸集、凸函数与全局最优</a><a class="term" data-keys=" 对可微函数，无约束内部极小点必须满足梯度为零，因为一旦存在非零梯度，沿其反方向做足够小的移动便可降低函数值。鞍点也可能梯度为零，因此驻点仍需进一步判断。" href="math/optimization.html#gradient">一阶条件与梯度法</a><a class="term" data-keys="拉格朗日 Lagrange 沿着光滑等式约束面移动，可行的瞬时方向位于切空间。若目标函数在约束面上达到局部极值，其沿这些切向方向的导数都必须为零。" href="math/optimization.html#constraints">等式约束与拉格朗日乘子</a></div></details></li>
-<li><details class="branch"><summary><span>数值分析</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/numerical.html">通读本章</a><a class="term" data-keys=" 绝对误差衡量近似值与真值之差的大小。真值非零时，除以真值的绝对值便得到相对误差。对跨越不同数量级的数值，相对误差通常更便于比较。" href="math/numerical.html#error">误差、条件性与稳定性</a><a class="term" data-keys="求根 bisection Newton 连续实函数在区间两端异号时，介值定理保证区间内存在零点。二分法每次检验中点，保留仍能包住零点的半个区间。若中点就是零点则可直接结束。" href="math/numerical.html#roots">二分法与牛顿法</a><a class="term" data-keys=" 给定若干节点上的函数值，插值构造一个经过全部数据点的函数。两节点之间的线性插值按距离作加权平均。对 n + 1 个互异节点，存在唯一一个次数不超过 n 的插值多项式。" href="math/numerical.html#interpolation">插值与离散积分</a><a class="term" data-keys="欧拉法 Euler 对初值问题 y′ = f(t, y)，显式欧拉法用每一步起点的斜率推进一个时间步。可以把它理解为把解曲线短暂地用切线代替，再在新位置重建切线。" href="math/numerical.html#steps">时间离散与收敛</a></div></details></li></ul></section></div></section></main>
-<footer class="wrap"><span class="brand">数学图鉴 <small lang="en">Math Atlas</small></span><a href="#main">回到页首</a></footer></div></body></html>
+<li><details class="branch"><summary><span>数值分析</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/numerical.html">通读本章</a><a class="term" data-keys=" 绝对误差衡量近似值与真值之差的大小。真值非零时，除以真值的绝对值便得到相对误差。对跨越不同数量级的数值，相对误差通常更便于比较。" href="math/numerical.html#error">误差、条件性与稳定性</a><a class="term" data-keys="求根 bisection Newton 连续实函数在区间两端异号时，介值定理保证区间内存在零点。二分法每次检验中点，保留仍能包住零点的半个区间。若中点就是零点则可直接结束。" href="math/numerical.html#roots">二分法与牛顿法</a><a class="term" data-keys=" 给定若干节点上的函数值，插值构造一个经过全部数据点的函数。两节点之间的线性插值按距离作加权平均。对 n + 1 个互异节点，存在唯一一个次数不超过 n 的插值多项式。" href="math/numerical.html#interpolation">插值与离散积分</a><a class="term" data-keys="欧拉法 Euler 对初值问题 y′ = f(t, y)，显式欧拉法用每一步起点的斜率推进一个时间步。可以把它理解为把解曲线短暂地用切线代替，再在新位置重建切线。" href="math/numerical.html#steps">时间离散与收敛</a></div></details></li></ul></section></div></section><section class="wrap original-figure" aria-labelledby="classic">
+  <div>
+    <p class="eyebrow"><span class="gold-line"></span>经典演示</p>
+    <h2 id="classic">圆怎样画出波浪？</h2>
+    <p>拖动角度 θ，看看圆上的金色小点怎样决定正弦曲线的高度。试着找到两个不同的角，让它们的高度刚好相同。</p>
+  </div>
+  <figure class="plate">
+<figcaption>单位圆与正弦曲线 <span lang="en">Unit circle</span></figcaption>
+<svg viewBox="0 0 500 195" role="img" aria-labelledby="plot-title"><title id="plot-title">单位圆上点的纵坐标与正弦曲线上点的高度相等</title>
+<defs><pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" fill="none" stroke="#8fbb9c" stroke-opacity=".15"/></pattern></defs>
+<rect width="500" height="195" fill="url(#grid)"/>
+<g fill="none" stroke="#89ad95" stroke-width="1"><path d="M22 98h171M106 15v165M203 98h273M210 16v163"/><circle cx="106" cy="98" r="66"/></g>
+<path d="M210 98.00 L212.08333333333334 94.55 L214.16666666666666 91.10 L216.25 87.68 L218.33333333333334 84.28 L220.41666666666666 80.92 L222.5 77.60 L224.58333333333334 74.35 L226.66666666666666 71.16 L228.75 68.04 L230.83333333333334 65.00 L232.91666666666666 62.05 L235 59.21 L237.08333333333334 56.46 L239.16666666666666 53.84 L241.25 51.33 L243.33333333333334 48.95 L245.41666666666666 46.71 L247.5 44.60 L249.58333333333334 42.65 L251.66666666666666 40.84 L253.75 39.19 L255.83333333333334 37.71 L257.9166666666667 36.38 L260 35.23 L262.0833333333333 34.25 L264.1666666666667 33.44 L266.25 32.81 L268.3333333333333 32.36 L270.4166666666667 32.09 L272.5 32.00 L274.5833333333333 32.09 L276.6666666666667 32.36 L278.75 32.81 L280.8333333333333 33.44 L282.9166666666667 34.25 L285 35.23 L287.0833333333333 36.38 L289.1666666666667 37.71 L291.25 39.19 L293.3333333333333 40.84 L295.4166666666667 42.65 L297.5 44.60 L299.5833333333333 46.71 L301.6666666666667 48.95 L303.75 51.33 L305.8333333333333 53.84 L307.9166666666667 56.46 L310 59.21 L312.0833333333333 62.05 L314.1666666666667 65.00 L316.25 68.04 L318.3333333333333 71.16 L320.4166666666667 74.35 L322.5 77.60 L324.5833333333333 80.92 L326.6666666666667 84.28 L328.75 87.68 L330.8333333333333 91.10 L332.9166666666667 94.55 L335 98.00 L337.0833333333333 101.45 L339.16666666666663 104.90 L341.25 108.32 L343.33333333333337 111.72 L345.41666666666663 115.08 L347.5 118.40 L349.58333333333337 121.65 L351.66666666666663 124.84 L353.75 127.96 L355.83333333333337 131.00 L357.91666666666663 133.95 L360 136.79 L362.08333333333337 139.54 L364.16666666666663 142.16 L366.25 144.67 L368.33333333333337 147.05 L370.41666666666663 149.29 L372.5 151.40 L374.58333333333337 153.35 L376.66666666666663 155.16 L378.75 156.81 L380.83333333333337 158.29 L382.91666666666663 159.62 L385 160.77 L387.08333333333337 161.75 L389.16666666666663 162.56 L391.25 163.19 L393.33333333333337 163.64 L395.41666666666663 163.91 L397.5 164.00 L399.58333333333337 163.91 L401.66666666666663 163.64 L403.75 163.19 L405.83333333333337 162.56 L407.91666666666663 161.75 L410 160.77 L412.08333333333337 159.62 L414.16666666666663 158.29 L416.25 156.81 L418.33333333333337 155.16 L420.41666666666663 153.35 L422.5 151.40 L424.58333333333337 149.29 L426.66666666666663 147.05 L428.75 144.67 L430.83333333333337 142.16 L432.91666666666663 139.54 L435 136.79 L437.08333333333337 133.95 L439.16666666666663 131.00 L441.25 127.96 L443.33333333333337 124.84 L445.41666666666663 121.65 L447.5 118.40 L449.58333333333337 115.08 L451.66666666666663 111.72 L453.75 108.32 L455.83333333333337 104.90 L457.91666666666663 101.45 L460 98.00" fill="none" stroke="#b9dbad" stroke-width="2.7"/>
+<line id="radius-line" x1="106" y1="98" x2="152.67" y2="51.33" stroke="#f0c77a" stroke-width="2.5"/>
+<path id="projection" d="M152.67 98V51.33H241.25" stroke="#dfc086" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+<g fill="#f5cf89"><circle id="point-p" cx="152.67" cy="51.33" r="4.5"/><circle id="point-q" cx="241.25" cy="51.33" r="4.5"/></g>
+<g fill="#c4d5c9" font-family="Georgia,serif" font-style="italic" font-size="15"><text x="90" y="114">O</text><text x="180" y="116">x</text><text x="114" y="22">y</text><text x="212" y="119">0</text><text x="329" y="119">π</text><text x="449" y="119">2π</text></g></svg>
+<div class="plot-tools"><label for="theta">角度 θ</label><input type="range" id="theta" min="0" max="360" value="45" aria-label="单位圆角度"><output for="theta" id="theta-val">45°</output></div>
+<a class="plate-read" href="math/geometry.html#circle">阅读「单位圆与三角函数」</a></figure>
+</section>
+</main>
+<footer class="wrap"><span>mak　数学图鉴</span><a href="#home">回到页首 ↑</a></footer>
+
+<dialog id="picker" aria-labelledby="picker-title">
+  <div class="dialog-head">
+    <h2 id="picker-title">搜索</h2>
+    <button class="close" aria-label="关闭"><i data-icon="close"></i></button>
+  </div>
+  <label class="quick-search">
+    <i data-icon="search"></i>
+    <input type="search" id="quick" aria-label="搜索实验、学科或概念" placeholder="搜索实验、学科或概念" autocomplete="off">
+  </label>
+  <p id="summary" role="status"></p>
+  <div id="matches"></div>
+  <p id="storage-note" hidden>收藏仅保存在此设备的当前浏览器中。</p>
+</dialog>
+
+<dialog id="room" aria-labelledby="lab-name">
+  <div class="dialog-head">
+    <h2 id="lab-name"></h2>
+    <span id="image-status" role="status"></span>
+    <button id="snapshot" aria-label="保存实验图像" title="保存实验图像"><i data-icon="download"></i></button>
+    <button class="save" data-save="" aria-label="收藏"><i data-icon="bookmark"></i></button>
+    <button class="close" aria-label="关闭实验"><i data-icon="close"></i></button>
+  </div>
+  <div class="bench">
+    <div class="stage">
+      <canvas id="display" role="img" aria-labelledby="lab-name" aria-describedby="lab-tip result"></canvas>
+      <div class="stage-tools">
+        <button class="circle" id="lab-play" aria-label="暂停"><i data-icon="pause"></i></button>
+        <span id="lab-tip"></span>
+        <button id="expand" aria-label="放大图形"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <div class="instruments">
+      <h3 id="challenge"></h3>
+      <p id="result"></p>
+      <div id="parameters"></div>
+      <div class="adjust">
+        <button id="try"></button>
+        <button id="reset-lab"><i data-icon="reset"></i>重置</button>
+      </div>
+      <div class="explanation">
+        <div id="law"></div>
+        <p id="insight"></p>
+        <a id="read"></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+</div>
+</body></html>

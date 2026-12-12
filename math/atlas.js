@@ -46,12 +46,7 @@ function normalize(value) {
   return value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
 }
 
-function connectDirectory() {
-  const query = document.querySelector("#query");
-  const form = document.querySelector("#find");
-  const hits = document.querySelector("#hits");
-  const volumes = document.querySelector("#volumes");
-  const results = document.querySelector("#results");
+function directoryIndex(volumes) {
   const index = [];
   for (const volume of volumes.children) {
     const book = volume.querySelector("h3").textContent;
@@ -65,6 +60,16 @@ function connectDirectory() {
       }
     }
   }
+  return index;
+}
+
+function connectDirectory() {
+  const query = document.querySelector("#query");
+  const form = document.querySelector("#find");
+  const hits = document.querySelector("#hits");
+  const volumes = document.querySelector("#volumes");
+  const results = document.querySelector("#results");
+  const index = directoryIndex(volumes);
   function search() {
     const term = normalize(query.value.trim());
     results.hidden = !term;
@@ -94,9 +99,12 @@ function connectDirectory() {
     query.focus();
   });
   document.addEventListener("keydown", event => {
+    if (document.querySelector("dialog[open]") || document.documentElement.hasAttribute("data-atlas-launch")) return;
     if (event.key === "/" && !event.ctrlKey && !event.altKey && !event.metaKey && document.activeElement !== query) {
       event.preventDefault();
-      query.focus();
+      const lookup = document.querySelector("#lookup[data-ready]");
+      if (lookup) lookup.click();
+      else query.focus();
     } else if (event.key === "Escape" && document.activeElement === query) {
       query.value = "";
       search();
@@ -110,4 +118,26 @@ if (document.querySelector("#volumes")) {
   window.addEventListener("hashchange", restoreOldLink);
   connectFigure();
   connectDirectory();
+} else if (document.querySelector(".reading")) {
+  document.querySelector('meta[name="theme-color"]').content = "#f8f5ec";
+  const labLink = document.createElement("a");
+  labLink.href = "../#experiments";
+  labLink.textContent = "实验室";
+  document.querySelector(".top div").prepend(labLink);
+
+  // A concept encountered while reading can also be explored hands-on.
+  const chapter = location.pathname.split("/").pop().replace(".html", "");
+  import("./lab/exhibits.js").then(({ exhibits }) => {
+    for (const [id, { link, name }] of Object.entries(exhibits)) {
+      const [page, anchor] = link[0].split("#");
+      if (page !== chapter) continue;
+      const entry = document.getElementById(anchor)?.closest(".entry");
+      if (!entry) continue;
+      const action = document.createElement("a");
+      action.className = "visit-lab";
+      action.href = "../#lab/" + id;
+      action.textContent = "动手实验 · " + name + " ↗";
+      entry.append(action);
+    }
+  });
 }

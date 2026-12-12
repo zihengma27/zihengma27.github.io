@@ -1,18 +1,34 @@
 # 数学图鉴 · Math Atlas
 
-按学科和概念阅读数学的静态网站。根地址提供学科目录、概念搜索和单位圆演示，章节中保留公式、概念之间的联系和交互插画。
+[打开 mak](https://zihengma27.github.io/) · [互动实验室](https://zihengma27.github.io/#experiments) · [学科目录](https://zihengma27.github.io/#index)
+
+从一道问题进入实验，拖动图形、改变参数，再沿着阅读链接进入 19 个章节和 77 个概念小节。按 `/` 可搜索实验与概念。收藏保存在当前设备的浏览器或应用中。实验右上角的下载按钮可导出带参数的 PNG，手绘笔迹只在当前页面处理。
+
+## 八个实验
+
+| 实验 | 试一试 |
+| --- | --- |
+| [洛伦兹吸引子](https://zihengma27.github.io/#lab/lorenz) | 对比模拟时间 8 时两点的距离，再将初始偏差调成零。 |
+| [傅里叶画笔](https://zihengma27.github.io/#lab/fourier) | 画一笔，比较 3 个和 96 个旋转向量重建的轮廓。 |
+| [朱利亚集](https://zihengma27.github.io/#lab/julia) | 点击细节放大，拖动平移，再改变复常数。 |
+| [莫比乌斯带](https://zihengma27.github.io/#lab/mobius) | 改变半扭转次数，跟随亮点数边界。 |
+| [黄金角与花序](https://zihengma27.github.io/#lab/seeds) | 在 137.508° 和 144° 之间切换。 |
+| [乘法织线](https://zihengma27.github.io/#lab/chords) | 把乘数调成 2，慢慢增加点数。 |
+| [散度与通量](https://zihengma27.github.io/#lab/flux) | 把源强度设为零，只保留旋转。 |
+| [矩阵变形记](https://zihengma27.github.io/#lab/matrix) | 令 ab = 1，看网格压成直线。 |
 
 ## Windows 版 mak
 
 [下载 mak.exe](https://github.com/zihengma27/zihengma27.github.io/releases/latest/download/mak.exe)。在 Windows 10 或 11 的 64 位系统上双击运行。图鉴内容和互动演示随程序打包，安装 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download) 后可离线阅读。
 
-- `index.html` 是网站首页。每个标签页第一次打开首页时播放可跳过的开场。
+- `index.html` 是网站首页。每个标签页首次进入根地址时播放序章，点按或按 Esc 跳过。带锚点的链接和减少动态效果模式会跳过序章。
+- `math/lab/` 存放实验配置、计算、Canvas 绘图和界面。浏览器与桌面版共用，无外部脚本或字体依赖。
 - `math/` 存放十九个章节及其样式、脚本和图像。旧的 `math/` 目录首页会跳转到根地址，保留章节导航所用的查询参数和锚点。
 - `desktop/MathAtlas.csproj` 将同一份图鉴打包成 Windows 应用。安装 .NET 10 SDK 后，可在仓库根目录运行 `dotnet publish desktop/MathAtlas.csproj -c Release -r win-x64` 本地构建。
 
 ## 本地预览
 
-在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。
+在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。可使用 Node.js 22.7 以上版本运行 `node --test tests/lab.test.mjs`，检查数值模型、预设与章节链接。
 
 ## 发布
 
