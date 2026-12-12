@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN" class="atlas-home"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a101c"><meta name="description" content="旋转洛伦兹吸引子、放大分形、把你的笔迹变成傅里叶级数。在 mak 的互动实验和 77 个概念小节里探索数学。">
+<meta name="theme-color" content="#0a101c"><meta name="description" content="旋转洛伦兹吸引子、放大分形、把你的笔迹变成傅里叶级数。在 mak 的互动实验、数学史故事和 77 个概念小节里探索数学。">
 <title>mak · 数学图鉴</title><link rel="icon" href="favicon.svg">
 <script>
   (() => {
@@ -57,9 +57,9 @@
     motion.addEventListener('change', () => clearLaunch(), { once: true });
   })();
 </script>
-<link rel="stylesheet" href="math/atlas.css?v=6"><link rel="stylesheet" href="math/atlas-launch.css?v=3"><link rel="stylesheet" href="math/lab/studio.css?v=1">
+<link rel="stylesheet" href="math/atlas.css?v=6"><link rel="stylesheet" href="math/atlas-launch.css?v=3"><link rel="stylesheet" href="math/lab/studio.css?v=2">
 <script defer src="math/atlas.js?v=4"></script>
-<script type="module" src="math/lab/studio.js?v=1"></script>
+<script type="module" src="math/lab/studio.js?v=2"></script>
 </head><body>
 <div class="atlas-launch" role="dialog" aria-modal="true" aria-label="数学图鉴开场，点按屏幕或按 Esc 跳过" tabindex="-1" hidden>
   <div class="atlas-launch-scene" aria-hidden="true">
@@ -117,10 +117,11 @@
     <div class="routes">
       <a href="#home" aria-current="location">探索</a>
       <a href="#experiments">实验室</a>
+      <a href="math/history.html">数学史</a>
       <a href="#index">学科目录</a>
     </div>
     <div class="utilities">
-      <button id="lookup" aria-label="搜索概念和实验" title="搜索概念和实验 (/)"><i data-icon="search"></i><span>搜索</span><kbd>/</kbd></button>
+      <button id="lookup" aria-label="搜索概念、实验和故事" title="搜索概念、实验和故事 (/)"><i data-icon="search"></i><span>搜索</span><kbd>/</kbd></button>
       <button id="shelf" aria-label="我的收藏" title="我的收藏"><i data-icon="bookmark"></i><span>收藏</span></button>
       <a id="download" href="https://github.com/zihengma27/zihengma27.github.io/releases/latest/download/mak.exe" aria-label="下载 Windows 版 mak" title="下载 Windows 版 mak"><i data-icon="download"></i><span>Windows 版</span></a>
     </div>
@@ -162,6 +163,14 @@
     </div>
     <div class="collection" id="collection"></div>
   </section>
+  <section class="wrap history-preview" id="stories" aria-labelledby="stories-title">
+    <div class="section-head">
+      <h2 id="stories-title">数学史</h2>
+      <a href="math/history.html#catalog">全部故事 <i data-icon="arrow"></i></a>
+    </div>
+    <div id="highlights"></div>
+  </section>
+
 <section class="wrap directory" id="index"><div class="dir-head"><div><h2>学科目录</h2><p>六卷 · 十九个分支 · 七十七个概念小节</p></div><form role="search" id="find" hidden><label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="搜索分支与概念" placeholder="搜索分支与概念"></label></form></div>
 <div id="results" hidden><p role="status" id="status"></p><ul id="hits"></ul><button type="button" id="reset">返回完整目录</button></div><div id="volumes"><section class="volume" style="--tone:#25604f" id="vol-foundations"><div class="volume-head"><span class="sigil" aria-hidden="true">∀</span><div><h3>数学的语言</h3><span lang="en">Foundations</span></div></div><p>从命题、集合与映射开始，理解数学对象如何定义，结论如何成立。</p>
 <ul><li><details class="branch"><summary><span>逻辑与证明</span><span class="plus" aria-hidden="true"></span></summary><div><a class="branch-read" href="math/logic.html">通读本章</a><a class="term" data-keys=" 命题是具有确定真值的陈述。含有自由变量的句子要先指定变量或加上量词，才能断定真假。「x² ≥ 0」的含义就取决于 x 在哪个数系中取值。" href="math/logic.html#statements">命题与蕴含</a><a class="term" data-keys="全称 存在 forall 全称量词 ∀ 把性质推广到指定范围内的每个对象，存在量词 ∃ 只要求其中有一个对象满足性质。书写定义时，变量的范围同量词本身一样重要。" href="math/logic.html#quantifiers">量词与顺序</a><a class="term" data-keys=" 直接证明从假设出发，用已知定义和定理推出结论。在经典逻辑中，蕴含与其逆否命题等价。要证明「平方为偶数的整数一定为偶数」，可以展开奇数的平方，说明它仍为奇数。" href="math/logic.html#deduction">直接证明、逆否与反证</a><a class="term" data-keys=" 归纳法依赖自然数的后继结构。先确定起点满足性质，再证明任意一步成立都足以推出下一步成立，两者共同覆盖从起点开始的所有自然数。" href="math/logic.html#induction">数学归纳法</a></div></details></li>
@@ -217,7 +226,7 @@
   </div>
   <label class="quick-search">
     <i data-icon="search"></i>
-    <input type="search" id="quick" aria-label="搜索实验、学科或概念" placeholder="搜索实验、学科或概念" autocomplete="off">
+    <input type="search" id="quick" aria-label="搜索实验、数学家、故事或概念" placeholder="搜索实验、数学家、故事或概念" autocomplete="off">
   </label>
   <p id="summary" role="status"></p>
   <div id="matches"></div>
@@ -253,6 +262,7 @@
         <div id="law"></div>
         <p id="insight"></p>
         <a id="read"></a>
+        <a id="read-story" hidden></a>
       </div>
     </div>
   </div>

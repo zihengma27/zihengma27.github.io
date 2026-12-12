@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2e">
+  <meta name="description" content="从刘徽割圆到洛伦兹的天气实验。读伽罗瓦的信，听牛顿与莱布尼茨的争论，再亲手试一试故事里的数学。">
+  <title>数学史 · mak 数学图鉴</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="atlas.css?v=7">
+  <link rel="stylesheet" href="history/reader.css">
+  <script type="module" src="history/reader.js"></script>
+</head>
+<body class="reader">
+<a class="skip" href="#story">跳到故事正文</a>
+<header class="banner">
+  <nav class="wrap" aria-label="主导航">
+    <a class="logo" href="../#home" aria-label="mak 数学图鉴首页"><img src="../favicon.svg" width="36" height="36" alt=""><strong lang="en">mak</strong><span>数学图鉴</span></a>
+    <a href="../#home">探索</a>
+    <a href="../#experiments">实验室</a>
+    <a href="history.html" aria-current="page">数学史</a>
+    <a href="../#index">学科目录</a>
+    <button id="random-story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3.5M14 9.5C15 8 16 6 18 6h3m-3-3 3 3-3 3"/></svg>随机一篇</button>
+  </nav>
+</header>
+<main class="wrap folio">
+  <details id="catalog" open>
+    <summary><strong>数学史</strong><span id="total"></span><span class="choose">选择故事</span></summary>
+    <div class="catalog-body">
+      <input type="search" id="filter" placeholder="搜人名、年份、关键词" aria-label="筛选历史故事" autocomplete="off">
+      <nav id="timeline" aria-label="按年代阅读"></nav>
+      <p id="empty" role="status" hidden>没有匹配的故事，换个词试试。</p>
+    </div>
+  </details>
+  <article id="story" aria-labelledby="title">
+    <noscript>请启用 JavaScript 阅读互动故事，或<a href="../#index">返回学科目录</a>。</noscript>
+    <div class="byline">
+      <span id="scene"></span>
+      <button id="save" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></svg>
+        <span>收藏</span>
+      </button>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <h1 id="title" tabindex="-1"></h1>
+    <p id="lead"></p>
+    <div class="prose">
+      <figure class="drawing">
+        <div id="diagram"></div>
+        <figcaption>
+          <p id="caption" aria-live="polite"></p>
+          <button id="adjust" aria-controls="diagram caption"></button>
+        </figcaption>
+      </figure>
+      <div id="paragraphs"></div>
+    </div>
+    <details id="puzzle">
+      <summary><span>想一想</span><strong id="question"></strong></summary>
+      <p id="answer"></p>
+    </details>
+    <div class="related">
+      <a id="chapter"></a>
+      <a id="lab" hidden></a>
+    </div>
+    <section class="sources" aria-labelledby="references">
+      <h2 id="references">史料与延伸阅读 <small>联网打开 ↗</small></h2>
+      <ol id="sources"></ol>
+    </section>
+    <nav class="turn" aria-label="前后篇">
+      <a id="previous"><small>← 上一篇</small><span></span></a>
+      <a id="following"><small>下一篇 →</small><span></span></a>
+    </nav>
+    <a class="back" href="../#stories">返回首页的数学史选读 ↑</a>
+  </article>
+</main>
+</body>
+</html>

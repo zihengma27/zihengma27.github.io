@@ -1,8 +1,16 @@
 # 数学图鉴 · Math Atlas
 
-[打开 mak](https://zihengma27.github.io/) · [互动实验室](https://zihengma27.github.io/#experiments) · [学科目录](https://zihengma27.github.io/#index)
+[打开 mak](https://zihengma27.github.io/) · [互动实验室](https://zihengma27.github.io/#experiments) · [数学史](https://zihengma27.github.io/math/history.html) · [学科目录](https://zihengma27.github.io/#index)
 
-从一道问题进入实验，拖动图形、改变参数，再沿着阅读链接进入 19 个章节和 77 个概念小节。按 `/` 可搜索实验与概念。收藏保存在当前设备的浏览器或应用中。实验右上角的下载按钮可导出带参数的 PNG，手绘笔迹只在当前页面处理。
+从一道问题进入实验，拖动图形、改变参数，再沿着阅读链接进入 19 个章节和 77 个概念小节。按 `/` 可搜索实验、概念、数学家和故事。收藏保存在当前设备的浏览器或应用中。实验右上角的下载按钮可导出带参数的 PNG，手绘笔迹只在当前页面处理。
+
+## 数学史
+
+从 [伽罗瓦给朋友的信](https://zihengma27.github.io/math/history.html#galois) 或 [牛顿和莱布尼茨的通信](https://zihengma27.github.io/math/history.html#calculus) 开始。12 篇故事按年代排列，可以筛选或随机阅读。每篇都有互动图、可展开的问题与解答、概念链接和史料出处。图示使用现代记法。遇到回忆中的轶事和有争议的细节，正文会说明证据的限度。
+
+- 正文和互动图均可在 Windows 版离线使用。文末的外部史料链接需要联网。
+- 首页的收藏夹可以同时保存故事和实验。傅里叶、洛伦兹两篇与相应实验可双向跳转。
+- 在 `math/history/` 下，`contents.js` 提供时间线与搜索信息，`essays.js` 存放正文和参考资料，`plates.js` 绘制互动图。
 
 ## 八个实验
 
@@ -28,7 +36,7 @@
 
 ## 本地预览
 
-在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。可使用 Node.js 22.7 以上版本运行 `node --test tests/lab.test.mjs`，检查数值模型、预设与章节链接。
+在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。可使用 Node.js 22.7 以上版本运行 `node --test tests/*.test.mjs`，检查数值模型、预设、章节链接和故事配图。
 
 ## 发布
 

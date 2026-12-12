@@ -163,3 +163,5 @@ aside a[aria-current] { background:#e3eadd; color:var(--green); border-left:3px 
 .visit-lab { display:inline-block; margin-top:16px; padding:9px 16px; border-radius:6px; color:#f6d69b; background:#13263a; font-size:.95rem }
 @media(max-width:420px) { .top div { gap:12px; font-size:.87rem } .top .brand { font-size:1rem; gap:7px } }
 @media print { .visit-lab { display:none } }
+.visit-history { display:block; width:fit-content; margin-top:16px; padding:4px 0 4px 13px; border-left:3px solid #b9874e; color:#794721; font-size:.97rem; line-height:1.7 }
+@media print { .visit-history { display:none } }

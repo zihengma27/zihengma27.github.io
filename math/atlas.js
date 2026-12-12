@@ -140,4 +140,17 @@ if (document.querySelector("#volumes")) {
       entry.append(action);
     }
   });
+  import("./history/contents.js").then(({ stories }) => {
+    for (const { id, chapter: link, title } of stories) {
+      const [page, anchor] = link.split("#");
+      if (page !== chapter) continue;
+      const entry = document.getElementById(anchor)?.closest(".entry");
+      if (!entry) continue;
+      const read = document.createElement("a");
+      read.className = "visit-history";
+      read.href = "history.html#" + id;
+      read.textContent = "数学史 · " + title + " ↗";
+      entry.append(read);
+    }
+  });
 }

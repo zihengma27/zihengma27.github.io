@@ -1,3 +1,6 @@
+import { bookmarks } from "../bookmarks.js";
+import { stories, storyIndex, highlights, storyKey, storyUrl } from "../history/contents.js";
+import { plate } from "../history/plates.js";
 import { exhibits, featured, newScene } from "./exhibits.js";
 import { clamp, reading } from "./math.js";
 import { render, complexScale } from "./paint.js";
@@ -37,34 +40,38 @@ function action(el, name, label) {
 
 if (location.hostname === "math-atlas.invalid") $("#download").hidden = true;
 
-const storageKey = "mak.bookmarks.v1";
-const saved = new Set();
-function loadBookmarks() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(storageKey) || "[]");
-    saved.clear();
-    if (Array.isArray(parsed)) for (const id of parsed) if (ids.includes(id)) saved.add(id);
-  } catch {
-    $("#storage-note").textContent = "当前无法使用本地存储，收藏会保留到本页关闭。";
-  }
-}
+const saved = bookmarks(() => {
+  refreshSaved();
+  if (picker.open && $("#quick").closest("label").hidden) showMatches(true);
+}, message => { $("#storage-note").textContent = message; });
+const savedTitles = new Map([
+  ...ids.map(id => [id, exhibits[id].name]),
+  ...stories.map(({ id, title }) => [storyKey(id), title])
+]);
 function refreshSaved() {
   for (const el of document.querySelectorAll("[data-save]")) {
     const id = el.dataset.save;
     if (!id) continue;
     const active = saved.has(id);
     el.setAttribute("aria-pressed", active);
-    el.title = (active ? "取消收藏" : "收藏") + exhibits[id].name;
+    el.title = (active ? "取消收藏" : "收藏") + savedTitles.get(id);
     el.setAttribute("aria-label", el.title);
   }
 }
-loadBookmarks();
-window.addEventListener("storage", event => {
-  if (event.key && event.key !== storageKey) return;
-  loadBookmarks();
-  refreshSaved();
-  if (picker.open && $("#quick").closest("label").hidden) showMatches(true);
-});
+
+function populateStories() {
+  $(".history-preview .section-head a").prepend(stories.length + " 篇 · ");
+  for (const id of highlights) {
+    const { title, year, person, lead } = storyIndex[id];
+    const card = document.createElement("article");
+    card.className = "story-card";
+    card.innerHTML = '<a href="' + storyUrl(id) + '"><div class="engraving">' + plate(id).svg + '</div>' +
+      '<div class="story-copy"><span>' + year + '　/　' + person + '</span><h3>' + title + '</h3><p>' + lead + '</p></div></a>' +
+      '<button class="save" data-save="' + storyKey(id) + '">' + icon("bookmark") + '</button>';
+    $("#highlights").append(card);
+  }
+}
+populateStories();
 
 function populateCards() {
   const thumbnails = new ResizeObserver(entries => {
@@ -271,6 +278,12 @@ function showLab(id, wide = false) {
   $("#law").textContent = model.law;
   $("#insight").textContent = model.insight;
   $("#read").textContent = "阅读「" + model.link[1] + "」 ↗";
+  const story = stories.find(item => item.lab === id);
+  $("#read-story").hidden = !story;
+  if (story) {
+    $("#read-story").href = storyUrl(story.id);
+    $("#read-story").textContent = "数学史 · " + story.title + " ↗";
+  }
   $("#read").href = "math/" + model.link[0].replace("#", ".html#");
   room.style.setProperty("--accent", model.color);
   screen.dataset.id = id;
@@ -426,6 +439,10 @@ const library = [
     const { name, en, subject, tags } = exhibits[id];
     return { id, title: name, context: "互动实验 · " + subject, key: normalize([name, en, subject, tags].join(" ")), url: "#lab/" + id };
   }),
+  ...stories.map(({ id, title, person, year, lead, keys }) => ({
+    id: storyKey(id), title, context: "数学史 · " + year + " · " + person,
+    key: normalize(["数学史", person, year, title, keys, lead].join(" ")), url: storyUrl(id)
+  })),
   ...directoryIndex($("#volumes"))
 ];
 function showMatches(onlySaved) {
@@ -435,10 +452,10 @@ function showMatches(onlySaved) {
   const matches = $("#matches");
   matches.replaceChildren();
   if (!results.length) {
-    $("#summary").textContent = onlySaved ? "还没有收藏。点击实验旁的书签，随时回来接着玩。" : "没有找到相关内容，换个关键词试试。";
+    $("#summary").textContent = onlySaved ? "还没有收藏。点击实验或故事旁的书签，就能在这里找到它。" : "没有找到相关内容，换个关键词试试。";
     return;
   }
-  $("#summary").textContent = onlySaved ? "已收藏 " + results.length + " 个实验" : q ? "找到 " + results.length + " 条结果" : "从一个实验开始";
+  $("#summary").textContent = onlySaved ? "已收藏 " + results.length + " 条内容" : q ? "找到 " + results.length + " 条结果" : "从一个实验开始";
   for (const item of !q && !onlySaved ? results.slice(0, ids.length) : results) {
     const row = document.createElement("div");
     const a = document.createElement("a");
@@ -485,12 +502,7 @@ document.addEventListener("click", event => {
   const button = event.target.closest("[data-save]");
   if (button) {
     const id = button.dataset.save;
-    if (saved.has(id)) saved.delete(id);
-    else saved.add(id);
-    try { localStorage.setItem(storageKey, JSON.stringify([...saved])); }
-    catch { $("#storage-note").textContent = "当前无法使用本地存储，收藏会保留到本页关闭。"; }
-    refreshSaved();
-    if (picker.open) showMatches(true);
+    saved.toggle(id);
     return;
   }
   const link = event.target.closest("a");
