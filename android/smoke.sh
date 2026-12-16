@@ -3,7 +3,7 @@
 set -euo pipefail
 export PATH="$ANDROID_HOME/build-tools/35.0.0:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
 tmp=$(mktemp -d)
-trap 'adb emu kill >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
+trap 'adb emu kill >/dev/null 2>&1 || true; if [[ -n "${pid:-}" ]]; then wait "$pid" || true; fi; rm -rf "$tmp"' EXIT
 image='system-images;android-35;google_apis;x86_64'
 sdkmanager "$image" >/dev/null
 export ANDROID_USER_HOME="$tmp/.android"
@@ -23,6 +23,7 @@ if ! timeout 155 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null
   tail -24 "$tmp/avd.log"
   exit 1
 fi
+sleep 8
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
@@ -43,11 +44,16 @@ snapshot() {
   timeout 5 adb exec-out cat /sdcard/mak.xml > "$tmp/page.xml" || return 1
   python3 - "$tmp/page.xml" "$1" <<'PY'
 from xml.etree import ElementTree
-import sys, re
+import sys, re, subprocess
 nodes=list(ElementTree.parse(sys.argv[1]).iter('node'))
 def label(n):
     return n.get('text','')+n.get('content-desc','')
 print('Screen:',[label(n)[:42] for n in nodes if label(n)][:22],file=sys.stderr)
+if any("Pixel Launcher isn't responding" in label(n) for n in nodes):
+    wait=next(n for n in nodes if label(n)=="Wait")
+    x,y,r,b=map(int,re.findall(r'\d+',wait.get('bounds')))
+    subprocess.run(["adb","shell","input","tap",str((x+r)//2),str((y+b)//2)],check=True)
+    sys.exit(2)
 for n in nodes:
     if sys.argv[2] in label(n):
         x,y,r,b=map(int,re.findall(r'\d+',n.get('bounds')))
@@ -58,18 +64,24 @@ else:
     sys.exit(1)
 PY
 }
+locate() {
+  local point rc
+  for n in 1 2 3 4 5; do
+    if point=$(snapshot "$1"); then echo "$point"; return; else rc=$?; fi
+    if [[ $rc == 2 || $n == 1 ]]; then sleep 3; continue; fi
+    adb shell input swipe 685 1250 685 640 390
+    sleep 2
+  done
+  adb logcat -d -t 400 | grep -E 'chromium|AndroidRuntime' | tail -12 >&2 || true
+  return 1
+}
 tap() {
   local point
-  for n in 1 2 3; do
-    if point=$(snapshot "$1"); then adb shell input tap $point; sleep 4; return; fi
-    adb shell input swipe 685 1250 685 665 390
-    sleep 1
-  done
-  point=$(snapshot "$1") || { adb logcat -d -t 400 | grep -E 'chromium|AndroidRuntime' | tail -12; return 1; }
+  point=$(locate "$1")
   adb shell input tap $point
-  sleep 3
+  sleep 4
 }
 tap '进入星图'
 tap '打开图鉴'
-snapshot '谐波数' || { adb shell input swipe 685 1250 685 655 380; sleep 2; snapshot '谐波数'; }
+locate '谐波数'
 echo "Offline app launch, star map, chapter and 3D controls passed."
