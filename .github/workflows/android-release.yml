@@ -1,0 +1,78 @@
+name: mak Android APK
+on:
+  push:
+    branches: [mak-android, main]
+    paths: ['android/**', '.github/workflows/android-release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      sha: ${{ steps.verify.outputs.sha }}
+      version: ${{ steps.verify.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build offline APK
+        id: build
+        env:
+          PREPARE: '0'
+        run: |
+          set -euo pipefail
+          if [[ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" || ! -x "$ANDROID_HOME/build-tools/35.0.0/d8" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+          bash android/build.sh
+      - if: github.ref == 'refs/heads/mak-android'
+        uses: actions/upload-artifact@v7
+        with:
+          name: digest-${{ steps.build.outputs.digest }}
+          path: android/AndroidManifest.xml
+          retention-days: 2
+      - name: Test installed APK without a network connection
+        if: github.ref == 'refs/heads/mak-android' && hashFiles('android/signature.json') != ''
+        run: |
+          sudo setfacl -m "u:$USER:rw" /dev/kvm
+          bash android/smoke.sh
+      - name: Verify release file
+        if: github.ref == 'refs/heads/main'
+        id: verify
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/.*versionName="\([0-9.]*\)".*/\1/p' android/AndroidManifest.xml)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "sha=$(sha256sum mak.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: mak-android
+          path: mak.apk
+          if-no-files-found: error
+  release:
+    needs: package
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: mak-android
+      - name: Publish verified Android package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.package.outputs.version }}
+          SHA: ${{ needs.package.outputs.sha }}
+        run: |
+          set -euo pipefail
+          echo "$SHA  mak.apk" | sha256sum -c -
+          gh release create "android-v$VERSION" mak.apk --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --latest=false --title "mak $VERSION · Android" \
+            --notes "Android 8.0 及以上，需要较新的 Android 系统 WebView。内置图鉴、实验与星图，首次启动也可离线。SHA-256 $SHA"

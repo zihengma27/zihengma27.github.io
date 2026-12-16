@@ -15,8 +15,8 @@
 .install-link { border-top:1px solid #344153; padding-top:13px; font-size:14px }
 .install-link a { color:var(--gold) }
 .atlas-home #copy-site { padding:8px 11px; border:1px solid #44556b; border-radius:7px }
-.atlas-home #prompt-install,.win-link { background:var(--gold); color:#101a29; min-height:42px; padding:10px 19px; border-radius:7px; font-weight:bold; margin-bottom:14px }
-.win-link { display:inline-block; margin:16px 0 0 }
+.atlas-home .apk-link,.win-link { background:var(--gold); color:#101a29; min-height:42px; padding:10px 19px; border-radius:7px; font-weight:bold; margin-bottom:14px }
+.atlas-home .apk-link,.win-link { display:inline-block; margin:16px 0 0 }
 #install-response:not(:empty),#offline-status:not(:empty) { margin-top:10px; color:#94ddd6; font-size:14px }
 @media(max-width:600px) {
   .devices { padding:16px }
@@ -25,3 +25,9 @@
   .install-link { flex-wrap:wrap }
   .device-choice button { font-size:13px }
 }
+
+.atlas-home .apk-link { background:#ffda92; color:#121e2d; padding:11px 23px }
+.atlas-home .apk-link:hover { background:#ffe8bb }
+.apk-advice { font-size:.88rem; color:#c1cfdf; margin-top:11px }
+.install-link a { overflow-wrap:anywhere; min-width:0 }
+@media(max-width:600px) { .atlas-home .apk-link { width:100%; text-align:center } }
