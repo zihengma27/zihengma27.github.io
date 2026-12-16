@@ -48,7 +48,7 @@ import sys, re, subprocess
 nodes=list(ElementTree.parse(sys.argv[1]).iter('node'))
 def label(n):
     return n.get('text','')+n.get('content-desc','')
-print('Screen:',[label(n)[:42] for n in nodes if label(n)][:22],file=sys.stderr)
+print('Screen:',[label(n)[:42] for n in nodes if label(n) and (n.get('bounds')!='[0,0][0,0]' or '谐波数' in label(n))][:42],file=sys.stderr)
 if any("Pixel Launcher isn't responding" in label(n) for n in nodes):
     wait=next(n for n in nodes if label(n)=="Wait")
     x,y,r,b=map(int,re.findall(r'\d+',wait.get('bounds')))
@@ -57,7 +57,7 @@ if any("Pixel Launcher isn't responding" in label(n) for n in nodes):
 for n in nodes:
     if sys.argv[2] in label(n):
         x,y,r,b=map(int,re.findall(r'\d+',n.get('bounds')))
-        if r>x and b>y:
+        if r>x and b>y and b>55 and y<1550:
             print((x+r)//2,(y+b)//2)
             break
 else:
@@ -83,5 +83,10 @@ tap() {
 }
 tap '进入星图'
 tap '打开图鉴'
-locate '谐波数'
+# The star lands on #fourier, below the chapter's introductory 3D figure.
+adb shell input keyevent KEYCODE_MOVE_HOME
+for i in 1 2 3 4; do adb shell input swipe 24 330 24 1480 130; done
+sleep 3
+tap '三维探索'
+locate '谐波数' || locate '叠起正弦波'
 echo "Offline app launch, star map, chapter and 3D controls passed."

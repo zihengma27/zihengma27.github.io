@@ -73,6 +73,12 @@ jobs:
         run: |
           set -euo pipefail
           echo "$SHA  mak.apk" | sha256sum -c -
+          if gh release view "android-v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            existing=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/android-v$VERSION" --jq '.assets[] | select(.name=="mak.apk") | .digest')
+            [[ "$existing" == "sha256:$SHA" ]] || { echo "Different APK already published, increment version." >&2; exit 1; }
+            echo "Identical APK already published."
+            exit 0
+          fi
           gh release create "android-v$VERSION" mak.apk --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --latest=false --title "mak $VERSION · Android" \
             --notes "Android 8.0 及以上，需要较新的 Android 系统 WebView。内置图鉴、实验与星图，首次启动也可离线。SHA-256 $SHA"
